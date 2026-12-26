@@ -1,5 +1,7 @@
 # 理化研习室
 
+[下载单文件学习版](https://github.com/XiaoRui114514/Shanghai-Physics-and-Chemistry-Learning-System-Compulsory-Module-1/raw/refs/heads/main/download/Shanghai-Science.html) · 保存后在可执行 JavaScript 的浏览器中打开。
+
 上海高一上学期物理、化学期末复习。打开 `index.html` 即可学习。所有教学内容、交互和作答记录都在浏览器内处理。无依赖，无账号。
 
 ## 第一次使用
@@ -30,3 +32,5 @@
 - `node offline.mjs` 在当前目录生成 `offline.html`，可复制到自己的设备中使用。移动系统的文件预览器可能禁止脚本，请使用能运行 JavaScript 的浏览器。
 
 `bank.js` 为教学内容，`samples.js` 为来源索引，`lab.js` 为演示，`support.js` 为补学卡、参考图和组卷结构，`app.js` 管理页面、复习和记录。数据格式由 `bank.js` 开头的解析函数定义。新题应在对应专题末尾添加，避免改变旧题号。
+
+仓库内的单文件副本由 `node offline.mjs download/Shanghai-Science.html` 生成。更新站点后请同步生成。

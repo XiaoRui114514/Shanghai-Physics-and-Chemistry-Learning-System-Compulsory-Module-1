@@ -1,0 +1,3700 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fafaf9" />
+    <title>理化研习室 · 上海高一上</title>
+    <style>* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  --bg: #f6f6f7;
+  --paper: #fff;
+  --ink: #171719;
+  --muted: #636469;
+  --line: #e3e3e6;
+  --tint: #ebebed;
+  --soft: #f6f6f7;
+  --shadow: 0 2px 4px #00000004;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101011;
+  --paper: #1c1c1e;
+  --ink: #f6f6f7;
+  --muted: #b0b0b6;
+  --line: #353538;
+  --tint: #39393c;
+  --soft: #29292c;
+  --shadow: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    color-scheme: dark;
+    --bg: #101011;
+    --paper: #1c1c1e;
+    --ink: #f6f6f7;
+    --muted: #b0b0b6;
+    --line: #353538;
+    --tint: #39393c;
+    --soft: #29292c;
+    --shadow: none;
+  }
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    16px/1.7 -apple-system,
+    BlinkMacSystemFont,
+    'SF Pro Text',
+    'PingFang SC',
+    'Microsoft YaHei',
+    'Noto Sans CJK SC',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.01em;
+}
+header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.bar,
+.row,
+.between,
+.titleline,
+.item,
+.state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar,
+.between,
+.titleline {
+  justify-content: space-between;
+}
+.bar {
+  max-width: 1080px;
+  height: 72px;
+  margin: auto;
+  padding: 0 30px;
+}
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+}
+button,
+summary {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48em;
+  padding: 10px 17px;
+  border: 0;
+  line-height: 1.45;
+  background: var(--soft);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 550;
+  min-height: 43px;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+.ico {
+  width: 19px;
+  height: 19px;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.brand,
+nav button,
+.settings,
+.plain,
+.item,
+.seg button,
+.days button {
+  background: none;
+  color: var(--muted);
+}
+.brand,
+.settings,
+.plain,
+.item {
+  padding-inline: 0;
+}
+.brand {
+  font-size: 19px;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-weight: 720;
+}
+.brand img {
+  width: 34px;
+  height: 34px;
+}
+nav {
+  display: flex;
+  gap: 3px;
+}
+nav button {
+  padding: 9px 16px;
+  font-size: 15px;
+  min-height: 39px;
+  border-radius: 11px;
+}
+nav .ico {
+  display: none;
+}
+nav .current {
+  color: var(--ink);
+  background: var(--soft);
+  font-weight: 660;
+}
+.settings {
+  font-size: 14px;
+}
+.settings .ico {
+  width: 21px;
+  height: 21px;
+}
+main {
+  margin: 0 auto;
+  max-width: 960px;
+  padding: 38px 30px 72px;
+}
+.inside {
+  max-width: 780px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(30px, 4vw, 38px);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  font-weight: 730;
+  margin: 4px 0 24px;
+}
+h2 {
+  font-size: 21px;
+  line-height: 1.45;
+  letter-spacing: -0.023em;
+  font-weight: 660;
+}
+h3 {
+  font-size: 17px;
+  margin-top: 20px;
+}
+p {
+  margin: 12px 0;
+  line-height: 1.85;
+}
+small,
+.muted,
+.tag,
+.plain,
+.eyebrow {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 450;
+  line-height: 1.6;
+}
+small {
+  display: block;
+}
+.tag,
+.eyebrow {
+  font-weight: 570;
+  font-variant-numeric: tabular-nums;
+}
+.titleline {
+  margin-bottom: 24px;
+  align-items: end;
+}
+.titleline h1 {
+  margin-bottom: 0;
+}
+.seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--tint);
+  border-radius: 13px;
+  vertical-align: middle;
+  max-width: 100%;
+  margin: 2px 0;
+}
+.seg button {
+  min-height: 34px;
+  padding: 5px 16px;
+  font-size: 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.seg .on {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #0001;
+}
+.days,
+.grid,
+.fields {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.days button {
+  min-height: 45px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.dark,
+.days .chosen,
+.selected {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.intro {
+  margin: 21px 0 9px;
+}
+.intro h2 {
+  font-size: 19px;
+}
+.plain {
+  min-height: 38px;
+  gap: 2px;
+}
+.plain .ico {
+  width: 16px;
+}
+.grid,
+.fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+.box {
+  background: var(--paper);
+  border-radius: 23px;
+  padding: 26px;
+  margin: 18px 0;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.hero {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 23px 25px;
+}
+.hero h2 {
+  font-size: 25px;
+}
+.hero .muted,
+.review .muted {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.hero .muted .ico {
+  width: 16px;
+  height: 16px;
+}
+.eyebrow {
+  color: var(--ink);
+  font-weight: 630;
+}
+.illustration,
+#chart {
+  background-color: var(--soft);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--muted) 17%, transparent) 0.8px,
+    transparent 0.9px
+  );
+  background-size: 13px 13px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.illustration {
+  padding: 2px 0;
+  min-height: 160px;
+  width: 100%;
+  margin: 2px 0;
+}
+.art,
+.plot {
+  display: block;
+  width: 100%;
+  stroke: currentColor;
+  fill: none;
+  margin: auto;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art {
+  height: 168px;
+  font:
+    italic 18px Georgia,
+    serif;
+}
+.plot {
+  max-width: 520px;
+  font:
+    14px system-ui,
+    sans-serif;
+}
+svg text {
+  fill: currentColor;
+  stroke: none;
+}
+.desc {
+  font-size: 15px;
+  font-weight: 530;
+}
+.desc small {
+  margin-top: 3px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.wide {
+  display: flex;
+  width: 100%;
+  margin-top: 12px;
+  min-height: 48px;
+}
+.hero .wide {
+  margin-top: 4px;
+  background: var(--tint);
+  font-size: 16px;
+}
+.hero .wide.dark {
+  background: var(--ink);
+}
+.hero:only-child {
+  grid-column: 1/-1;
+}
+.review {
+  padding-block: 20px;
+}
+.review h2 {
+  font-size: 19px;
+}
+.review h2 .ico {
+  margin-right: 4px;
+}
+.review > .between {
+  margin-bottom: 9px;
+}
+.review > small {
+  padding-top: 7px;
+}
+.foot {
+  padding: 0 4px;
+}
+.back {
+  margin-bottom: 17px;
+  display: flex;
+  gap: 8px;
+}
+.back + .tag {
+  display: block;
+}
+.note {
+  padding: 16px 18px;
+  border-radius: 15px;
+  background: var(--soft);
+  margin: 15px 0;
+  font-weight: 530;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+.keep {
+  white-space: pre-wrap;
+}
+.item {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  border-radius: 0;
+  font-size: 16px;
+  padding: 15px 0;
+  font-weight: 560;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.item + .item,
+article + .item,
+article + article,
+.stat + .stat {
+  border-top: 1px solid var(--line);
+}
+.item small {
+  font-size: 14px;
+  margin-top: 3px;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.item .ico {
+  color: var(--muted);
+}
+.item > .ico:first-child {
+  width: 25px;
+  height: 25px;
+  margin-right: 9px;
+}
+.item:last-child {
+  padding-bottom: 3px;
+}
+.box > .item:first-child {
+  padding-top: 2px;
+}
+details {
+  margin: 15px 0 0;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--line);
+}
+summary {
+  padding-block: 5px;
+  font-weight: 570;
+  min-height: 39px;
+}
+article,
+.stat {
+  padding: 12px 0;
+}
+.stat b {
+  white-space: nowrap;
+}
+.fields,
+#params {
+  margin-top: 20px;
+}
+label {
+  font-size: 14px;
+  color: var(--muted);
+  display: block;
+}
+input:not([type='range']),
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 16px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+select {
+  height: 48px;
+  text-overflow: ellipsis;
+}
+textarea {
+  min-height: 124px;
+  resize: vertical;
+  scroll-margin-bottom: 33vh;
+}
+textarea:focus {
+  border-color: var(--ink);
+}
+#after textarea {
+  min-height: 70px;
+}
+input[type='range'],
+progress {
+  accent-color: var(--ink);
+  width: 100%;
+}
+input[type='range'] {
+  display: block;
+  margin: 0;
+  min-height: 42px;
+  cursor: pointer;
+}
+.row button,
+.state button {
+  flex: none;
+}
+.row input {
+  flex: 1;
+}
+progress {
+  height: 6px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: var(--line);
+}
+progress::-webkit-progress-value {
+  background: var(--ink);
+}
+#chart {
+  margin-top: 16px;
+}
+#out {
+  min-height: 126px;
+  padding-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#out p {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+#params b {
+  float: right;
+  color: var(--ink);
+}
+#params label {
+  margin-top: 6px;
+}
+.prompt {
+  font-size: 20px;
+  margin: 20px 0;
+  line-height: 1.75;
+  font-weight: 560;
+}
+.option {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 9px 0;
+  padding: 14px;
+  text-align: left;
+  font-size: 16px;
+}
+.option b {
+  min-width: 25px;
+}
+.chips,
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 12px;
+}
+.chips button {
+  font-size: 14px;
+  text-align: left;
+}
+#after button {
+  margin: 3px 3px 4px 0;
+}
+#after .wide {
+  margin-top: 12px;
+}
+#toast:not(:empty) {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: 10px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 14px;
+  z-index: 4;
+}
+@media (hover: hover) {
+  button:hover:not(:disabled) {
+    filter: brightness(0.94);
+  }
+  .item:hover,
+  .plain:hover,
+  nav button:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+@media (max-width: 800px) {
+  .bar {
+    padding: 0 20px;
+    height: 59px;
+  }
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    justify-content: space-around;
+    gap: 0;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 6px 5px calc(5px + env(safe-area-inset-bottom));
+  }
+  nav button,
+  nav .current {
+    display: flex;
+    background: none;
+    flex-flow: column;
+    flex: 1;
+    font-size: 11px;
+    padding: 4px 2px;
+    gap: 3px;
+    min-height: 48px;
+  }
+  nav .ico {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+  nav .current .ico {
+    stroke-width: 2.5;
+  }
+  body:has(textarea:focus) nav,
+  body:has(input[type='search']:focus) nav {
+    display: none;
+  }
+  main {
+    padding: 23px 18px calc(100px + env(safe-area-inset-bottom));
+  }
+  .brand {
+    font-size: 17px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .hero,
+  .box {
+    padding: 19px;
+  }
+  .grid {
+    gap: 12px;
+  }
+  .hero h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 620px) {
+  .titleline {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .home .seg {
+    width: 100%;
+    margin-top: 16px;
+  }
+  .home .seg button {
+    flex: 1;
+  }
+  .days {
+    gap: 5px;
+  }
+  .days button {
+    padding: 5px 0;
+    min-height: 38px;
+    font-size: 13px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .seg button {
+    padding-inline: 11px;
+  }
+  .intro {
+    margin: 15px 0 6px;
+  }
+  .intro h2 {
+    font-size: 17px;
+  }
+  .hero {
+    gap: 7px;
+  }
+  .hero .wide {
+    margin-top: 6px;
+  }
+  .art {
+    height: 132px;
+  }
+  .illustration {
+    min-height: 128px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .box {
+    margin: 13px 0;
+    border-radius: 19px;
+  }
+  .hero {
+    margin: 0;
+  }
+  .tag,
+  .plain,
+  .muted,
+  small,
+  .eyebrow,
+  .hero .muted {
+    font-size: 13px;
+  }
+  .back {
+    margin-bottom: 10px;
+  }
+  .inside h1 {
+    font-size: 27px;
+    margin-bottom: 16px;
+  }
+  h2,
+  .prompt {
+    font-size: 19px;
+  }
+  .prompt {
+    margin-top: 15px;
+  }
+  .fields {
+    gap: 10px;
+  }
+  .item small {
+    font-size: 13px;
+  }
+  .row,
+  .state {
+    gap: 6px;
+  }
+  .row button,
+  .state button {
+    font-size: 14px;
+    padding: 10px;
+  }
+  #lab {
+    padding-inline: 13px;
+  }
+  .inline #lab {
+    padding-inline: 0;
+    border: 0;
+  }
+  #out {
+    min-height: 135px;
+  }
+  .note {
+    padding: 13px;
+  }
+}
+@media (max-width: 365px) {
+  main {
+    padding-inline: 11px;
+  }
+  .box {
+    padding: 15px;
+  }
+  .days button {
+    font-size: 12px;
+  }
+  .seg button {
+    padding-inline: 8px;
+  }
+  .intro h2 {
+    font-size: 16px;
+  }
+  .row button {
+    padding-inline: 7px;
+  }
+  #out {
+    font-size: 14px;
+  }
+  .hero h2 {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.by {
+  display: inline;
+  font-size: 12px;
+  margin-left: 5px;
+}
+.scheme {
+  margin: 15px auto;
+  background: var(--soft);
+  padding: 8px;
+  border-radius: 15px;
+}
+#lab > small {
+  margin-top: 6px;
+}
+:root {
+  scroll-padding-bottom: 92px;
+}
+#feedback h3 {
+  margin-bottom: 8px;
+}
+#after textarea,
+.note,
+.prompt {
+  word-break: normal;
+}
+@media (max-width: 410px) {
+  .plot {
+    font-size: 15px;
+  }
+  .scheme {
+    padding: 2px;
+  }
+  .art {
+    font-size: 20px;
+  }
+}
+</style>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiMxOTE5MTkiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuOCI+PGVsbGlwc2UgY3g9IjIwIiBjeT0iMjAiIHJ4PSIxNSIgcnk9IjYiIHRyYW5zZm9ybT0icm90YXRlKC00NSAyMCAyMCkiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSIyMCIgcng9IjE1IiByeT0iNiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMjAgMjApIi8+PC9nPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjIiIGZpbGw9IndoaXRlIi8+PC9zdmc+Cg==" />
+  </head>
+  <body>
+    <header></header>
+    <main></main>
+    <div id="toast" role="status"></div>
+    <script>const L = {},
+  Q = {},
+  chapters = {
+    P: ['运动的描述', '匀变速直线运动', '相互作用与力的平衡', '牛顿运动定律'],
+    C: ['化学研究的天地', '海洋中的卤素资源', '硫、氮及其循环', '原子结构和化学键'],
+  },
+  subject = { P: '物理', C: '化学' }
+function bank(source) {
+  let l
+  for (let line of source.trim().split('\n')) {
+    if (!line.trim()) continue
+    if (line[0] == '@') {
+      let [id, sec, title, model, ask, base, rule, example, pit, cue, recall, lab] = line
+        .slice(1)
+        .split('|')
+      l = L[id] = {
+        id,
+        sec,
+        title,
+        model,
+        ask,
+        base,
+        rule,
+        example,
+        pit,
+        cue,
+        recall,
+        lab,
+        s: id[0],
+        ch: +sec[0],
+        qs: [],
+      }
+    } else {
+      let [kind, stem, key, hint, idea, why, trap, calc] = line.split('|'),
+        [prompt, ...opts] = stem.split('~'),
+        id = l.id + '-' + (l.qs.length + 1)
+      Q[id] = {
+        id,
+        l,
+        kind: kind.replace('*', ''),
+        level: kind.includes('*') ? '中档' : '基础',
+        prompt,
+        opts,
+        key,
+        hint,
+        idea,
+        why,
+        trap,
+        calc,
+      }
+      l.qs.push(id)
+    }
+  }
+}
+bank(`
+@C01|2.1 / 2.3|从沉淀认出卤离子|物质检验|三瓶无色的钠盐溶液，怎样认出哪瓶含氯离子？|盐溶于水后，可以有带电的粒子自由移动，这就是离子。Cl⁻ 表示带一个单位负电荷的氯离子，和黄绿色的氯气 Cl₂ 不同。硝酸银溶液提供 Ag⁺，与某些阴离子结合成难溶固体。固体从液体里析出叫沉淀，写作 ↓。|候选只有 Cl⁻、Br⁻、I⁻ 时，在稀硝酸酸性条件下，Ag⁺ 分别生成白色 AgCl、浅黄色 AgBr、黄色 AgI。硝酸能排除碳酸根的干扰，又不引入 Cl⁻。|题给三选一。记录“取样，先加稀硝酸，再滴加硝酸银溶液，产生浅黄色沉淀”。这行只写眼睛能看到的。再写“所以样品含 Br⁻”。微观依据为 Ag⁺ + Br⁻ → AgBr↓，钠离子没变，省略。|只说“变白了”没点明有固体。范围未知时，单凭白色沉淀不能断言一定是氯化钠，更确定不了阳离子。|白、浅黄、黄依次对应什么？为什么不用盐酸酸化？|AgCl、AgBr、AgI。盐酸带入 Cl⁻，可能造成假阳性。|silver
+选择|某无色溶液的溶质仅为 NaBr。稀硝酸酸化后加硝酸银，可观察到什么？~白色沉淀~浅黄色沉淀~黄色沉淀~溶液变蓝|B|找 Br 这个元素符号。|把 Br⁻ 和 Ag⁺ 配对，再回想银盐的颜色顺序。|NaBr 提供 Br⁻。Ag⁺ + Br⁻ → AgBr↓。A 是 AgCl，C 是 AgI，D 对应有碘单质和淀粉的情境。|混淆浅黄色与黄色
+填空|三瓶分别为 NaCl、NaBr、NaI 溶液。某瓶按稀硝酸酸化、加硝酸银的检验法得到黄色沉淀。写出原阴离子和沉淀的化学式。|I⁻，AgI|问的是原阴离子和固体两种粒子。|颜色逆推银盐，再去掉 Ag⁺。|黄色对应 AgI；其中 Ag 为 +1 价，碘离子应带一个单位负电荷。I₂ 是单质，不是这瓶盐中的阴离子。|把 I⁻ 写成 I₂
+实验|已知样品为 NaCl 或 Na₂CO₃ 溶液。纸上补全检验 Cl⁻ 的操作、阳性现象和结论。|取少量样品，加入过量稀硝酸，若无气泡产生，再滴加硝酸银溶液，若产生白色沉淀，说明样品中含 Cl⁻。|另一候选能与 Ag⁺ 生成沉淀。|先排除 CO₃²⁻，再写试剂、现象、结论。|CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O。排除干扰后，Ag⁺ + Cl⁻ → AgCl↓。盐酸也能除碳酸根，却会污染样品。|写了白色沉淀，漏了检验结论
+选择*|某同学先加稀盐酸，再加硝酸银，出现白色沉淀。一定成立的是？~原液含 Cl⁻~原液是 NaCl~所加盐酸带入了 Cl⁻~原液不含 Br⁻|C|留意“先加”的试剂。|区分原来就有与后来引入。|HCl 在水中电离出 Cl⁻，仅此就能产生白色沉淀。A 无法追溯来源，B 还擅自认定 Na⁺，D 没有排除共存。|忽略试剂带来的离子
+@P01|2.3|速度图里的两块面积|匀变速与分段|初速度不为零，位移为什么要加两项？|把时间切成许多窄条。每条内速度几乎不变，速度乘这小段时间就是小位移。条越细，合计越接近速度图与时间轴围出的有向面积。横轴下方算负。|直线斜率 a = (v−v₀)/t 恒定，故 v = v₀ + at。矩形底 t、高 v₀，三角形底 t、高 at。位移 x = v₀t + ½at²。一半来自三角形，两个 t 分别来自底和高。|v₀ = 2 m/s，a = 3 m/s²，经过 2 s。末速 8 m/s，矩形 4 m，三角形 6 m，共 10 m。另一种算法是梯形 (2+8)×2/2。|分段先标每段起点速度和持续时间。只有同一段恒加速度才能直接用首末速度平均。负加速度的三角形要减。|恒加速度时 x = v₀t + □。两种 t 各从哪来？|½at²，底是时长 t，高是速度变化 at。|area
+填空|小车沿正向匀加速，v–t 直线从 (0 s, 3 m/s) 到 (4 s, 11 m/s)。求 4 s 内位移（m，填数字）。|#28|直线、初速不为零。|面积拆成底边相同的矩形和三角形。|矩形 3×4 = 12 m，三角形 (11−3)×4÷2 = 16 m。合计 28 m。也可用平均速度 7 m/s 乘 4 s。|只算速度增加的三角形
+计算*|车由静止匀加速 3 s 达 6 m/s，再匀速 2 s。① 两段各走多远？② 全程平均速度多大？|① 9 m、12 m。^② 4.2 m/s。|“再匀速”处分界，第二段初速是 6。|画前斜后平的速度图，分别取面积。|① 斜段三角形 6×3÷2 = 9 m。平段矩形 6×2 = 12 m。^② 总位移 21 m 除以总时间 5 s。全程加速度变了，不能直接用 (0+6)/2。|把两段当成一次匀加速
+选择|滑块以 4 m/s 沿正方向匀减速，2 s 后为 2 m/s。哪一个位移式正确（国际单位）？~4×2 + ½×1×2²~4×2 − ½×1×2²~½×1×2²~2×2|B|先选正方向。|斜率带符号，a = (2−4)/2。|a = −1 m/s²，面积 8−2 = 6 m。A 加速，C 漏矩形，D 把末速当全程速度。|把加速度大小直接代成正值
+`)
+bank(`
+@C02|2.2|离子方程式怎么拆|离子反应|为什么烧杯里有四种离子，答案里只写两种？|水中的易溶强电解质几乎全以离子存在。反应前后没变的离子像旁观者，可以约掉。气体、沉淀和水要保留化学式。|先配平分子式，再拆易溶强电解质，再删两侧相同离子。最后按每种原子数、总电荷各查一次。系数乘整个微粒，右上角是电荷。|NaCl + AgNO₃ → AgCl↓ + NaNO₃。左边拆出 Na⁺、Cl⁻、Ag⁺、NO₃⁻；右边只有 NaNO₃ 拆开。约掉 Na⁺ 和 NO₃⁻，得 Ag⁺ + Cl⁻ → AgCl↓，左侧净电荷 0。|沉淀不能拆。稀醋酸是弱电解质，也保留 CH₃COOH。漏掉一个系数常会同时破坏原子和电荷守恒。|稀盐酸与 NaOH 的离子方程式省去了谁？|H⁺ + OH⁻ → H₂O，省去 Na⁺ 和 Cl⁻。|balance
+选择|哪项在稀水溶液离子方程式中通常拆成离子？~AgCl~H₂O~Na₂SO₄~CO₂|C|看溶解性与电离程度。|溶于水且充分电离才拆。|C 拆成 2Na⁺ + SO₄²⁻。A 难溶，B 电离极微弱，D 为分子，均保留。|见盐就拆
+方程式|可溶的 BaCl₂ 与 Na₂SO₄ 溶液混合，生成难溶的硫酸钡。写离子方程式。|Ba²⁺ + SO₄²⁻ → BaSO₄↓|谁进入了固体？|删 Na⁺、Cl⁻，不拆沉淀。|1 个钡离子和 1 个硫酸根离子的电荷抵消，保留整个 SO₄ 原子团。生成白色沉淀，标 ↓。|拆开难溶物或漏沉淀号
+方程式*|澄清的 Na₂CO₃ 溶液与足量稀盐酸反应。写离子方程式。|CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O|足量酸使碳酸根完全转化。|碳酸不稳定，最终看气体和水。|先用 2H⁺ 抵消 −2 电荷，再检查氧有 3 个，氢有 2 个。若起始物是石灰石，CaCO₃ 是固体，不能照搬。|漏酸的系数或把气体写成离子
+综合*|等物质的量的 Ba(OH)₂ 与 H₂SO₄ 稀溶液恰好反应。① 写离子方程式。② 解释导电能力显著下降。|① Ba²⁺ + 2OH⁻ + 2H⁺ + SO₄²⁻ → BaSO₄↓ + 2H₂O^② 自由移动的离子浓度显著减小。|两对离子都发生反应。|并列沉淀和中和，先看一个 Ba(OH)₂ 带几个 OH⁻。|① 每个 Ba²⁺ 同时带来两个 OH⁻，刚好消耗两个 H⁺。^② 原有离子分别进入沉淀和水。不能绝对说一个离子也没有。|只写中和漏掉沉淀
+@C03|2.2|谁得电子，谁是氧化剂|氧化还原|“被氧化”和“氧化剂”为什么指向不同物质？|电子带负电。一个粒子失去电子，化合价升高，发生氧化；它把电子给别人，所以自己叫还原剂。接受电子的叫氧化剂，它自身被还原。|单质为 0 价；常见化合物中 O 通常 −2，H 通常 +1。代数和等于粒子总电荷。失、得电子总数相等。|Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂。两个氯原子各从 0 到 −1，合得 2e⁻。每个 Br⁻ 失去 1e⁻。Cl₂ 是氧化剂，Br₂ 是氧化产物。e⁻ 表示电子。|先圈反应物，才找两种“剂”；若问产物，到箭头右边找。每个原子变价数还要乘变价的原子个数。|升价的反应物失还是得？是哪种剂？|失电子，被氧化，是还原剂。|balance
+选择|Fe + Cu²⁺ → Fe²⁺ + Cu 中，氧化剂是谁？~Fe~Cu²⁺~Fe²⁺~Cu|B|从箭头左边找。|找化合价降低者。|Cu²⁺ 从 +2 降到 0，得电子。A 失电子，C 是氧化产物，D 是还原产物。|把被氧化者当成氧化剂
+填空|SO₂ 中硫是几价？若变成 SO₄²⁻，每个硫原子转移几个电子，方向如何？|+4 价，失去 2 个电子|氧通常为 −2。|分别令代数和为 0 和 −2。|x−4=0 得 +4，y−8=−2 得 +6。升价 2 即失 2e⁻，不能把离子电荷当硫的价态。|忽略硫酸根整体带电
+计算|2Fe²⁺ + Cl₂ → 2Fe³⁺ + 2Cl⁻。0.30 mol Fe²⁺ 完全反应，求转移电子的物质的量和消耗的 Cl₂。|0.30 mol e⁻，0.15 mol Cl₂|每个 Fe²⁺ 只升 1 价。|先算电子，再除以每个 Cl₂ 得到的电子数。|0.30 mol×1 = 0.30 mol 电子。每摩尔氯气得 2 mol 电子，所以 0.30÷2 = 0.15 mol。得失是同一批电子。|把得与失相加
+方程式*|酸性条件下补平 MnO₄⁻ + Fe²⁺ + H⁺ → Mn²⁺ + Fe³⁺ + H₂O。|MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O|锰从 +7 到 +2。|先让 5 个铁各失 1e⁻，再用水平氧、用氢离子平氢。|右侧加 4H₂O 接纳 4 个氧，左侧补 8H⁺。总电荷左 −1+10+8=17，右 2+15=17。|数平原子后没查电荷
+多选*|对反应 Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O，正确的是？~Cl₂ 只作氧化剂~Cl₂ 既被氧化又被还原~ClO⁻ 中氯为 +1 价~每消耗 1 mol Cl₂ 转移 2 mol 电子|BC|氯进入了两种不同产物。|分别算 Cl⁻ 与 ClO⁻ 中氯的价态。|A 漏掉升价，B 正确。C 由 x−2=−1 得 +1。D 一个氯原子升 1 价，另一个降 1 价，转移的是同一个电子，故为 1 mol。|把两边电子数重复相加
+@C04|2.1|氯水里谁在起作用|现象与证据|湿润有色纸条褪色，干燥的却不变，说明什么？|氯气是黄绿色气体，溶入水后部分反应。氯水是混合物，含溶解的 Cl₂、水、次氯酸 HClO 等。盐酸提供 H⁺，使酸碱指示剂变红。|Cl₂ + H₂O ⇌ HCl + HClO。双向箭头表示正逆反应都能发生。HClO 有强氧化性，可使某些有色物质褪色。光照下 2HClO —光照→ 2HCl + O₂↑。|新制氯水滴入少量紫色石蕊溶液，先红后褪色。先红表明酸性，随后颜色消失说明有漂白作用。干、湿对照支持水参与，不能仅据此锁定具体分子。|不要把褪色说成中和。光照久置后 HClO 减少，酸性仍可存在。只看题面记录，不自行操作。|氯水使石蕊先红后褪色，各由什么引起？|H⁺ 使其变红，HClO 氧化漂白。|color
+选择|干燥氯气中，干燥红布未变色，湿润红布褪色。直接支持哪条？~水参与产生漂白作用~干燥氯气能漂白干布~褪色必由盐酸导致~所有有色物质都褪色|A|对照只改了湿度。|限制到实验实际比较的范围。|B 与记录矛盾。C 未单独验证盐酸，D 超出红布样品，A 与干湿差异一致。|把对照结论扩大
+实验|紫色石蕊溶液遇足量新制氯水，写两阶段现象和解释。|先变红后褪色。H⁺ 使石蕊变红，HClO 起漂白作用。|问现象和解释两层。|先写颜色的起点与终点，再各配一种粒子。|新制氯水中有酸，显酸性。次氯酸随后破坏有色物质。“先红后无色”是现象，“有酸性及漂白性”是解释。|把解释写到现象栏
+方程式|氯气被冷的稀 NaOH 溶液吸收，得到氯化钠、次氯酸钠和水。写反应式并指出氯的价态变化。|Cl₂ + 2NaOH → NaCl + NaClO + H₂O，0 → −1、+1|两种含氯产物各一个氯。|先配两个 Na，再看氢氧。|两端均为 2 个氯、2 个钠、2 个氧和 2 个氢。ClO⁻ 中氧是 −2，故氯为 +1。氯气兼作氧化剂和还原剂。|把 NaClO 写成 NaClO₃
+填空|长期光照使氯水漂白能力减弱，写分解反应及原因。|2HClO —光照→ 2HCl + O₂↑，有漂白作用的 HClO 减少。|抓“光照”。|先找不稳定的组分。|一分子氧气要两个氧，故反应物系数为 2。氯化氢溶于水仍显酸性，酸性不代表漂白性。|漏条件或将漂白归因于酸性
+@C05|2.3|海水提溴与提碘|卤素置换|看到淀粉变蓝，就能说原来有碘单质吗？|I⁻ 是无色离子，I₂ 是单质。淀粉溶液遇碘单质显蓝色。若先加入氧化剂，蓝色可能来自刚生成的碘。|在这些水溶液中单质氧化性 Cl₂ > Br₂ > I₂。前面的单质能从后面的卤化物中氧化出单质。例如 Br₂ + 2I⁻ → 2Br⁻ + I₂。|想比较 Br₂ 和 I₂，给含淀粉的 KI 溶液加适量溴水，出现蓝色。若溴水来自氯气氧化溴离子，须排除残余 Cl₂，否则也会有蓝色。|稀溴水呈黄色，饱和溴水呈橙色，碘水呈黄色到浅棕色。换溶剂颜色会变。先检查上一支试管带来了谁。|淀粉变蓝证明检测时有什么？排哪种干扰？|有碘单质。比较溴和碘时要排除残余氯气等氧化剂。|color
+方程式|海水中的 Br⁻ 被 Cl₂ 氧化为 Br₂，写离子方程式。|Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂|卤素单质是双原子分子。|左边需要两个溴离子。|两个 Br⁻ 各失 1e⁻，Cl₂ 共得 2e⁻。两侧总电荷均为 −2。不能把 Br₂ 写成沉淀。|单质下标与离子系数混淆
+实验|含淀粉的 KI 溶液本来无色，加入适量纯溴水后显蓝色。写现象能支持的两个结论。|生成了碘单质，在该条件下 Br₂ 氧化性强于 I₂。|反应前无蓝色，氧化剂来源单一。|写置换式，再从得失电子判断。|Br₂ 把 I⁻ 变为 I₂，本身变成 Br⁻。蓝色是检验 I₂ 的证据，不能说 I⁻ 自己使淀粉显蓝。|把碘离子当作碘单质
+实验*|先用过量氯水处理 KBr，再将所得混合液滴入淀粉 KI 溶液，变蓝。能否证明 Br₂ 的氧化性比 I₂ 强？|不能。剩余的 Cl₂ 也能氧化 I⁻ 生成 I₂，使淀粉溶液变蓝。|“过量”表示有别的氧化剂。|找一个不需要 Br₂ 也能变蓝的途径。|Cl₂ + 2I⁻ → 2Cl⁻ + I₂。若要单独比较，可改用不含氯气的溴水作对照。|忽略过量氧化剂
+综合*|海水提溴示意中，Br₂ 先被 SO₂ 水溶液吸收变成 HBr 和 H₂SO₄，再由 Cl₂ 氧化。① 写吸收反应。② 两次转化有何意义？|① Br₂ + SO₂ + 2H₂O → 2HBr + H₂SO₄^② 将分散的溴富集，再获得溴单质。|中间改变的是溴的存在形态和浓度。|按 S 升 2 价、两个 Br 各降 1 价配平。|① 补 2H₂O 使右边四个氧都有来源。^② 从大量稀海水把溴转到较少吸收液中，便于后续分离。没有凭空增加溴元素。|把富集说成生成更多溴元素
+流程*|题给海藻灰含 I⁻。水浸后过滤，向滤液中加入适量氯水，再用四氯化碳提取。① I⁻ 在滤渣还是滤液？② 写置换反应。③ 富碘层位置与颜色？|① 滤液。^② Cl₂ + 2I⁻ → 2Cl⁻ + I₂。^③ 下层，紫色。|发问按流程顺序推进。|先看物质能否溶于水，再看是否转化为单质。|① 可溶性碘化物进入水相。^② 氯气氧化 I⁻ 生成 I₂，两个离子配成一分子。^③ 碘更易溶于四氯化碳，四氯化碳密度比水大。|以为 I⁻ 可直接萃取成碘单质
+`)
+bank(`
+@C06|1.2|从克到粒子数|物质的量|为什么 18 g 水和 44 g 二氧化碳可以有一样多的分子？|像按打数鸡蛋那样，化学按摩尔数粒子。物质的量 n 的单位是 mol，必须说明数的是原子、分子还是离子。每摩尔约有 6.02×10²³ 个指定粒子，这个比例常数叫 Nₐ（阿伏加德罗常数，单位 mol⁻¹）。|质量 m 除以摩尔质量 M 得 n，因为 g ÷ (g/mol) = mol。再乘 Nₐ 得粒子数 N。M 是每摩尔物质的质量，常用 g/mol 表示，数值等于相对分子质量或相对式量。|H₂O 的 M = 2×1 + 16 = 18 g/mol。9 g 水是 9÷18 = 0.50 mol 水分子。每个分子有 2 个 H，故含 1.0 mol 氢原子，约 6.02×10²³ 个。|摩尔是单位，物质的量是物理量。下标在数原子时才乘，不要把 O₂ 分子和 O 原子混为一谈。|从 m 到 N 经过什么？|m ÷ M = n，n × Nₐ = N，再按指定粒子检查下标。|mol
+填空|8.0 g O₂ 含多少 mol 氧分子？O 的相对原子质量为 16。填数字。|#0.25|对象是 O₂。|先算一摩尔氧分子的质量。|M = 2×16 = 32 g/mol，8.0 g ÷ 32 g/mol = 0.25 mol。若数氧原子才是 0.50 mol。|用原子的摩尔质量除
+计算|11 g CO₂ 含多少个氧原子？C 为 12，O 为 16，Nₐ 取 6.02×10²³ mol⁻¹。|3.01×10²³ 个|求氧原子而非分子。|先算 CO₂ 的 mol，再乘下标 2。|M = 12+2×16 = 44 g/mol。11÷44 = 0.25 mol 分子，氧原子 0.50 mol。乘 Nₐ 得 3.01×10²³。|从分子数到原子数漏乘 2|11÷44×2×6.02 → 3.01，最后带回 ×10²³。
+选择|0.10 mol CaCl₂ 在水中完全电离，共有多少 mol 溶质离子？~0.10~0.20~0.30~0.40|C|问“共”。|写 CaCl₂ → Ca²⁺ + 2Cl⁻。|每份有 1 个钙离子和 2 个氯离子，所以 0.10×3 = 0.30 mol。A 只数钙，B 只数氯，D 把电荷数也算进粒子数。|电荷数当粒子数
+计算*|6.02×10²² 个 NH₃ 分子质量多少克？N 为 14，H 为 1，Nₐ 取 6.02×10²³ mol⁻¹。|1.7 g|给的是个数，方向反过来。|N ÷ Nₐ，再乘 M。|个数相除，10²²/10²³ = 0.10。0.10 mol × (14+3) g/mol = 1.7 g。|把指数差看反
+多选|标况下 0.50 mol O₂，哪些量正确？O 为 16。~约 11.2 L~质量 8 g~含约 6.02×10²³ 个氧原子~含 1 mol 氧分子|AC|粒子名称和标况。|先看 O₂ 下标，再决定乘 2 还是不乘。|A 体积 0.50×22.4 L。B 质量为 0.50×32=16 g。C 氧原子为 1 mol。D 分子为 0.50 mol。|粒子对象未分清
+@C07|1.2 / 项目|体积能否直接除以 22.4|气体换算|同样是 22.4 L，为什么有时不是 1 mol？|气体粒子之间空隙很大，冷热和压强会改变同样多分子占的空间。气体摩尔体积 Vₘ 表示每摩尔气体占多少升。|标准状况约 273 K、101 kPa，气体 Vₘ ≈ 22.4 L/mol，n = V/Vₘ。同温同压下，气体体积比等于物质的量之比。|标况下 560 mL O₂，先除以 1000 得 0.560 L，再除以 22.4 L/mol 得 0.0250 mol。测 Vₘ 则反过来用测得的体积除以已知 n。|标况下水为凝聚态，不能套用气体公式；常温常压也不能直接套 22.4。|22.4 L/mol 有哪两个门槛？|标准状况，且是气体。|mol
+选择|可按约 1 mol 处理的是？~标况 22.4 L 液态水~标况 22.4 L N₂~常温常压 22.4 L O₂~标况 1 L CO₂|B|既要看状态也要看体积。|先排非气体和非标况。|A 不是气体，C 的 Vₘ 不取 22.4，D 只有约 1/22.4 mol，B 满足全部条件。|见升就除 22.4
+填空|同温同压，1.5 L O₂ 与 4.5 L N₂ 的分子数之比？|1∶3|两者都是气体，条件相同。|Vₘ 相等，约掉。|N₁/N₂ = n₁/n₂ = 1.5/4.5。相对分子质量影响质量比，不影响此比。|用摩尔质量比替代
+实验|某实验按固体消耗量算出气体为 0.020 mol，折合标况体积 440 mL。① 测得 Vₘ 是多少？② 漏气造成什么偏差？|① 22.0 L/mol^② 偏小|物质的量独立于收集体积。|按一摩尔折算，判断分子、分母谁变。|① 440 mL = 0.440 L，除以 0.020 mol。^② 漏气使读得的 V 小，n 不变，V/n 变小。|漏气时误认为分母同时减小
+@C08|1.3|配制溶液与误差|浓度与定容|要配 100 mL 盐水，是量取 100 mL 水吗？|溶质是溶进去的物质，溶剂是水等介质。浓度 c 关心每升最终溶液有几摩尔溶质。容量瓶细颈上的刻度用于固定最终体积。|c = n/V，V 用 L。称量、溶解、冷却、转移、洗涤并转入洗液、定容、摇匀。平视凹液面最低处与刻线相切。|配 100 mL 0.200 mol/L NaCl 溶液。V = 0.100 L，n = cV = 0.0200 mol，乘 58.5 g/mol 得 1.17 g。少量水先溶解，再补水至最终体积。|先问溶质是否损失，再问最终体积大还是小。容量瓶内原有少量蒸馏水无妨，最终仍到刻线。|漏洗烧杯、仰视定容分别如何？|漏洗使 n 小，仰视使 V 大。两者均使 c 偏低。|concentration
+计算|配 250 mL 0.100 mol/L NaCl 溶液，M = 58.5 g/mol。理论质量取两位小数。|1.46 g|毫升换升。|先乘 cV 得 n，再乘 M。|250÷1000 = 0.250 L。0.100×0.250 = 0.0250 mol。再乘 58.5 得 1.4625 g，最后舍入。|提前舍入或漏换单位|250÷1000×0.100×58.5 → 1.4625，题目要求保留两位小数。
+选择|以下哪项使配得的浓度偏高？~转移洒出少量溶液后定容~仰视定容~俯视定容~容量瓶内有少量蒸馏水|C|假设其他操作规范。|眼在刻线上方时，视线经过近处刻线，再往下落到液面。|俯视实际液面偏低，V 小故 c 大。A 损失溶质，B 水多，都偏低。D 定容后的总体积不变。|俯视与仰视弄反
+实验|定容超过刻度线，吸去少量混匀的溶液至刻度，能纠正吗？为什么？|不能，应重新配制。混匀后吸走部分溶液，浓度仍偏低。|已经混匀。|吸走的并非纯水。|初次多加水使 V 偏大。吸出一部分均匀溶液，n 和 V 等比例减少，c 不变。|误以为吸出的只有水
+计算*|将 2.0 mol/L 的储备液稀释至 100 mL、0.30 mol/L，需原液多少 mL？|15 mL|稀释前后溶质没有损失。|令 c₁V₁ = c₂V₂。|稀释后有 0.30×0.100 = 0.030 mol。除以 2.0 mol/L 得 0.015 L 即 15 mL。补水到 100 mL。|把最终体积当加水量
+@C09|1.3 / 2.1|粗盐怎样除杂|分离与提纯|去掉杂质时，怎样避免又带进一种杂质？|过滤只拦住不溶性固体。可溶杂质要先变成沉淀。蒸发浓缩用于得到不易挥发的溶质，蒸馏用沸点差异并冷凝回收蒸气。|粗盐水中，Ba²⁺ 除 SO₄²⁻，OH⁻ 除 Mg²⁺，CO₃²⁻ 除 Ca²⁺ 及多余 Ba²⁺。过滤后再用适量盐酸除剩余碱和碳酸根。|题问过量 BaCl₂ 和 Na₂CO₃ 谁先？先钡盐沉硫酸根，再用碳酸钠收走过量的钡。Ba²⁺ + CO₃²⁻ → BaCO₃↓。旁观的 Na⁺ 和 Cl⁻ 正好是需要的。|先酸化再过滤会让部分沉淀溶解。NaOH 的顺序可能不唯一。|粗盐提纯时，碳酸钠除哪两种阳离子？|Ca²⁺ 与过量的 Ba²⁺。
+选择|从含少量泥沙的盐水中先除泥沙，再取得盐晶体。选什么？~蒸馏、过滤~过滤、蒸发结晶~分液、过滤~萃取、蒸馏|B|泥沙不溶，盐溶于水。|先分开固体，再去水。|过滤留下泥沙，滤液蒸发结晶得盐。A 先蒸馏会留下盐与泥沙，C、D 缺少合适的第二液相。|过滤后误取滤渣
+方程式|粗盐水中加 NaOH 去除 Mg²⁺，写沉淀反应的离子方程式。|Mg²⁺ + 2OH⁻ → Mg(OH)₂↓|氢氧化镁难溶。|总电荷需为零。|每个 OH⁻ 带一个负电荷，需要两个，括号使下标作用于整个 OH。|忘记括号和系数
+实验*|某粗盐方案先加过量 Na₂CO₃ 再加过量 BaCl₂，过滤。指出隐患并改正。|过量的 Ba²⁺ 可能残留。将 Na₂CO₃ 放在 BaCl₂ 之后加入，再过滤。|两者均过量。|追踪最后加入的阳离子。|后加的钡即使能除去剩余 CO₃²⁻，也可能自身过量。交换后得到的过量碳酸根可在过滤后用适量稀盐酸除去。|忽略除杂试剂自身过量
+流程*|流程为粗盐溶解 → 除去 Mg²⁺、Ca²⁺、SO₄²⁻ → 过滤 → 调节酸碱性 → 获得精盐。① 过量 NaOH、Na₂CO₃、BaCl₂ 写一种合理顺序。② 最后调节用什么？③ 怎样得晶体？|① NaOH、BaCl₂、Na₂CO₃。^② 过滤后加适量稀盐酸。^③ 蒸发结晶。|追踪多余的 Ba²⁺ 和 CO₃²⁻。|先确保后加的试剂能收走前一步的过量物质。|① 碳酸钠在钡盐后，NaOH 也可在钡盐后、碳酸钠前加。^② 盐酸除去过量的 OH⁻ 和 CO₃²⁻，不会引入目标盐以外的新阴离子。^③ 盐留在液相，除去水才可得晶体。|过滤时误把滤渣当作精盐
+@C10|1.3 / 2.3|哪个液层带走碘|萃取与分液|两层中下层变紫，为什么水层变浅了？|碘在不同溶剂中的溶解能力不同。让它从水中更多进入另一种互不相溶的溶剂叫萃取。把静置后的两液层分开叫分液。|萃取剂应与原溶剂互不相溶，更易溶解目标物且不与有关物质反应。层位看密度，颜色看溶质及溶剂。|教材示意中，四氯化碳比水密度大。碘水呈浅棕色，萃取后下层呈紫色、上层颜色变浅。分液漏斗下层从下口放出，上层从上口倒出。|颜色变浅不一定发生氧化还原，也不等于碘完全消失。仅作虚拟观察。|萃取和分液各解决什么？|前者转移溶质，后者分开互不相溶的液体。|color
+选择|用四氯化碳从碘水中萃取碘，已知其密度比水大。哪层颜色最明显？~上层紫~下层紫~下层蓝色~均匀不分层|B|有机层更重。|先定层位，再看碘在该层的颜色。|密度大在下，碘在四氯化碳中呈紫色。A 上下颠倒，C 混入淀粉反应，D 忽略互不相溶。|靠颜色猜层位
+实验|若题给有机剂 X 能很好溶解碘，但与水任意比互溶，可否用分液漏斗萃取分离碘水中的碘？|不可。X 与水互溶，静置后不能形成两个液层。|“互溶”是决定性条件。|想一想下口能否只放出一种液体。|即使溶解性好，均一溶液仍无法分液。密度不同不保证分层。|只检查溶解性
+填空|若换成比水轻、与水互不相溶、易溶碘且不反应的萃取剂，富碘层在哪里？分液时由哪里取出？|上层，从分液漏斗上口倒出。|已改变密度条件。|富碘层是有机层。|有机层更轻。先从下口放出水层，再从上口倒出有机层，减少两层交叉沾染。|把有机层固定在下方
+流程*|某溶液含溴单质及易溶于水的盐。题给溴易溶于四氯化碳，且该溶剂比水密、沸点高于溴。流程为转移溴 → 分开两层 → 利用沸点差回收溴。① 三步叫什么？② 富溴液层在哪里，呈何色？|① 萃取、分液、蒸馏。^② 下层，红棕色。|转移、分开、沸点差各对应一种操作。|依次判断溶解性、互溶性、挥发性。|① 前两步利用分配和分层，末步根据沸点差分离并冷凝。^② 较密的有机层在下，溴在四氯化碳中呈红棕色，与稀溴水的黄色有别。|把分液和蒸馏混为一谈
+`)
+bank(`
+@C11|1.1 / 绪言|物质、分散系与胶体|分类判断|光穿过雾时为什么看得见一条亮路？|化学研究物质的组成、结构、性质与变化。分类先选标准。只含一种物质是纯净物，同一种元素组成的纯净物是单质。分散系指一种或几种物质分散在另一物质中形成的体系。|按分散质粒径，溶液通常小于 1 nm，胶体约 1～100 nm，浊液通常大于 100 nm。胶体粒子散射光，从侧面可见光路，称丁达尔现象。1 nm 为 10⁻⁹ m。|雾中微小液滴分散在空气里。与食盐溶液比较，胶体从侧面可见光路。胶粒一般能过普通滤纸，不能过合适的半透膜，可用渗析去小离子。|胶体不是一种纯物质。带电胶粒可在电场中定向移动，称电泳。加适当电解质可使粒子聚集沉降，称聚沉。|胶体与溶液的本质分类依据？实验区分依据？|分散质粒子直径不同。实验比较丁达尔现象。
+选择|仅含 O₂ 和 O₃ 的气体属于？~纯净物~单质~化合物~混合物|D|元素相同，分子种类不同。|先数物质种类。|有氧气和臭氧两种物质。A 错。B、C 都要求纯净物。二者互为同素异形体。|只数元素种类
+实验|两瓶分别是氢氧化铁胶体和食盐溶液，要求用光学现象区分，怎样写？|分别用一束光照射，从侧面可见明显光路的是氢氧化铁胶体，无明显光路的是食盐溶液。|必须写观察方向。|比较散射光。|胶粒使光发生散射，侧面看到明亮通路。只写“有丁达尔现象”没有描述观察结果。|只报现象名称
+填空|含 NaCl 的氢氧化铁胶体，欲除去小离子并保留胶粒，普通过滤够吗？写方法与依据。|不够。用合适的半透膜渗析，小离子能通过，胶粒不能。|两者均能通过普通滤纸。|换一种孔径更小的膜。|把胶体置于半透膜袋内，让可扩散的小离子进入外侧水中。胶粒保留在袋内。|把过滤和渗析混用
+@C12|1.1 / 2.2|导电与电离|电解质|固体食盐不导电，为什么仍是电解质？|电流需要能移动的带电粒子。固态盐的离子固定在晶体中，熔化后能移动，溶于水也能自由移动。电离是产生自由移动离子的过程。|电解质是水溶液中或熔融状态下能导电的化合物。单质、混合物都不属于电解质或非电解质。要考察物质自身。|铜是单质，靠电子导电。盐水是混合物，NaCl 才是电解质。蔗糖溶于水主要以分子存在，属于非电解质。|CO₂ 的水溶液能导电，是因为生成了碳酸并电离。强弱看电离程度，不看浓度大小。|铜、盐水、NaCl，哪个是电解质？|只有 NaCl，先限定为化合物。
+选择|下列属于非电解质的是？~Cu~蔗糖~NaCl 溶液~NaOH|B|要先满足化合物。|筛单质和混合物，再看电离。|A 是单质，C 是混合物。D 是强电解质，B 溶于水不电离。|把不导电都归为非电解质
+方程式|Na₂SO₄ 在水中完全电离。写电离方程式。|Na₂SO₄ → 2Na⁺ + SO₄²⁻|硫酸根整体保留。|一个式量中有两个钠。|两个正一价抵消一个负二价。电离不是生成单质，不要写 Na 或 S。|漏离子电荷
+填空|等体积同浓度的稀盐酸和稀醋酸，前者导电能力更强。用电离解释。|HCl 几乎完全电离，醋酸只部分电离，前者自由移动的离子浓度更大。|同浓度指溶入的酸。|比较实际成为离子的比例。|HCl → H⁺ + Cl⁻；CH₃COOH ⇌ H⁺ + CH₃COO⁻。相同形式浓度不能推出相同的 H⁺ 浓度。|把强酸等同于浓酸
+@C13|3.1|硫酸根怎样排除干扰|物质检验|加钡盐有白色沉淀就可以判定 SO₄²⁻ 吗？|能和 Ba²⁺ 生成白色固体的还有 CO₃²⁻、SO₃²⁻。稀盐酸能先把这两类干扰离子变为气体和水；BaSO₄ 在稀盐酸中难溶。|常见限定体系中，先加入足量稀盐酸，确认无沉淀或排除干扰后取清液，再加 BaCl₂ 溶液。白色沉淀支持 SO₄²⁻ 存在。|Na₂SO₄ 与 Na₂CO₃ 二选一。先加足量稀盐酸无明显现象，再加 BaCl₂ 出现白色沉淀，故含 SO₄²⁻。Ba²⁺ + SO₄²⁻ → BaSO₄↓。|不能用硫酸酸化。若有亚硫酸根，硝酸可能把它氧化成硫酸根。若原来有 Ag⁺，加盐酸就会出现白色沉淀。|检验硫酸根先加什么，再加什么？|先用稀盐酸排干扰，再对清液加氯化钡。|silver
+选择|待测液可能含 CO₃²⁻、SO₃²⁻。检验 SO₄²⁻，首选哪组？~稀硫酸、BaCl₂~稀盐酸、BaCl₂~稀硝酸、BaCl₂~只加 BaCl₂|B|不能自己引入待测离子。|考虑原有离子是否会被氧化。|A 带入 SO₄²⁻，C 可能氧化 SO₃²⁻，D 不能排除其他白色钡盐。B 排除这些干扰。|混用硝酸和盐酸
+实验|已知只含 Na₂SO₄ 或 Na₂CO₃，给出支持前者的完整检验记录。|取样，加入足量稀盐酸，无明显现象；再滴加氯化钡溶液，出现白色沉淀，说明含 SO₄²⁻。|先写加酸这一步的现象。|排除碳酸根，再成沉淀。|若为 Na₂CO₃，加酸会放出 CO₂。剩余的候选中，只有硫酸根能在此时与 Ba²⁺ 成白色沉淀。|没写先加酸的结果
+实验*|某无色溶液加稀盐酸立即有白色沉淀，再滴 BaCl₂，仍可见白色沉淀。能否凭此确认硫酸根？|不能。原样可能含 Ag⁺，已有的 AgCl 会干扰。应排除干扰后观察清液中是否新生成沉淀。|“仍可见”不代表“新生成”。|追溯沉淀何时出现。|加入盐酸带入了 Cl⁻，能与 Ag⁺ 生成 AgCl↓。若不分开，无法确定第二步有无新的沉淀。|把已有沉淀算作新现象
+多选*|已知原液只可能为 Na₂CO₃ 或 Na₂SO₄，下列哪些证据可以支持为后者？~仅加 BaCl₂ 得白色沉淀~加足量稀盐酸无明显现象，再加 BaCl₂ 有白色沉淀~加稀硫酸后再加 BaCl₂ 出现白色沉淀~加 BaCl₂ 得白色沉淀，沉淀不溶于足量稀盐酸|BD|区分两个候选均能发生的现象。|比较 BaCO₃ 和 BaSO₄ 的酸溶性。|A 两者都能给白色沉淀。B 排除了碳酸根。C 引入硫酸根。D 在限定的两种候选中可用酸溶性区分，不能照搬到任意未知液。|忽略试剂引入待检离子
+@C14|3.1|二氧化硫的三种表现|现象与证据|同样是褪色，为什么有时写漂白性，有时写还原性？|品红是一种红色染料，SO₂ 与某些有色物质结合生成不稳定的无色物质。另一类试剂如酸性高锰酸钾，本身是氧化剂，颜色变化来自电子转移。|SO₂ 使品红褪色、加热后可恢复红色，体现漂白性。使酸性 KMnO₄ 紫色褪去，体现还原性。SO₂ 中硫为 +4 价，可升到 +6 也可降低。|饱和溴水的橙色褪去。Br₂ + SO₂ + 2H₂O → 2HBr + H₂SO₄。S 升价，SO₂ 是还原剂。若与 H₂S 生成淡黄色硫，则 SO₂ 中 S 降价。|不能只凭使澄清石灰水浑浊就认定 CO₂，SO₂ 也能生成白色沉淀。仅讨论课堂记录。|品红、酸性高锰酸钾褪色各说明什么？|前者体现漂白性，后者体现还原性。|color
+选择|已知气体是 SO₂，哪项最直接说明还原性？~使品红褪色~使酸性高锰酸钾溶液褪色~溶于水~使石灰水浑浊|B|看试剂是否为氧化剂。|还原剂会使氧化剂被还原。|B 中 Mn 的价态降低。A 常表示漂白，C 是溶解现象，D 可以仅是酸性氧化物与碱反应。|用褪色二字代替判断
+实验|只可能是 SO₂ 或 CO₂。依据品红的记录如何确认前者？写变化及加热后的现象。|气体使红色品红溶液褪色，加热后恢复红色，据此在这两个候选中判为 SO₂。|注意限定和恢复过程。|回忆不稳定的无色物质。|SO₂ 与品红结合后使颜色消失，加热时无色物质分解。两者都能使石灰水浑浊，不能用浑浊区分。|漏恢复颜色
+方程式|SO₂ 和 H₂S 反应生成硫和水，配平并判断氧化剂。|SO₂ + 2H₂S → 3S↓ + 2H₂O（水溶液中），SO₂ 为氧化剂。|硫分别从 +4、−2 变为 0。|得到 4 个电子需要两份各失 2 个。|SO₂ 中硫降价，因此是氧化剂。2 个 H₂S 提供 4 个 H，配成两份水。若描述气相反应，生成固态硫不写溶液沉淀号。|默认 SO₂ 永远是还原剂
+@C15|3.1|铜与浓硫酸|条件与守恒|为什么铜在稀硫酸中不冒气泡，加热浓硫酸的题却有气体？|稀硫酸中的 H⁺ 通常不能把铜氧化。热浓硫酸有强氧化性，部分 +6 价硫得电子变为 +4 价硫。铜从 0 价变 +2。|Cu + 2H₂SO₄(浓) —加热→ CuSO₄ + SO₂↑ + 2H₂O。一份酸提供硫酸根，另一份中硫被还原。|若 0.10 mol 铜完全反应，按系数消耗 0.20 mol 硫酸，其中被还原的只有 0.10 mol。气体为 SO₂，得到的硫酸铜稀溶液呈蓝色。|反应使浓酸变稀，不能用有限的初始酸量直接推断全部反应。浓硫酸吸收已有水叫吸水性，夺取化合物中的氢氧形成水叫脱水性。|每 1 mol Cu 消耗几 mol 酸？其中多少被还原？|消耗 2 mol 硫酸，其中 1 mol 被还原。
+方程式|默写铜与热浓硫酸反应的化学方程式，标出条件。|Cu + 2H₂SO₄(浓) —加热→ CuSO₄ + SO₂↑ + 2H₂O|浓、热、铜。|先配铜盐和 SO₂ 各一份。|右侧两个硫来自两份酸，4 个氢配两份水。氧两边各 8 个。铜不能从稀硫酸中置换出氢气。|漏浓酸或加热
+填空|足量热浓硫酸与 0.20 mol Cu 反应完全，被还原的硫酸有几 mol？填数字。|#0.2|问“被还原的”。|只跟踪化合价发生变化的硫。|每个铜失 2e⁻，一个 +6 价硫恰好接收 2e⁻。故被还原的酸与铜等物质的量。总消耗酸才是 0.40 mol。|把总量当变价量
+选择|浓硫酸使蔗糖逐渐变黑，主要表现什么性质？~吸水性~脱水性~挥发性~碱性|B|糖中的氢氧是化合物组成的一部分。|判断水是否原来就存在。|夺取蔗糖中的氢氧形成水并留下黑色碳，体现脱水性。吸水指吸收现成水分，挥发和碱性都不能解释碳化。|混淆吸水与脱水
+@C16|3.2|氨和铵根的证据链|气体检验|题目问原液中的离子，为什么答案要写一张湿试纸？|NH₄⁺ 是铵根，带正电。NH₃ 是氨分子，可逸出。氨极易溶于水，在水中产生 OH⁻，所以湿润的红色石蕊试纸会变蓝。|铵盐与强碱共热时，NH₄⁺ + OH⁻ —加热→ NH₃↑ + H₂O。只用虚拟实验记录。|已知样品是 NaCl 或 NH₄Cl。试卷写“取样，加入 NaOH 溶液并加热，产生能使湿润红色石蕊试纸变蓝的气体，因此含 NH₄⁺”。|无色气体不是充分证据。写清试纸初色、湿润、终色，不能直接闻气体。|铵根检验中试纸怎样变化？|湿润红色石蕊试纸变蓝，检出氨，再推出原样含铵根。|color
+选择|检验 NH₃ 的试纸记录应是哪条？~干燥红色石蕊变蓝~湿润蓝色石蕊变红~湿润红色石蕊变蓝~湿润红色石蕊褪色|C|氨的水溶液显碱性。|需要水，碱使红变蓝。|A 少水，B 指酸性，D 是漂白，只有 C 同时满足。|记反试纸颜色
+方程式|写 NH₄Cl 溶液与 NaOH 溶液加热放出氨的离子方程式。|NH₄⁺ + OH⁻ —加热→ NH₃↑ + H₂O|气体逸出。|去 Na⁺、Cl⁻。|左侧电荷 0，氢共 5 个。氨分子不带电。气体逸出标 ↑，条件写加热。|把气体写作铵根
+实验|已知为 K₂SO₄ 或 (NH₄)₂SO₄。题给加碱加热有气泡。还缺哪一项观察，才能完整说明含哪种阳离子？|气体使湿润红色石蕊试纸变蓝，说明有氨气生成，样品含 NH₄⁺。|把气泡变成可确认的气体。|从碱性气体倒推阳离子。|气泡没有说明成分。先通过试纸判断气体，再回到原液。硫酸根为共同离子，检验它不能区分。|写到氨气就停止
+@C17|3.2 / 3.3|氮的转化和酸雨|元素循环|无色气体接触空气后变红棕色，怎样找到反应前的物质？|NO 是无色气体，NO₂ 呈红棕色。N₂ 变为含氮化合物叫固氮。雷电等过程可使氮与氧化合，氮氧化物和硫氧化物都可能参与酸雨形成。|N₂ + O₂ —放电→ 2NO；2NO + O₂ → 2NO₂；3NO₂ + H₂O → 2HNO₃ + NO。硝酸具有强氧化性。|铜与稀硝酸反应常得 NO。Cu 由 0 升到 +2，N 由 +5 降到 +2。失得电子最小公倍数是 6，所以先配 3Cu 与 2NO，再配盐和水。|浓硝酸与铜常给 NO₂。看到容器外变红棕，不能直接把反应产生的气体写成 NO₂。酸雨通常指 pH 小于 5.6 的降水。|NO 接触空气怎样变？NO₂ 遇水呢？|2NO + O₂ → 2NO₂，3NO₂ + H₂O → 2HNO₃ + NO。
+填空|某氮氧化物起初无色，遇空气变红棕色。写原气体和变化方程式。|NO，2NO + O₂ → 2NO₂|颜色发生在接触空气后。|空气提供氧气。|NO 的氮为 +2 价，氧化成 +4 价的 NO₂。2 个 NO 恰好需要一个 O₂。|把前后气体对调
+方程式*|铜与稀硝酸生成硝酸铜、NO 和水，配平方程式。|3Cu + 8HNO₃(稀) → 3Cu(NO₃)₂ + 2NO↑ + 4H₂O|铜每个失 2e⁻，氮每个得 3e⁻。|3 个铜对应 2 个 NO。|铜盐还需 6 个硝酸根，加上变价的 2 个氮，共 8 份酸；8 个氢配 4 份水。不能只写两份酸。|漏掉生成铜盐所需硝酸根
+选择|哪项是固氮？~氨气生成铵盐~N₂ 和 H₂ 合成氨~NO 转为 NO₂~蒸馏液态空气得到氮气|B|必须从游离态氮出发。|看 N₂ 是否变成化合物。|B 为 N₂ + 3H₂ ⇌ 2NH₃（高温、高压、催化剂）。A、C 起点已是化合态；D 是物理分离。|把任意含氮反应当作固氮
+综合|① 写铜与浓硝酸生成 NO₂ 的方程式。② 举出一种减少酸雨前体物排放的措施并指出对象。|① Cu + 4HNO₃(浓) → Cu(NO₃)₂ + 2NO₂↑ + 2H₂O^② 对燃煤烟气脱硫，减少 SO₂ 排放。|浓酸时氮从 +5 到 +4。|铜失 2e⁻，需两个变价的氮。|① 另有两个硝酸根成盐，四个氢形成两份水。^② 硫氧化物可形成硫酸，氮氧化物也可能形成硝酸，因此尾气脱硝也合理。|只写保护环境没写对象
+@C18|3.3 / 项目|结晶水如何测定|称量与误差|为什么两次读数之差才是水的质量？|结晶水是晶体组成的一部分。CuSO₄·xH₂O 中的小点表示每一份硫酸铜配 x 份水。受热充分失水时蓝色晶体变成白色粉末，前提是硫酸铜未分解。|先扣容器。x = (失水质量/18)/(无水盐质量/160)。反复加热、冷却、称量至恒重，检验质量不再明显变化。|空容器 20.00 g，加晶体 22.50 g，恒重 21.60 g。水 0.90 g，即 0.050 mol；盐 1.60 g，即 0.010 mol。数目比 5∶1，x = 5。|未充分失水使失水量偏小，剩余物偏重，两项都令 x 偏小。粉末飞溅则相反。|恒重前若吸湿，测得 x 如何？|偏小。水少算，盐多算。
+计算|空坩埚 16.00 g，连晶体 21.00 g，完全失水后连坩埚 19.20 g。求结晶水质量分数。|36%|问水占原晶体的比例。|先用两次总质量相减，再扣掉空坩埚。|失水 1.80 g，晶体 5.00 g。1.80÷5.00×100% = 36%。分母不能用无水盐质量。|未扣容器
+实验|加热中有无水盐粉末飞溅，用质量法求 x 结果怎样？|偏大。失水质量被高估，剩余无水盐质量被低估。|天平只看到质量减少。|将飞溅和蒸发区分。|前后差值把损失的盐也算成水，分子变大，分母变小，所以比值偏大。|误以为损失样品一定偏小
+计算*|某水合硫酸铜样品完全失水，减少 0.72 g，余下无水盐 1.28 g。M(水)=18、M(盐)=160，单位 g/mol。求 x。|5|x 是个数比。|分别把两份质量换成 mol。|0.72÷18 = 0.040 mol，1.28÷160 = 0.008 mol，相除为 5。质量比不是原子团数之比。|直接用克数相除|(0.72÷18)÷(1.28÷160) → 5，检验是否接近小整数。
+`)
+bank(`
+@C19|4.2|核素、离子与电子数|粒子计数|³⁷Cl⁻ 最外面的三个数字各管什么？|元素由核内质子数 Z 决定。一种确定了质子和中子数的原子叫核素。质子带正电，中子不带电，电子带负电。|质量数 A = Z + 中子数。左上角是 A，左下角是 Z，右上角是电荷。阳离子减电子，阴离子加电子。质子相同、中子不同的核素互为同位素。|氯的 Z = 17。³⁷Cl⁻ 有 17 个质子、20 个中子、18 个电子。³⁵Cl 和 ³⁷Cl 互为同位素；³⁵Cl 得电子不是产生新核素。|周期表里的相对原子质量常为按丰度加权的平均值，不能直接充当任一核素的质量数。|²³Na⁺ 的质子、中子、电子数？Z = 11。|11、12、10。|atom
+填空|²⁴Mg²⁺ 的 Z = 12，依次写质子、中子和电子数。|12、12、10|右上的 2+ 只改变核外。|质量数减质子数求中子数。|中子有 24−12 = 12 个。净带两个正电，故电子数 12−2 = 10。|正电荷误加电子
+选择|哪一对互为同位素？~¹H 与 ²H~O₂ 与 O₃~Na 与 Na⁺~¹⁴C 与 ¹⁴N|A|看核内。|同质子、异中子。|A 的氢核中子数相差 1；B 是同素异形体；C 电子数不同；D 质量数相同而质子数不同。|混淆同素异形体与同位素
+计算*|天然氯简化为 ³⁵Cl 占 75%、³⁷Cl 占 25%，以质量数近似相对原子质量，求加权平均值。|35.5|百分比是原子个数占比。|想象 100 个氯原子。|总计 35×75+37×25，除以 100。直接取中点 36 相当于两类各占一半。|忘按丰度加权|35×0.75+37×0.25 → 35.5，应更靠近 35。
+填空*|R²⁺ 有 a 个电子、b 个中子，写核电荷数及质量数。|a+2，a+b+2|离子比中性原子少两个电子。|先还原成原子。|R 的质子数为 a+2，质量数是这个数加 b。电离不改变原子核。|把电子数直接当核电荷数
+@C20|4.1 / 4.3|电子层与周期律|周期递变|同一周期从左到右，为什么半径通常变小？|把电子所在的主要能量层次想成不同层。对前 18 号元素的基态原子，先从内往外排，第一层最多 2 个，第二层最多 8 个，第三层在这段范围内最多排到 8 个。|主族原子电子层数对应周期，最外层电子数通常对应主族序数。同行主族从左往右，核电荷增大，半径总体减小，金属性减弱。同主族往下电子层增多，半径一般增大。|Na、Mg、Al 分别排 2,8,1；2,8,2；2,8,3。核对外层电子吸引增强，原子半径 Na > Mg > Al。相同电子层结构的 Na⁺、Mg²⁺ 中，Mg²⁺ 核电荷更大，半径更小。|核外电子排布示意图是模型，不是行星轨迹。用中性原子判断周期位置，不能直接拿离子的层数。|Cl⁻ 为 2,8,8，Cl 位于哪里？|Cl 原子为 2,8,7，第三周期第 ⅦA 族（第 17 族）。|atom
+作图|画出 16 号元素原子和其二价阴离子的结构示意图，用文字注明各层电子数。|核均标 +16，S 为 2、8、6，S²⁻ 为 2、8、8。|原子核不变。|阴离子多两个电子。|画同心三层线，从里向外标数。原子核外总和 16，离子为 18。|把核电荷改成 +18
+选择|Na⁺、Mg²⁺、Al³⁺ 中半径最大的是？~Na⁺~Mg²⁺~Al³⁺~一样大|A|三者都是 10 个电子。|相同电子构型比核电荷。|核电荷数 11、12、13，越大束缚越强，半径越小，故 B、C 更小，D 忽略核电荷。|等电子就认为等半径
+实验|要比较氯、溴非金属性强弱，选择“氯水使 KBr 溶液生成 Br₂”还是“氯气颜色较浅”？说明。|选置换反应。Cl₂ 可氧化 Br⁻ 成 Br₂，表明氯单质在此条件下氧化性更强，支持氯非金属性更强。|化学性质要用反应证据。|比较得电子能力。|同主族由上到下非金属性总体减弱。颜色深浅属于物理性质，不能用作氧化性强弱的证据。|把颜色深浅当氧化性
+@C21|4.4|离子键、共价键与电子式|结构表达|NaCl 和 HCl 都有氯，为什么画法不同？|化学键是相邻原子或离子之间的强烈相互作用。离子键来自带相反电荷离子的静电作用；共价键靠原子间的共用电子对形成。一对电子在电子式中画两点。|NaCl 画分开的 Na⁺ 与带方括号、负电荷的 Cl⁻，氯周围四对电子。HCl 画 H:Cl，氯另有三对孤电子。结构式 H—Cl 的一条短线代表一对共用电子。|水分子的电子式可先画 H:O:H，再在 O 上下各补一对孤电子。氧的身边数到 8 个电子，每个氢身边数到 2 个。|一种化合物中可有多种键。NaOH 中 Na⁺ 与 OH⁻ 间为离子键，OH⁻ 内部为共价键。|N₂ 的结构式和孤电子对数？|N≡N，两个氮各有一对孤电子。
+选择|哪种物质同时含离子键和共价键？~HCl~NaCl~Na₂SO₄~Cl₂|C|找多原子离子。|先看粒子间，再看粒子内。|C 有 Na⁺ 与 SO₄²⁻ 之间的离子键，硫酸根内有共价键。A、D 只有共价键，B 只有离子键。|忽略原子团内部
+作图|画 Cl₂ 电子式，并写结构式，指出每个氯的孤电子对数。|两 Cl 中间一对共用电子，每个 Cl 外侧另三对孤电子。结构式 Cl—Cl。|每个氯原子贡献 7 个价电子。|两边各拿一个电子共用。|共有 14 个价电子，减去共用的 2 个，还剩 12 个，平均分给两个 Cl 各 6 个。结构式省略孤电子对。|只画共用电子对
+作图|用电子式表示 MgCl₂ 的最终离子组合。|两个 [Cl]⁻ 分列 Mg²⁺ 两侧，每个方括号内氯周围各画四对电子。|镁失两个电子。|一个氯只接受一个电子。|Mg 原子排布 2,8,2，两个 Cl 各得 1e⁻。写出两个独立的阴离子和一个镁离子，总电荷为零，不画共用短线。|漏方括号或氯离子个数
+@C22|2.1|氯气装置题怎么读|气体流程|试卷中洗气瓶、干燥瓶和最后一瓶碱液为什么不能互换？|先在纸上追踪气流。教材反应产生的氯气可能混有挥发出的 HCl 和水蒸气。洗气除特定杂质，干燥除水，尾气处理减少污染。这里仅分析课堂装置，氯气有毒。|MnO₂ + 4HCl(浓) —加热→ MnCl₂ + Cl₂↑ + 2H₂O。饱和食盐水除 HCl 并减少 Cl₂ 损失，浓硫酸吸水。最后用碱液吸收剩余 Cl₂。|若问为何先洗后干，水溶液洗气会再次带入水蒸气，所以干燥在后。若问能否用 NaOH 洗掉 HCl，写“也会消耗目标气体 Cl₂”。|装置作用要点名被除去的物质，不能只说净化。实验条件和气体性质必须一起看。|洗气、干燥、尾气三处各针对谁？|HCl、水蒸气、剩余 Cl₂。
+方程式|题给二氧化锰与热浓盐酸反应生成氯化锰、氯气和水，写方程式。|MnO₂ + 4HCl(浓) —加热→ MnCl₂ + Cl₂↑ + 2H₂O|Mn 从 +4 变 +2。|两份 Cl⁻ 失电子，另两份成盐。|两个氧配成两份水，需要四个 H。四个氯中只有两个升价。|把全部氯都算作还原剂
+实验|在纸面流程中，为什么不能把碱液吸收瓶放在收集氯气之前作除杂瓶？|碱液也会与 Cl₂ 反应，导致目标气体损失。|需要保留目标物。|除杂剂必须具有选择性。|Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O（冷、稀碱）。这个性质适合末端吸收。|只考虑能否除去杂质
+实验|流程将浓硫酸干燥安排在饱和食盐水洗气之前。为何不能得到干燥氯气？|气体离开洗气瓶时重新带入水蒸气，应先洗气再干燥。|最后接触的是水溶液。|从出口往前查。|前面即使已除水，水溶液上方仍有水蒸气。规范表达写清重新引入的杂质。|只说顺序错没说原因
+`)
+bank(`
+@P02|2.2|自由落体的最后一秒|累计位移作差|为什么最后一秒不能直接算 ½g×1²？|从静止释放，只受重力，近地面取向下为正，重力加速度 g 近似不变。总时间 T 秒，最后一秒开始时已落了 T−1 秒，有了向下速度。|从释放点累计 h(t)=½gt²。最后一秒 Δh = h(T)−h(T−1 s) = g(T−0.5 s) × 1 s（这里 T 表示总时长）。也可从最后一秒的初速 g(T−1 s) 接着算。|取 g=10 m/s²，T=3 s。第 2 秒末在 20 m，第 3 秒末在 45 m，差 25 m。换起点检查，20 m/s×1 s + 5 m = 25 m。|先标三个时刻。第 3 秒内指 2～3 s，前 3 秒是 0～3 s，第 3 秒末问的是一个时刻。|用两个累计量写出最后 1 s 位移。|½gT² − ½g(T−1 s)²。|fall
+填空|小球自由落体 4 s 触地，g=10 m/s²。最后 1 s 下落多少米？填数字。|#35|最后一秒是第 3 秒末到第 4 秒末。|求 h(4) 和 h(3)。|5×16−5×9 = 80−45 = 35 m。还可算 30×1+5。5 m 仅对应第 1 秒。|把最后一秒当成从静止开始
+计算*|自由落体最后 1 s 下落 45 m，g=10 m/s²。① 求总时间。② 求下落高度。|① 5 s^② 125 m|把总时间设为 T 秒。|从释放点算两次，先写差再展开平方。|① 5[T²−(T−1)²]=45，化为 10T−5=45。^② 代回 5×5²=125 m。快解是末秒平均速度 45 m/s，末速比它多 5 m/s。|把 45 m 当总高度
+选择|两物体在同一地点先后相隔 1 s 自由下落，均未落地。后者释放后怎样？~速度差不变，间距增大~速度差增大~间距不变~间距减小|A|两者都有相同的 g。|先行者领先的 1 s 带来速度优势。|每秒速度增加量相同，故 B 错。先行者始终更快，间距每秒增加相同的量，C、D 错。|等加速度误判等速度
+计算|直尺从静止释放后下落 19.6 cm 被捏住，取 g=9.8 m/s²。估计反应时间。|0.20 s|从静止、厘米。|把 h 换成米，取时间正根。|h=0.196 m，t=√(2h/g)=√0.04 s=0.20 s。手指捏合耗时也会影响估计。|未把 cm 换成 m|√(2×0.196÷9.8) → 0.2，舍去负时间。
+@P03|2.3|刹车、停车与反向|停止条件|刹车 6 s 后，算出负速度说明什么？|先画时间线。刹车模型往往只写到停车，停住后速度为零。若题目改成小球沿光滑斜面上滑，重力分量持续存在，小球会往回滑。|取初速度方向为正。匀减速 a<0，令 v₀+at=0 得停车时刻 tₛ=−v₀/a。只减速到停时，运动时间取观察时间和 tₛ 较小者。|12 m/s 的车以 3 m/s² 减速，4 s 停。问 6 s 内位移，取三角形底 4 s，高 12 m/s，得 24 m，后两秒不再增加。|若还有反应时间，先加匀速反应距离。没有给时间可用 v²−v₀²=2ax，由两条含 t 的式子消掉 t 得到。|刹车题先算哪一个时刻？|令 v=0 求 tₛ，再与题给时间比较。|brake
+填空|汽车以 20 m/s 行驶，刹车后以 5 m/s² 匀减速，停车后静止。6 s 内位移为多少米？填数字。|#40|停车后静止。|先用 20÷5 判断实际运动时间。|4 s 停止。位移取底 4、高 20 的三角形，得 40 m。6 s 代入会把不存在的反向路程扣掉。|没先判断是否停车
+综合*|车速 54 km/h，反应时间 0.6 s，此后以 5 m/s² 匀减速。① 反应距离？② 需至少多远才能停住？|① 9 m^② 31.5 m|反应时还没刹车。|除以 3.6 换为 m/s，分成矩形和三角形。|① 15×0.6=9 m。^② 3 s 刹停，刹车距离 15×3÷2=22.5 m。两段相加。|把反应时间也按减速算|54÷3.6 → 15，再算 15×0.6+15×15÷(2×5) → 31.5。
+选择|小球沿足够长的光滑斜面向上，v₀=6 m/s，a=−2 m/s²，取向上为正。第 4 秒末速度？~0~2 m/s~−2 m/s~−8 m/s|C|斜面光滑，过最高点仍有加速度。|用同一个 a 算到 4 s。|6−2×4=−2 m/s。A 套用停车，B 丢方向，D 只算变化量。|把返回过程当作停车
+计算*|车从 18 m/s 刹到 6 m/s 用去 48 m，匀减速。① 加速度？② 保持此减速度还需多少米停车？|① −3 m/s²（沿初速为正）^② 6 m|没有时间，给了两端速度。|用 v²−v₀²=2ax，下一段从 6 开始。|① a=(36−324)/96=−3 m/s²。^② x=(0−36)/(−6)=6 m。总刹车距离 54 m，不是剩余距离。|第二段又用原始初速
+@P04|1.1 / 1.2|谁在动，走了多远|参考系与位移|绕场一圈，为什么计步器有数而位移为零？|描述运动先选作参照的物体。只关心整体位置且大小形状无影响时，可把物体看成有质量的点。路程沿轨迹累加，位移是从初位置指向末位置的有向线段。|一维坐标轴选正向，Δx = x末 − x初。坐标随时间图的纵坐标是位置，两点斜率表示区间平均速度。|从 x=−2 m 走到 5 m，再回 1 m，路程 7+4=11 m，位移 1−(−2)=3 m。|坐标为负只表示在原点负侧，运动方向看斜率。|质点能否忽略质量？位移看什么？|不能。只忽略形状和大小的影响。位移看起点与终点。
+选择|哪种研究可把列车当质点？~整车通过短桥所需时间~车轮转动~上海至北京全程平均速度的粗估~车厢内座位分布|C|尺度相对哪段距离？|看车长是否进入所求量。|A 需桥长加车长，B、D 关心内部细节。C 车长与全程相比可忽略。|只按物体大小判断质点
+填空|甲、乙并排同向匀速各以 15 m/s 行驶。以甲为参考系，乙速度多大？以地面为参考系，乙 3 s 位移大小？|0，45 m|先后换了参考系。|同向速度相减，再算地面位移。|两车相对位置不变；对地 15×3=45 m。不能沿用甲车系的静止结论。|忘了切换参考系
+作图|沿 x 轴从 +3 m 到 −2 m，再回到 0。画位移箭头，写位移和路程。|箭头从 +3 指向 0。位移 −3 m，路程 7 m。|最终位置是原点。|一根箭头连接始末位置。|0−3=−3 m。分段长度为 5 m 与 2 m。位移的负号只代表方向。|把路程当位移
+@P05|1.3 / 1.4|读图先认纵轴|运动图像|一条水平线，车在停着还是匀速走？|位置图 x–t 的斜率是速度 v；速度图 v–t 的斜率是加速度 a。平均速度是位移除以时间，瞬时速度对应极短时间内的平均速度的极限。|a = Δv/Δt，单位 m/s²。v、a 同号则速率增大，异号则减小。v–t 面积有方向，求路程时把各段面积绝对值相加。|v 从 −6 m/s 经 2 s 线性变为 −2 m/s，a = [−2−(−6)]/2 = 2 m/s²，速度方向仍为负，速率在减小。|图线相交只代表纵坐标相等。速度相同不一定相遇。|v–t 图上斜率、面积、过横轴各表示什么？|加速度、位移、瞬时速度为零。穿过横轴并变号才反向。|area
+选择|x–t 图在 2～5 s 为 x=4 m 的水平直线。此段物体怎样？~匀速 4 m/s~静止~匀加速~向负向走|B|纵轴为位置。|斜率是零。|位置没变，速度一直为零。A 把坐标当速度，C、D 都需要位置变化。|没看纵轴
+填空|沿直线运动，2 s 内速度从 −3 m/s 变为 +5 m/s。平均加速度是多少 m/s²？填数字。|#4|初速度带负号。|末减初再除时长。|[5−(−3)]/2=4 m/s²。速率差除以时间不表示平均加速度。|把速度矢量只取大小
+作图*|v 从 +4 m/s 用 3 s 线性变到 −2 m/s。① 画 v–t 图并标反向时刻。② 求位移和路程。|① 连 (0,4) 和 (3,−2)，2 s 过零。^② 位移 3 m，路程 5 m。|穿过横轴。|求斜率，再拆两个三角形。|① a=−2 m/s²，令 4−2t=0。^② 正面积 4 m、负面积 −1 m。相加是 3 m，绝对值相加是 5 m。|负面积处理错
+综合*|甲乙同地同向，甲恒速 4 m/s，乙从静止以 2 m/s² 加速。① 何时同速？② 出发后何时再相遇？|① 2 s^② 4 s|出发点相同。|同速看纵坐标，相遇比面积。|① 2t=4。^② 乙位移 ½×2t² 等于甲的 4t，舍去 t=0。乙同速时还落后 4 m。|把同速当相遇
+多选*|一条 v–t 直线从 (0,−4) 到 (4,4)，单位为 s 和 m/s。哪些说法正确？~加速度方向始终为正~前两秒速率增大~总位移为零~第 2 秒末加速度为零|AC|图线斜率恒定，穿过横轴。|分开看速度的大小、符号和变化率。|A 斜率为 2 m/s²。B 前两秒速率从 4 减到 0。C 两个三角形有向面积相消。D 速度为零时斜率仍不为零。|认为速度为零加速度也为零
+@P06|2.1 / 2.2|伽利略与光电门|DIS 测速|一束光怎样测出某一刻的速度？|伽利略用斜面减小运动的加速度，让时间更易测，再合理外推到落体。DIS 是数字化信息系统。遮光片挡住光束时，光电门记录挡光时间。|片宽 d 除以挡光时间 Δt 得这段平均速度。足够窄时近似瞬时速度。位移传感器记录位置随时间的变化，不能与光电门混为一谈。|宽 2.0 cm，挡光 0.010 s，0.020 m÷0.010 s = 2.0 m/s。按匀变速模型，恰等于这段时间中点的瞬时速度。|缩小宽度能减小平均代瞬时的偏差，但过窄会放大计时分辨率影响。|光电门给出什么？如何近似瞬时速度？|挡光时长，窄片宽除以挡光时长。
+选择|伽利略研究落体时用斜面，主要为？~消除重力~使运动变慢便于计时~让小球匀速~直接证明真空无阻力|B|当时短时间难测。|把快速过程放慢。|斜面减小沿斜面加速度。A 重力仍在，C 仍加速，D 斜面不是直接的真空实验。|将减小加速度说成消除
+实验|挡光片宽 1.5 cm，挡光时间 5.0 ms。估算速度，说明为何只是近似。|3.0 m/s，测得的是有限时间内的平均速度。|1 ms = 0.001 s。|d、Δt 分别换成米、秒。|0.015÷0.0050 = 3.0 m/s。速度可能在挡光期间变化，近似对应过门时速度。|毫秒没换算
+实验*|小车做匀加速运动，两门测得速度 1.0、3.0 m/s，两门相距 2.0 m，挡光片足够窄。求 a 并解释为何不用挡光时长之差。|2.0 m/s²。两次挡光时长的差不是两门之间的运动时间。|给了门间距离。|选速度平方差式。|a=(3²−1²)/(2×2)=2 m/s²。两次短暂的遮挡不是通过两门的时刻读数。|把持续时间当时刻
+@P07|3.1|先隔离，再画力|受力分析|箱子向右运动，要不要画一个向右的运动力？|只画别的物体施加给它的力。先圈研究对象，画地球给的重力，再逐个检查接触点，画垂直接触面的支持力、沿面的摩擦力及绳的拉力。|重力 G=mg，方向竖直向下。接触且有挤压才有支持力。摩擦阻碍接触面间的相对运动或相对运动趋势。|箱子离手后在粗糙水平地面向右滑，受重力向下、支持向上、摩擦向左。已离手，找不到推动的施力物体。|每根箭头都要能说出“谁给谁”。物体对地面的压力画在地面上。|没推力还向右滑，受几个力？|水平粗糙固定地面上，忽略空气，受重力、支持力、滑动摩擦力。|force
+作图|物块在粗糙斜面静止，无其他外力。斜面右高左低，画出物块受力。|重力竖直向下，支持力垂直斜面向左上，静摩擦沿斜面向右上。|若没有摩擦，物块会下滑。|先重力，再接触力。|静止要求合力为零，摩擦沿坡向上平衡重力的下滑分量。不要再把重力的两个分量当新力。|重力画成垂直斜面
+选择|水平传送带向右匀速，轻放一个对地静止的小块，最初有相对滑动。块受摩擦力？~向左~向右~为零~竖直向上|B|以带面为参照。|块相对带向左滑。|带给块向右的力，使块加速。A 按传送带对地速度误判，C 忽略滑动，D 是支持力方向。|只看对地运动
+作图|光滑竖直墙左侧的球被水平向右的力压在墙上，球正向下滑。画力并判断竖直方向是否平衡。|重力向下，外力向右，墙的弹力向左。竖直不平衡。|光滑意味着无摩擦。|分别检查水平和竖直方向。|墙给的力垂直墙面，不能平衡 mg。仅有向下重力，球向下加速。|虚构墙面摩擦力
+多选|水平固定地面上，木块受水平向右外力做匀速直线运动，忽略空气。正确的有？~木块所受摩擦力向左~地面对木块的支持力与木块对地面的压力是一对平衡力~重力和支持力平衡~木块所受合力向右|AC|匀速直线运动。|画出四力，核对受力对象。|A 摩擦抵消外力。B 两个力作用对象不同，互为作用力与反作用力。C 竖直方向平衡。D 合力为零。|混淆两类力对
+@P08|3.1|弹簧和摩擦力|力的大小|物块没动，为什么不能直接写摩擦力等于 μN？|静摩擦会在一定范围内随外力变化。滑动时才常用 f=μN，μ 是动摩擦因数，N 是正压力大小。弹簧的弹力看长度相对原长改变多少。|弹性限度内 F=kΔl（Δl 取形变量的大小），k 为劲度系数，单位 N/m。静止且只有两个水平力时，静摩擦与另一个力等大反向，最大值由题设确定。|质量 2 kg 的箱子受水平 3 N 推力仍静止，最大静摩擦 6 N。实际静摩擦仅 3 N。若滑动且 μ=0.2，无别的竖直力，g=10，才是 4 N。|拉力若斜向上，N 往往比 mg 小。弹簧两端各拉 5 N 时张力是 5 N。|弹簧公式里的长度是什么？|相对原长的形变量，先换成米。|force
+填空|原长 12 cm 的弹簧在 6 N 拉力下长 15 cm，未超弹性限度。k 是多少 N/m？填数字。|#200|形变量只有 3 cm。|k = F/Δl。|6 N÷0.03 m = 200 N/m。用 15 cm 相当于认为原长为零。|把总长当伸长量
+选择|箱子静止，最大静摩擦 8 N，水平向左拉 5 N，仍静止。摩擦力？~向左 5 N~向右 8 N~向右 5 N~零|C|仍静止。|水平方向合力为零。|拉力左 5 N，要右 5 N 抵消。A 同向，B 用上限，D 会导致加速。|拿最大值当实际值
+计算*|10 kg 箱沿水平地面向右滑，受斜向右上拉力，竖直分量 30 N，μ=0.30，g=10 m/s²。求支持力和滑动摩擦力。|70 N，21 N 向左|保持接触，竖直无加速度。|先平衡竖直方向。|N+30=100，N=70 N。f=0.30×70=21 N，与相对地面的滑动反向。|直接使用 μmg
+多选|轻弹簧在弹性限度内受到拉力，两端分别受向外 8 N 的力，静止。哪些正确？~弹簧中张力为 8 N~伸长量为 16 N 除以劲度系数~弹簧所受合力为零~剪去一半后劲度系数必不变|AC|两端的力方向相反。|区分整根的合力和截面处张力。|A 任取半根，内部张力平衡 8 N。B 伸长量用 8 N 除以 k。C 静止意味着合力为零。D 结构和长度改变时劲度系数也可能改变。|把两端拉力相加
+`)
+bank(`
+@P09|3.2|两个力怎样合成|平行四边形|两个人各拉 5 N，为什么合力不一定有 10 N？|合力是能等效替代几个力的一个力，既有大小也有方向。让两个力共起点，以它们作邻边作平行四边形，从起点出发的对角线就是合力。|同向最大，反向最小。∣F₁−F₂∣ ≤ F合 ≤ F₁+F₂。垂直时用勾股定理 F合²=F₁²+F₂²。|两力向东 3 N、向北 4 N，合力 5 N 指向东北象限。按比例作图，若 1 cm 代表 1 N，对角线长 5 cm。|合力与分力不同时计入。做等效实验时，同一橡皮条的结点要拉到同一位置，才能保证伸长量和方向都不变。|两个给定大小的力合成，范围怎么写？|差的绝对值到两者之和，包括两端。
+选择|大小为 4 N、7 N 的两个共点力，哪个不可能是合力大小？~2 N~3 N~7 N~11 N|A|夹角可变。|取反向和同向两个极限。|范围 3～11 N。B 反向，D 同向，C 在中间，通过改变夹角可以达到。|忘了下限
+作图|向东 6 N、向北 8 N 的两力共点。按 1 cm 表示 2 N 作力的图示并求合力。|从同一点向右 3 cm、向上 4 cm，补成矩形。对角线向右上，长 5 cm，表示 10 N。|要求力的图示。|先标比例，再画箭头。|勾股得 √(6²+8²)=10 N。若只画方向而无比例，只是示意图。|漏比例和箭头
+实验|用两根测力计和一根测力计先后拉同一橡皮条，为什么要把结点拉到同一点？还需记下什么？|使两次效果相同。记录结点、各拉力大小及方向。|固定端不动。|同一点保证同伸长和同方向。|要比较两力的合成结果和单独一个力，只使伸长相同还不能保证方向相同。应同时标出细绳方向。|只记读数
+@P10|3.3 / 3.4|斜面上怎么拆重力|正交分解|为什么沿斜面的是 mg sinθ？|将一根斜箭头换成两根垂直箭头。让一轴平行斜面，另一轴垂直斜面。斜面与水平面夹 θ，重力与指向斜面内的法线也夹 θ。|直角三角形中，正弦是对边除以斜边，余弦是邻边除以斜边。沿坡为 mg sinθ，压向坡面为 mg cosθ。平衡时两轴合力分别为零。|质量 2 kg 放在 30° 粗糙坡面恰静止，无其他力，g=10。沿坡下滑分量 10 N，由静摩擦抵消；垂直分量 10√3 N，由支持力抵消。|令 θ 趋近零检查，沿坡分量应趋近零。支持力只抵消垂直方向的分量，与重力不是一对平衡力。|坡面越陡，沿坡分量和支持力怎样变？|无额外外力时，沿坡分量增大，支持力减小。|force
+填空|物块重 50 N，静止于粗糙斜面，无外力牵引。sinθ=0.6，cosθ=0.8。静摩擦力大小为几 N？填数字。|#30|沿坡平衡。|摩擦抵消下滑分量。|50×0.6=30 N，方向向上。50×0.8=40 N 是支持力。|正弦余弦互换
+计算*|4 kg 物体从光滑 30° 斜面由静止下滑，g=10 m/s²。① 加速度？② 2 s 沿斜面位移？斜面足够长。|① 沿斜面向下 5 m/s²^② 10 m|光滑、由静止。|先沿斜面列牛顿第二定律，再做直线运动。|① mg sin30°=ma，质量约掉。^② x=½×5×2²=10 m。不能把整体重力当沿坡合力。|用 g 直接作下滑加速度|10×sin(30) → 5，先设角度单位为度。
+综合*|物重 100 N，受平行斜面向上拉力而匀速上滑。sinθ=0.6，cosθ=0.8，μ=0.25。① 画力并求 N。② 求拉力。|① 重力向下，支持力垂直接触面向外，拉力沿坡向上，摩擦向下。N=80 N。^② 80 N|匀速上滑，滑动摩擦向下。|先法向平衡，再沿坡平衡。|① N=100×0.8。^② f=0.25×80=20 N。拉力抵消 60 N 和 20 N。若下滑，摩擦会反向。|没按运动方向改摩擦
+@P11|3.4|两绳悬挂怎么列式|共点力平衡|两根绳吊一盏灯，为什么越接近水平越容易断？|物体静止或匀速直线运动，加速度为零，各个方向上合力都为零。绳只能拉，箭头从结点沿绳指向固定端。|两绳对称，各与水平夹 α。水平分量相消，竖直分量 2T sinα = G。若题改成与竖直夹 β，就用 2T cosβ = G。|重 60 N，两绳与水平各夹 30°。每根只贡献 T 的一半向上，T=60 N。夹角减小时，竖直分量占比变小，T 必须增大。|先圈住角夹在哪两条线间。两根绳张力之和的数值通常大于重力。|对称悬挂，与水平夹 α，竖直方程？|2T sinα = mg。
+填空|两绳对称，与竖直方向各夹 60°，吊重 40 N。每根张力多少 N？填数字。|#40|角相对竖直。|竖直分量用余弦。|2T cos60°=40，cos60°=0.5，T=40 N。不能把重力直接除二。|没辨认角的参照线
+综合*|轻结点受竖直向下 30 N 拉力，左绳水平，右绳与水平夹 37° 斜向上。sin37°≈0.6，cos37°≈0.8。① 求右绳张力。② 左绳呢？|① 50 N^② 40 N|只有一根绳提供向上分量。|竖直先解，水平再代。|① 右绳 T×0.6=30。^② 左绳 T左=50×0.8。快检验是三力构成 3∶4∶5 直角三角形。|错误假设两绳等大
+@P12|4.1 / 4.4|惯性与相互作用|牛顿定律辨析|人推车和车推人一样大，为什么车还会加速？|先找两个力各作用在哪个物体上。相互作用力来自同一次相互作用，分属两个物体。研究车，只算人对车的力和其他作用于车的力。|第三定律 F甲对乙 = −F乙对甲。第一定律说明合力为零时物体保持静止或匀速直线运动。惯性大小由质量决定。|书放桌上，书受的重力和桌面支持力平衡。桌面对书的支持力与书对桌面的压力互为作用力和反作用力。|力不负责维持速度。惯性不是额外的一种力。相互作用力无论是否加速都等大反向。|一对平衡力和一对相互作用力先查什么？|前者作用于同一物体，后者分属两个物体。
+选择|卡车和小车碰撞，接触瞬间谁给谁的力更大？~卡车给小车更大~小车给卡车更大~一样大~取决于速度|C|只比较同一接触作用。|应用第三定律。|两个接触力等大反向，同时产生。质量、速度不改变这个等量关系。质量小的车在同样合力下加速度更大。|用受损程度判断力
+填空|公交车突然刹车，乘客向前倾。写原因，并说明乘客惯性是否增大。|脚随车减速，上身由于惯性趋于保持原速度。质量未变，惯性不变。|刹车前人和车同速。|比较脚与上身的运动。|上身相对车向前倾，无需向前的惯性力。快慢变化不改变质量。|把惯性当力
+实验|两个力传感器对拉，在同一正方向下记录的曲线关于时间轴对称。说明什么？两力能否让其中一个传感器平衡？|同一时刻两力等大反向。不能用这对力判断单个传感器平衡。|同一正方向。|读同一横坐标处两个纵坐标。|数值互为相反数，且作用于两个传感器。每个传感器是否平衡还要看它所受其他力。|把相互作用力相加
+@P13|4.2 / 4.3|从合力到运动|牛顿第二定律|题给推力和质量，能否直接相除？|加速度由所有外力的矢量和决定。先定对象和正方向，标出每个力，再把沿轴分量相加。力发生变化，加速度马上变，有限力下速度连续变化。|F合=ma。1 N=1 kg·m/s²。基本单位米、千克、秒。由力求运动先求 a；由运动反推力则先从图像斜率等求 a。|质量 2 kg，向右推 10 N，阻力 4 N，合力 6 N，a=3 m/s²。若从静止出发，2 s 末速度 6 m/s。撤力瞬间若仍右滑，a 变为 −2 m/s²。|不要把推力和合力混淆。大题先写受力图、正方向和方程，再代数，即使时间紧也保留这些步骤。|加速度与谁同向？牛顿怎样用基本单位表示？|与合力同向，kg·m/s²。|brake
+选择|下列哪一个是力的单位？~kg·m/s~kg·m/s²~m/s²~kg/m|B|从 F合=ma 看量纲。|把质量单位和加速度单位相乘。|A 少一个每秒，C 漏质量，D 为单位长度的质量，B 等价于 N。|导出单位丢平方
+计算|质量 800 g 的滑块沿正方向受拉力 5 N、反向阻力 1 N，其他力平衡。求加速度。|5 m/s²，沿正方向|克换千克。|先相减再除质量。|800 g=0.800 kg。合力 5−1=4 N。a=4/0.800=5 m/s²。|漏减阻力
+综合*|2 kg 物体从静止沿粗糙水平面受恒定水平拉力，4 s 走 16 m，μ=0.20，g=10。① 加速度？② 拉力？③ 撤力后还能走多远？|① 2 m/s²^② 8 N^③ 16 m|由运动反求力，撤力分段。|先写 x=½at²，再写 F−μmg=ma。|① a=32÷16=2。^② f=4 N，F=4+4=8 N。^③ 撤力时 v=8 m/s，此后加速度 −2 m/s²，0−64=−4x。|撤力后速度归零或沿用旧加速度
+多选|一直线运动物体所受合力突然反向，大小不变，质量恒定，变化瞬间速度不为零。正确的是？~加速度立即反向~速度立即反向~加速度大小不变~速度大小必一直增大|AC|受力改变的瞬间。|先用第二定律，再考虑速度连续。|A、C 由 a=F合/m 得到。B 有限力不能让速度突变。D 取决于加速度和速度是否同向。|错误地认为力决定速度方向
+@P14|4.2|DIS 实验读图|控制变量|怎样从一组实验点判断 a 与力成正比？|DIS 用传感器采集数据。研究三个量之间的关系，先固定一个量。小车的运动数据可画成 v–t 图，斜率给 a；再用多次实验的 a 和合力作另一张图。|质量不变，a–F合 是过原点的直线，斜率 1/m；合力不变，a–(1/m) 过原点。若用悬挂物重力近似绳张力，需悬挂物远轻于小车且摩擦已补偿。|m=0.50 kg，F合=0.40 N，a=0.80 m/s²。a–F合 图斜率 2 kg⁻¹。若横轴改为 m，固定 F合 时 a 对 m 是反比例曲线。|读出横纵轴。拉力传感器直接测张力时，用不着另以钩码重力近似张力。|探究 a 与 m 的关系，哪两个量作直线图？|保持合力不变，纵轴 a，横轴 1/m。|area
+实验|固定车质量，测得合力 0.20、0.40、0.60 N 时，a 分别为 0.5、1.0、1.5 m/s²。判断关系并估车质量。|a 与合力成正比，m=0.40 kg|每次 a/F 是否相同？|先算斜率，再取倒数。|各组 a/F 都为 2.5 kg⁻¹，数据支持正比。m=1/2.5=0.40 kg。|把斜率直接当质量
+实验*|滑轮绳端挂质量 m 的钩码向下加速，车质量 M。为什么不能总把 mg 当车的拉力？忽略绳和滑轮质量及摩擦。|钩码加速时 mg−T=ma，故张力 T 小于 mg。忽略其他阻力且 m 远小于 M 时才可近似。|重力作用于钩码。|单独画钩码。|整体 a=mg/(M+m)，当 m 远小于 M，a 远小于 g，T=m(g−a) 接近 mg。|把钩码重力直接画到车上
+作图|车质量不变，水平拉力 F，存在恒定未补偿阻力 f。画出向右滑动且 F≥f 时的 a–F 图。|从 (f,0) 起向右上倾斜的直线，斜率 1/m。|横轴是拉力。|F−f=ma。|a=F/m−f/m，横截距为 f。若横轴是合力，才通过原点。|忽略坐标轴写的是拉力
+@P15|4.5|电梯与体重计|示重与分段|电梯向上走，秤一定变重吗？|秤测的是人对秤的压力，大小等于秤对人的支持力 N。重力 mg 不变。选向上为正，先看速度怎样变，判断加速度的方向。|N−mg=ma。a 向上则超重，a 向下则失重。向上减速与向下加速的 a 都向下。完全失重时 N=0，重力仍在。|人重 500 N，g=10，质量 50 kg。上行减速时 a=−2 m/s²，N=50×(10−2)=400 N，示数变小。|只给压力能判断加速度，不能唯一确定速度。若秤以 kg 标示，按标定 g 换成力。|上行减速时，示重比重力大还是小？|小。加速度向下，N<mg。|lift
+选择|电梯下行减速，站在秤上的人处于？~超重~失重~完全失重~一定等于平时示重|A|下行速度大小在减小。|加速度与速度反向。|a 向上，N>mg。B、C 需要向下的加速度，D 需要 a=0。|用速度判断超失重
+计算|质量 60 kg 的人乘电梯，秤示 480 N，g=10 m/s²。求加速度，能否确定运动方向？|加速度 2 m/s² 向下。不能确定。|示重小于 600 N。|向上为正写 N−mg=ma。|a=(480−600)÷60=−2 m/s²。既可能上行减速也可能下行加速。|把加速度方向当运动方向
+综合*|人质量 50 kg，电梯从静止上升。前 2 s 秤示 550 N，随后 3 s 示 500 N，最后 2 s 示 450 N，g=10。① 求各段加速度。② 画 v–t 图。③ 求高度。|① 向上为正，分别 +1、0、−1 m/s²。^② 依次连接 (0,0)、(2,2)、(5,2)、(7,0)。^③ 10 m。|压力每次跳变就划分一段。|先 N−mg=ma，再把上一段末速传给下一段。|① 依次用示数减 500 再除以 50。^② 两秒加到 2 m/s，保持 3 s，再两秒停下。^③ 面积 2+6+2=10 m。先保住前两问。|把匀速段画成速度零
+多选*|电梯内秤示 440 N，人质量 50 kg，g=10 m/s²。电梯可能怎样运动？~上行减速~下行减速~下行加速~匀速下行|AC|示重小于重力。|计算加速度方向，再给出可行速度方向。|向上为正，a=(440−500)/50=−1.2 m/s²。上行时减速，下行时加速。B 需要向上加速度，D 无加速度。|由失重推断一定下行
+@P16|4.5|两个物体一起加速|整体与隔离|推两个箱子，要算中间挤压力时为什么换研究对象？|两物体保持相对静止时加速度相同。把它们圈成整体，内部作用力成对抵消。要看接触力，就只圈其中一个。|同向运动先用 F外合=(m₁+m₂)a，求内部力优先选受力较少的那个物体，列它自己的 F合=ma。|光滑水平面推 A 带动 B，质量 1 kg、2 kg，推力 9 N。整体 a=3 m/s²。B 只受 A 的水平推力，故接触力 2×3=6 N。|整体法看不到内力。若发生相对滑动，不能假定加速度还相同。|求共同加速度和内力，先后圈谁？|先整体求 a，再隔离其中一个求内力。
+综合|光滑水平面 A、B 接触，质量 2、3 kg。向右推左侧 A，力 20 N。① 共同加速度。② B 对 A 的作用力。|① 4 m/s² 向右^② 12 N 向左|问的是 B 对 A。|先整体，再隔离 B，最后用第三定律。|① 20÷5=4。^② A 对 B 向右为 3×4=12 N，所以反作用力向左。|算对大小却答反对象
+计算*|质量 2 kg 的小块叠在滑板上，板水平向右加速 1.5 m/s²，小块未滑动。小块水平方向只受摩擦。求摩擦力。|3 N，向右|未相对滑动意味着同加速度。|隔离上块。|静摩擦是小块获得加速度的唯一水平力，f=ma=2×1.5=3 N。若无摩擦，小块会相对板往左滑。|认为静摩擦一定向后
+`)
+bank(`
+@C23|2.1|电解饱和食盐水|氯碱工业|同一份食盐水，两端都冒气泡，为什么只有一端附近酚酞变红？|在电源作用下，电极表面发生得失电子反应。与正极相连的阳极发生氧化，氯离子失去电子；与负极相连的阴极发生还原，水得到电子，生成氢气和氢氧根。酚酞遇一定浓度的碱由无色变红。|惰性电极、两区隔开。阳极 2Cl⁻ → Cl₂↑ + 2e⁻。阴极 2H₂O + 2e⁻ → H₂↑ + 2OH⁻。相加抵消电子，补上 Na⁺ 得总式。|2NaCl + 2H₂O —通电→ 2NaOH + H₂↑ + Cl₂↑。问阴极为什么变红，答“阴极区生成 OH⁻，碱性增强，使酚酞变红”。|题目若问气体名称，要结合电极和检验。仅凭气泡无法区分。氢气和氯气不能混合收集。本页只讨论纸面记录。|阳极、阴极分别产生什么气体？何处显碱性？|阳极氯气，阴极氢气，阴极区生成 OH⁻ 而显碱性。
+方程式|纸面实验采用惰性电极，电解饱和食盐水。写阳极反应式，电子写在哪一侧？|2Cl⁻ → Cl₂↑ + 2e⁻，电子写在右侧。|阳极失电子。|两个氯原子组成一个分子。|两份 Cl⁻ 各失一个电子。两侧总电荷为 −2。与电源正极相连的电极从氯离子获得电子。|把电子放到反应物侧
+实验|题图显示隔开的两极区都冒气泡，只有甲区的无色酚酞变红。据此判断甲区电极、气体和依据。|甲是阴极，生成氢气。水在阴极得电子形成 H₂ 和 OH⁻，溶液呈碱性，使酚酞变红。|从变红判断局部碱性。|把可见颜色联系到 OH⁻。|2H₂O + 2e⁻ → H₂↑ + 2OH⁻。不是 H₂ 本身使酚酞变红。|把变红归因于氢气
+综合*|理论上电解消耗 11.7 g NaCl，M=58.5 g/mol，产物分开。① 求 NaOH 的物质的量。② 求标况下生成的 Cl₂ 体积。|① 0.200 mol^② 2.24 L|先写通电总式，看两种产物的系数。|将 11.7 g 除以 58.5 g/mol，再按 2∶2∶1 换算。|① NaCl 与 NaOH 为 1∶1，得 0.200 mol。^② Cl₂ 只有一半，即 0.100 mol，乘 22.4 L/mol 得 2.24 L。|把盐与氯气按一比一算|11.7÷58.5÷2×22.4 → 2.24，单位 L。
+流程*|盐水精制 → 电解 → 产物检验。① 精制时用哪种钠盐沉淀 Ca²⁺？② 阳极气体使湿润淀粉碘化钾试纸变蓝，写试纸上的氧化还原反应。③ 为什么阴阳两区的产物应分开？|① Na₂CO₃。^② Cl₂ + 2I⁻ → 2Cl⁻ + I₂。^③ 防止氯气消耗生成的碱，并避免两种气体混合发生危险。|试纸蓝色来自新生成的 I₂。|把阳极气体生成与后续检验分成两个过程。|① Ca²⁺ + CO₃²⁻ → CaCO₃↓。^② 电解阳极产生氯气，再由氯气氧化碘离子。^③ 氯气能与氢氧化钠反应，所以要隔开收集。|错把电极反应式填进试纸反应
+@C24|4.1|钠镁铝怎样比较|控制变量|为什么比较镁和铝时，题目强调先去掉表面氧化膜？|元素金属性可从金属置换出水或酸中氢的难易程度、最高价氧化物对应水化物的碱性等方面判断。氧化膜像屏障，会影响看到反应的时间。|教材记录中钠与冷水反应剧烈，镁与冷水反应缓慢。比较金属与酸的反应还要控制温度、酸浓度和金属表面积等。第三周期这三种元素金属性 Na > Mg > Al。|氢氧化铝沉淀在强酸或强碱中均能溶解，体现两性。Al(OH)₃ + 3H⁺ → Al³⁺ + 3H₂O。Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻。|同质量放氢总量受摩尔质量和化合价影响，不能直接拿来排金属性。钠与水反应只读课堂记录。|为什么不能以最终气体体积判断金属性？|总量还受用量、摩尔质量和反应计量比影响。
+实验|比较镁、铝与等浓度稀盐酸的反应记录。题给金属表面已经打磨，请解释并再写一个应控制的变量。|去除表面氧化膜，减少其对反应的干扰。控制金属暴露面积或反应温度相同。|比较基于反应快慢。|先排除接触差异。|金属氧化膜也能消耗酸，并延迟金属与酸接触。“打磨使更快”没说明为什么有助于比较。|只描述操作不写目的
+方程式|教材录像显示钠与水反应生成氢氧化钠和氢气。写总式及滴有酚酞的溶液颜色变化。|2Na + 2H₂O → 2NaOH + H₂↑。溶液由无色变红色。|氢气分子是 H₂。|左右要有相同的氢原子数。|左边 4 个氢，右边 2 个进入 NaOH，另两个成 H₂。溶液中 OH⁻ 使酚酞变红。|只写了气泡没写指示剂颜色
+综合*|含 Al³⁺ 的溶液中逐滴加入 NaOH 至过量。① 最初出现什么？② 过量后怎样？均写离子方程式。|① 出现白色沉淀，Al³⁺ + 3OH⁻ → Al(OH)₃↓。^② 沉淀逐渐溶解，Al(OH)₃ + OH⁻ → [Al(OH)₄]⁻。|“逐滴”和“过量”要求分别记录。|先生成两性氢氧化物，再考虑与碱反应。|① 三个负电荷抵消铝离子电荷。^② 再结合一个 OH⁻，四羟基合铝酸根带一单位负电荷。不能只写最终无沉淀。|漏了先生成沉淀的过程
+@C25|4.2|由现象推原子模型|证据判断|多数 α 粒子直穿金箔，少数明显偏转，能否只用一种现象概括？|α 粒子带正电。若正电荷均匀散布，单次相遇很难造成强烈排斥。极少数大角度偏转是识别微小带正电中心的线索。|汤姆孙发现电子并提出葡萄干面包模型。卢瑟福的有核模型认为原子的正电荷和绝大部分质量集中在很小的原子核中。玻尔模型引入特定能量状态。|答题可分两行。多数几乎直穿，支持原子内部大部分是空的。少数大角偏转，支持正电荷高度集中。|散射实验不能给出电子绕核的精确轨迹。把观察与模型推断分栏。|什么现象挑战了均匀带正电的模型？|极少数 α 粒子大角度偏转甚至反弹。
+选择|以下哪句仅描述实际观察？~原子核很小~电子有确定轨道~少数 α 粒子发生大角度偏转~正电荷集中|C|问“实际观察”。|先去掉解释性判断。|C 是散射记录，A、D 是据此提出的解释，B 不是该实验的观测结果。|把模型当作观察
+填空|电子的发现和提出有核模型分别对应谁？两者各改变了哪一认识？|汤姆孙、卢瑟福。前者说明原子有内部结构，后者说明正电荷集中在很小的原子核中。|先后的证据不同。|发现负电微粒，再追问正电荷分布。|电子的存在挑战原子不可分的想法。大角度散射挑战正电均匀分布。|颠倒人物与证据
+实验|有人根据散射记录声称“能确定核外电子在每一时刻的位置”。请评价，并写一条可获支持的结论。|证据不足，散射未测电子的瞬时位置。多数粒子几乎直穿，支持原子内部大部分是空的。|有无直接的电子位置记录？|区分原子核分布与电子轨迹。|用观察现象支持有限结论。不能用模型示意图替代测量数据。|结论超出证据
+@C26|3.1 / 3.3|硫的价态与循环|元素循环|空气中的 SO₂ 为什么能最终变成雨水里的硫酸？|先追踪硫元素。硫单质 S 为 0 价，SO₂ 中 +4，SO₃ 和 H₂SO₄ 中 +6。酸性氧化物与水作用可能生成酸，硫价态升高还需要氧化剂。|S + O₂ —点燃→ SO₂。水中 SO₂ + H₂O ⇌ H₂SO₃，再有 2H₂SO₃ + O₂ → 2H₂SO₄。气相也可发生催化氧化，随后 SO₃ + H₂O → H₂SO₄。|判断每一步是否氧化还原，先标硫价。SO₃ 变 H₂SO₄ 时仍为 +6，其他元素也没变价；SO₂ 变 SO₃ 则要得到氧。|不是所有含硫物质都呈黄色。硫粉淡黄，SO₂ 无色，CuSO₄·5H₂O 蓝色。|SO₂ 到硫酸，硫价是否变化？|从 +4 到 +6，需要氧化过程。
+方程式|写亚硫酸被空气中氧气氧化为硫酸的反应式。|2H₂SO₃ + O₂ → 2H₂SO₄|每份酸增一个氧。|一份 O₂ 对两份酸。|两边各有 4 个 H、2 个 S、8 个 O。S 由 +4 升至 +6，O₂ 为氧化剂。|漏配 O₂ 前后的系数
+选择|下列过程中硫元素化合价不变的是？~S → SO₂~SO₂ → SO₃~SO₃ → H₂SO₄~H₂S → S|C|分别用 H 为 +1、O 为 −2 算。|跟踪 S。|A 由 0 到 +4，B 由 +4 到 +6，C 均为 +6，D 由 −2 到 0。|见到反应就判氧化还原
+综合*|石灰石烟气脱硫，简化总反应中 CaCO₃、SO₂、O₂ 生成 CaSO₄ 和 CO₂。① 配平。② 理论吸收 64 kg SO₂ 需几 kg 纯 CaCO₃？相对式量依次为 64、100。|① 2CaCO₃ + 2SO₂ + O₂ → 2CaSO₄ + 2CO₂^② 100 kg|求纯物质量且完全反应。|先守恒 Ca、S、C，再补氧。|① 每摩尔硫从 +4 到 +6，两个硫对应一份氧气。^② 两种物质系数相同，质量比为 64∶100，故需 100 kg。|把物质的量比当质量比
+`)
+bank(`
+@P17|2.3|题目没给时间，选哪条|公式选择|v、x、a、t 看起来都能用，怎样少绕一步？|先确认同一段直线运动中加速度不变，给已知量打圈，再看哪一个量既没给又不要求。选不含这个量的式子可以少设未知数。|缺位移用 v=v₀+at。缺加速度用 x=(v₀+v)t/2。缺末速用 x=v₀t+½at²。缺时间用 v²−v₀²=2ax。|最后一条怎么来？面积给出 2x=(v+v₀)t。两边乘 a，再用 at=v−v₀ 替代，得到 2ax=(v+v₀)(v−v₀)。|从平方解速度要再判方向。若加速度变，退回分段图或定义式。|从 2x=(v+v₀)t 推到无时间的式子，下一步？|两边乘 a，把 at 换成 v−v₀。|area
+选择|匀加速直线运动，已知初速、末速和时间，直接求位移最省步骤的是？~v=v₀+at~x=½at²~x=(v+v₀)t/2~x=vt|C|初速度不一定为零。|排除引入未知 a 的式子。|C 直接用梯形面积。A 只给 a，B 默认静止出发，D 把末速误当平均速度。|公式中引入不必要的未知量
+计算|质点沿正向从 2 m/s 匀加速，前进 12 m 后速度达 10 m/s。求 a。|4 m/s²|没有给时间，且不要求时间。|用速度平方差除以两倍位移。|a=(100−4)/(2×12)=4 m/s²。另解是先用平均速度 6 m/s 得时间 2 s，再求斜率。|把平方差写成差的平方
+选择*|某人对任意直线运动都写 x=(v₀+v)t/2。哪个情境能反驳？~从静止自由落下~匀速运动~匀减速至停的单段~先静止 3 s 再匀加速 1 s 到 4 m/s|D|要找端点平均失效的一例。|想象 v–t 图面积。|D 实际只在最后 1 s 运动，面积 2 m，套公式却为 8 m。A、B、C 都可视为加速度恒定。|没有检查恒加速度
+@P18|1.3 / 2.3|从记录点反推运动|数据与图像|每隔相同时间记录一次位置，如何求中间那一点的速度？|先用相邻位置相减得到每段位移。同样的时间里位移越来越大，说明平均速度在增大。恒加速度时，某段中点时刻的速度等于这段平均速度。|相邻等时段长 Δt，后一段的位移减前一段的位移为 a(Δt)²。因为两段平均速度相差 aΔt，再乘 Δt 就是位移之差。|每 1 s 的坐标为 0、2、6、12 m。逐段位移 2、4、6 m，差恒为 2 m。a=2 m/s²。第 1 秒末速度用跨过该点的两段求，(6−0)/2=3 m/s。|位置不是每段位移。用前后两点求中间速度，分母是两个时间间隔。|连续等时段位移差为多少？|Δx相邻差 = a(Δt)²，前提是匀变速直线运动。
+实验|每隔 0.20 s 取点，A、B、C 位置 1.0、3.0、9.0 cm。已知匀加速，求经过 B 时的速度。|0.20 m/s|B 是 AC 的时间中点。|算 AC 平均速度。|AC 位移 8.0 cm=0.080 m，时间 0.40 s，商为 0.20 m/s。不能除以一个间隔。|跨两格却只算一格时间
+计算*|匀加速直线运动中，连续两个 0.5 s 内位移分别为 1.0 m 和 1.5 m。① 求加速度。② 求第一段初速度。|① 2 m/s²^② 1.5 m/s|给的是连续等时段位移。|相邻位移差除以间隔平方。|① (1.5−1.0)/0.5²=2 m/s²。^② 第一段平均速度 2 m/s，对应 0.25 s，故初速 2−2×0.25=1.5 m/s。|把平均速度当初速度
+作图|位移传感器每秒记录坐标依次为 0、1、2、2、1 m。各段内速度恒定。画 x–t 图并指出哪一秒静止。|按时间从 0 到 4 s 标出五点，依次连线。第 3 秒内静止。|相邻坐标相等意味着这一段没有走动。|斜率为零的线水平。|前 2 s 斜率为 1 m/s，第 2～3 s 斜率为 0，第 3～4 s 是 −1 m/s。末段返回，位移为负。|把横线当作速度不变且非零
+@P19|4.5|力变化的那一瞬间|瞬时加速度|剪断绳子那一瞬间，哪些力来得及改变？|画前后两张图。理想轻绳断后张力立即消失。一般模型中，连接有质量物体的弹簧在那一瞬长度来不及变，弹力大小由形变量决定。|先由原平衡状态求未知力，紧接着删除消失的约束力，保留尚未变的弹力，再列 F合=ma。速度不突变不代表加速度不突变。|轻绳悬着 A，A 下方用轻弹簧挂同质量 B，整体原来静止。剪断最上面的绳，弹簧仍向上拉 B，大小 mg，故 B 此刻 a=0。A 受自身重力和向下弹力，共 2mg。|只研究刚断瞬间。稍后长度变化，不能沿用刚断时的力。|轻绳断开时，下端仍连物块的弹簧为何保持原弹力？|两端物块位置来不及变，弹簧形变量未突变。
+填空|上方轻绳吊住质量 1 kg 的 A，A 下方由轻弹簧挂着质量 2 kg 的 B，系统原静止。g=10 m/s²。最上方绳断后瞬间 B 加速度大小为多少 m/s²？填数字。|#0|B 没直接连断开的绳。|原先弹簧对 B 的力与其重力平衡。|此刻弹簧仍向上拉 20 N，重力 20 N 向下，合力为零。随后才会改变。|认为最上方绳断则一起自由落体
+综合*|天花板弹簧下挂 2 kg 的 A，A 再用轻绳吊 1 kg 的 B，原静止。g=10 m/s²。剪断 A、B 间绳的瞬间，① 原弹力多大？② A、B 各自加速度？|① 30 N^② A 向上 5 m/s²，B 向下 10 m/s²|这次被剪的是下方连接。|先整体求弹力，后隔离各物体。|① 弹簧支撑总质量 3 kg。^② A 合力向上 30−20=10 N，除以 2 kg；B 只剩重力。|把前一题的对象照搬
+@P20|4.5|从倾角反推加速度|传感器模型|车内摆球相对车静止，为什么合力不为零？|选地面为参考系。摆球随车一起水平加速，竖直方向没有加速度。轻绳的拉力斜向上，可以拆出一个平衡重力的分量和一个水平加速的分量。|绳与竖直夹 θ，T cosθ = mg，T sinθ = ma。相除得加速度大小 a=g tanθ。tanθ 为对边与邻边之比。|悬点在球的右上方，绳张力向右上，车加速度向右。若 tanθ=0.20，g=10，则 a=2 m/s²。无法判断车的速度方向。|只有绳角已稳定且车作水平直线运动时才用这套推导。摆动过程中要另作分析。|角度相对竖直，两条方程怎样消去拉力？|水平式除以竖直式，tanθ=a/g。
+作图|小球相对水平行驶的小车静止，细绳从悬点向左下方偏斜。画球受力图，判断车的加速度方向。|重力向下，张力沿绳向右上，合力水平向右，故车加速度向右。|画的是球所受的力。|先把张力箭头指向悬点。|球竖直位置不变，竖直分量抵消重力。唯一水平分量向右。不能额外补一个向左的力使它平衡。|把相对车厢静止当成对地平衡
+计算*|一只 0.2 kg 摆球随水平直线加速的车一起运动，偏角稳定为 30°（相对竖直）。g=10 m/s²。求加速度大小和绳张力。|a=10/√3 m/s²，T=4/√3 N|竖直方向平衡。|先 T cos30°=mg，再 T sin30°=ma。|T=2/(√3/2)=4/√3 N。水平分力为 2/√3 N，除以 0.2 kg 得 a。|正交分解轴弄反|10×tan(30) → 约 5.77。2÷cos(30) → 约 2.31。先检查度数设置。
+`)
+</script>
+    <script>const samples = [
+  [
+    'P',
+    '上海市卢湾高级中学2024-2025学年高一上学期期末物理试卷',
+    5530968,
+    23,
+    [62295430, 62295418, 0, 62295414, 62295423, 62295405, 62295421],
+  ],
+  [
+    'P',
+    '上海市行知中学2025-2026学年高一上学期1月期末物理试题',
+    8411240,
+    15,
+    [78925374, 78925369, 0, 78925372, 78925372, 0, 78925374],
+  ],
+  [
+    'P',
+    '上海市华东师范大学第一附属中学2025-2026学年高一上学期期末考试物理试卷',
+    8305010,
+    13,
+    [77675533, 77675520, 77675528, 77675528, 77675525, 77675522, 0],
+  ],
+  [
+    'P',
+    '上海市市西中学2024-2025学年高一上学期期末物理试卷（等级考）',
+    5542359,
+    5,
+    [62540181, 62540168, 62540168, 62540175, 0, 0, 62540154],
+  ],
+  [
+    'P',
+    '上海市新中高级中学2024-2025学年高一上学期1月期末物理试题',
+    5581141,
+    4,
+    [63331856, 63331856, 63331845, 0, 63331853, 63331839, 63331856],
+  ],
+  [
+    'P',
+    '上海市闵行区2024-2025学年高一上学期期末物理试卷',
+    5567804,
+    16,
+    [63075497, 63075497, 63075494, 63075494, 63075490, 63075473, 0],
+  ],
+  [
+    'P',
+    '上海市杨浦高级中学2024-2025学年高一上学期期末物理试卷（等级考）',
+    5523950,
+    4,
+    [62129426, 0, 62129403, 62129426, 0, 0, 0],
+  ],
+  [
+    'P',
+    '上海市同济大学第一附属中学2024-2025学年高一上学期期末物理试卷（等级考）',
+    5515080,
+    14,
+    [61646293, 0, 61646288, 61646293, 61646273, 0, 61646288],
+  ],
+  [
+    'C',
+    '上海市洋泾中学2024-2025学年高一上学期化学期末考试试卷',
+    5601658,
+    15,
+    [63792723, 63792724, 63792725, 63792725, 63792724, 63792725, 63792722, 0],
+  ],
+  [
+    'C',
+    '上海市杨思高级中学2023-2024学年高一上学期 期末质量调研化学试卷',
+    5375819,
+    17,
+    [58645399, 58645409, 58645406, 58645409, 0, 58645417, 0, 0],
+  ],
+  [
+    'C',
+    '上海市格致中学2024-2025学年高一上学期期末考试化学试题',
+    6130099,
+    9,
+    [67280359, 67280362, 67280356, 67280362, 67280362, 67280362, 67280373, 67280373],
+  ],
+  [
+    'C',
+    '上海市同济大学第一附属中学2024-2025学年高一上学期 期末考试化学试卷',
+    5788111,
+    8,
+    [65419665, 65419654, 65419673, 65419673, 65419667, 65419673, 65419667, 0],
+  ],
+  [
+    'C',
+    '上海市上海市静安区上海市新中高级中学2024-2025学年高一上学期1月期末化学试题',
+    5745155,
+    13,
+    [64921803, 64921803, 64921788, 64921788, 64921783, 64921803, 0, 64921788],
+  ],
+  [
+    'C',
+    '上海市虹口区复旦大学附属复兴中学2024-2025学年高一上学期期末考化学试卷',
+    5744683,
+    9,
+    [0, 64913870, 64913860, 64913870, 64913870, 64913864, 0, 64913865],
+  ],
+  [
+    'C',
+    '上海市宜川中学2024-2025学年高一上学期期末考试化学试题',
+    5700718,
+    12,
+    [64805743, 64805773, 64805754, 64805762, 64805765, 64805754, 64805773, 64805773],
+  ],
+  [
+    'C',
+    '上海市浦东新区师范大学附属中学2024-2025学年高一上学期1月期末化学试题',
+    5625617,
+    5,
+    [64307132, 64307132, 64307116, 64307132, 64307116, 64307138, 64307138, 0],
+  ],
+  [
+    'C',
+    '上海市浦东新区建平中学2024-2025学年高一上学期1月期末化学试题',
+    5621372,
+    14,
+    [64214555, 64214541, 64214546, 64214558, 64214525, 64214558, 64214529, 0],
+  ],
+  [
+    'C',
+    '上海市南洋模范中学2024-2025学年高一上学期期末考试 化学试卷 ',
+    5612713,
+    5,
+    [0, 64054264, 64054261, 64054263, 64054263, 64054261, 64054263, 64054261],
+  ],
+  [
+    'C',
+    '上海市长宁区延安中学2024-2025学年高一上学期1月期末化学试题',
+    5595595,
+    12,
+    [0, 63657598, 63657598, 63657598, 63657598, 63657592, 63657589, 63657591],
+  ],
+  [
+    'C',
+    '上海市上海中学2024-2025学年高一上学期1月期末考试 化学试题',
+    5587416,
+    13,
+    [63479335, 63479353, 63479350, 63479357, 0, 63479350, 63479353, 0],
+  ],
+  [
+    'C',
+    '上海市华东模范中学2024-2025学年高一上学期1月期末化学试题',
+    5585833,
+    13,
+    [0, 0, 0, 63449816, 63449821, 63449824, 63449821, 63449821],
+  ],
+  [
+    'C',
+    '上海市复旦大学附属中学2023-2024学年高一上学期期末考试化学试卷（A卷）',
+    5377952,
+    23,
+    [0, 58693810, 58693797, 58693787, 58693810, 58693797, 58693810, 58693787],
+  ],
+  [
+    'C',
+    '上海市杨浦区控江中学2024-2025学年高一上学期期末考化学试卷',
+    5562465,
+    9,
+    [0, 62959095, 62959095, 62959107, 62959095, 0, 62959107, 62959108],
+  ],
+  [
+    'C',
+    '上海交通大学附属中学浦东实验高中2023-2024学年高一上学期期末考试 化学试卷',
+    5405143,
+    8,
+    [59327602, 59327602, 59327586, 59327586, 59327583, 59327586, 59327586, 0],
+  ],
+  [
+    'C',
+    '上海市高桥中学2023-2024学年高一上学期（等级）期末检测化学试题',
+    5376218,
+    14,
+    [0, 58655454, 58655454, 58655438, 58655440, 58655454, 0, 58655449],
+  ],
+  [
+    'C',
+    '上海南汇中学2023-2024学年高一上学期期末考试化学试卷',
+    5405225,
+    8,
+    [59329299, 59329296, 59329286, 0, 59329299, 59329286, 0, 0],
+  ],
+]
+</script>
+    <script>const labs = {
+  area: [
+    '两块面积怎样相加',
+    'P01',
+    ['初速度 (m/s)', 0, 6, 3],
+    ['加速度 (m/s²)', 0, 4, 2],
+    ['时长 (s)', 2, 6, 4],
+  ],
+  fall: ['自由落体 · 最后 1 秒', 'P02', ['总时间 T (s)', 2, 6, 4], ['g (m/s²)', 9.8, 10, 10, 0.2]],
+  brake: ['刹车后还在走吗', 'P03', ['初速度 (m/s)', 6, 20, 12], ['减速度大小 (m/s²)', 2, 6, 3]],
+  force: ['斜面上的三个力', 'P07', ['倾角 θ (°)', 0, 60, 30], ['质量 (kg)', 1, 5, 2]],
+  lift: ['升降、速度与示重', 'P15', ['质量 (kg)', 40, 80, 50], ['加速段大小 (m/s²)', 1, 3, 1]],
+  silver: [
+    '试管里的证据',
+    'C01',
+    ['检验情境', ['Cl⁻ 与 Ag⁺', 'Br⁻ 与 Ag⁺', 'I⁻ 与 Ag⁺', 'SO₄²⁻ 与 Ba²⁺', 'CO₃²⁻ 先遇酸']],
+  ],
+  color: [
+    '观察记录 · 颜色',
+    'C04',
+    ['观察对象', ['氯水与紫色石蕊', '淀粉检验碘', 'SO₂ 与品红', '氨与湿红色石蕊', '碘水与四氯化碳']],
+  ],
+  balance: ['配平与电子转移', 'C03', ['Br⁻ 的系数', 1, 4, 1], ['Cl⁻ 的系数', 1, 4, 1]],
+  mol: ['从天平到分子', 'C06', ['物质', ['H₂O', 'CO₂', 'O₂']], ['份数（每份 0.25 mol）', 1, 8, 2]],
+  concentration: [
+    '容量瓶 · 浓度与误差',
+    'C08',
+    ['目标体积 (mL)', 100, 250, 100, 150],
+    ['转移中损失 (%)', 0, 10, 0],
+    ['定容偏差 (mL)', -2, 2, 0],
+  ],
+  atom: ['核外电子排布', 'C20', ['原子序数 Z', 1, 18, 17]],
+}
+let running = 0,
+  labName = ''
+const fmt = (n) => Math.round(n * 100) / 100
+const line = (x, y, u, v, extra = '') =>
+    '<line x1="' + x + '" y1="' + y + '" x2="' + u + '" y2="' + v + '" ' + extra + '/>',
+  arrow = (x, y, u, v) => line(x, y, u, v, 'stroke-width="2" marker-end="url(#arr)"'),
+  circle = (x, y, r = 4, fill = 'currentColor') =>
+    '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '"/>',
+  label = (x, y, t, a = 'middle') =>
+    '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '">' + t + '</text>',
+  rect = (x, y, w, h, c) =>
+    '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>',
+  dash = 'stroke-dasharray="4 4" opacity=".55"'
+function graph(body) {
+  return (
+    '<svg class="plot" viewBox="0 0 340 216" role="img" aria-label="' +
+    labs[labName][0] +
+    '"><defs><marker id="arr" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="currentColor" stroke="none"/></marker><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" opacity=".55"/></pattern></defs>' +
+    body +
+    '</svg>'
+  )
+}
+function lab(k, id) {
+  let preset = { C05: 1, C10: 4, C13: 3, C14: 2, C16: 3 }[id] || 0
+  let [name, , ...fields] = labs[k]
+  return (
+    '<section id="lab" class="box" data-kind="' +
+    k +
+    '"><h2>' +
+    name +
+    '</h2><small>' +
+    {
+      silver: '先预测沉淀颜色，再播放。',
+      concentration: '定容少加一点水，浓度往哪边变？',
+      color: '先说初色和终色，再核对观察记录。',
+      fall: '试着停在粗线起点，读出当时的速度。',
+      area: '先猜初速度变大时，哪块面积不变？',
+      brake: '先判断哪一刻速度降到零。',
+      atom: '试着先写下各层电子数。',
+      balance: '先改系数，再逐步核对两边。',
+      force: '先想象去掉摩擦，物块会往哪边滑？',
+      lift: '观察上行减速时示重如何变化。',
+      mol: '想想从克换到摩尔该乘还是除。',
+    }[k] +
+    '</small><div id="chart"></div><div id="out" aria-live="off"></div><div class="row">' +
+    btn('播放', 'play()', 'dark play') +
+    btn('回放', 'play(true)') +
+    '<input aria-label="演示进度" type="range" id="time" min="0" max="1000" value="' +
+    (k == 'silver' || k == 'color' || k == 'balance' ? 0 : 700) +
+    '" oninput="stopLab();draw()"></div><div id="params">' +
+    fields
+      .map(
+        ([n, m, b, v, step = 1], i) =>
+          '<label>' +
+          n +
+          ' ' +
+          (Array.isArray(m)
+            ? '<select onchange="draw()">' +
+              m
+                .map(
+                  (s, j) =>
+                    '<option value="' + j + '" ' + (j === preset ? 'selected' : '') + '>' + s + '</option>',
+                )
+                .join('') +
+              '</select>'
+            : '<b id="val' +
+              i +
+              '"></b><input aria-label="' +
+              n +
+              '" type="range" min="' +
+              m +
+              '" max="' +
+              b +
+              '" value="' +
+              v +
+              '" step="' +
+              step +
+              '" oninput="draw()">') +
+          '</label>',
+      )
+      .join('') +
+    '</div></section>'
+  )
+}
+function stopLab() {
+  cancelAnimationFrame(running)
+  running = 0
+  if ($('.play')) $('.play').textContent = '播放'
+}
+function play(restart) {
+  if (running && !restart) return stopLab()
+  stopLab()
+  let e = $('#time'),
+    t0 = performance.now(),
+    start = restart || +e.value === 1000 ? 0 : +e.value
+  $('.play').textContent = '暂停'
+  const tick = (t) => {
+    e.value = Math.min(1000, start + (t - t0) / 7)
+    draw()
+    if (+e.value < 1000) running = requestAnimationFrame(tick)
+    else stopLab()
+  }
+  running = requestAnimationFrame(tick)
+}
+function draw() {
+  if (!$('#lab')) return
+  let k = (labName = $('#lab').dataset.kind),
+    p = +$('#time').value / 1000,
+    h = '',
+    r = '',
+    z = '',
+    f = fmt
+  const [a, b, d] = [...document.querySelectorAll('#params input,#params select')].map((e, i) => {
+    if ($('#val' + i)) $('#val' + i).textContent = e.value
+    return +e.value
+  })
+  if (k == 'fall') {
+    let T = a,
+      t = p * T,
+      g = b,
+      H = (u) => (g * u * u) / 2,
+      y = (u) => 23 + 145 * (u / T) ** 2,
+      m = T - 1
+    h =
+      line(57, 23, 57, 168) +
+      line(25, 168, 109, 168) +
+      line(31, 23, 100, 23, dash) +
+      line(30, y(m), 119, y(m), dash) +
+      label(125, 26, '释放 · 0 m', 'start') +
+      label(125, y(m) + 4, '前 ' + m + ' s · ' + f(H(m)) + ' m', 'start') +
+      label(125, 165, '总计 ' + T + ' s · ' + f(H(T)) + ' m', 'start') +
+      line(95, y(m), 95, 168, 'stroke-width="4"') +
+      circle(57, y(t), 7) +
+      arrow(75, y(t), 75, y(t) + 24 * p)
+    for (let j = 0; j < T; j++) h += circle(57, y(j), 2.5, 'var(--paper)')
+    let x = (u) => 24 + (290 * u) / T
+    h +=
+      line(24, 188, 314, 188) +
+      line(x(m), 188, 314, 188, 'stroke-width="6"') +
+      circle(x(t), 188, 6) +
+      label(24, 209, '0') +
+      label(x(m), 209, 'T−1') +
+      label(314, 209, 'T')
+    r = 't = ' + f(t) + ' s　已落 ' + f(H(t)) + ' m　v = ' + f(g * t) + ' m/s'
+    z =
+      '粗线是最后 1 s，起始速度 ' +
+      f(g * m) +
+      ' m/s。全段位移 ' +
+      f(H(T)) +
+      ' − ' +
+      f(H(m)) +
+      ' = ' +
+      f(H(T) - H(m)) +
+      ' m。'
+  } else if (k == 'area' || k == 'brake') {
+    let br = k == 'brake',
+      stop = a / b,
+      T = br ? stop + 2 : d,
+      t = T * p,
+      u = br ? Math.min(t, stop) : t,
+      acc = br ? -b : b,
+      v = Math.max(0, a + acc * u),
+      vmax = Math.max(1, a, br ? 0 : a + b * T),
+      X = (q) => 41 + (267 * q) / T,
+      Y = (q) => 160 - (124 * q) / vmax
+    let end = br ? stop : T,
+      move = a * u + (acc * u * u) / 2,
+      total = a * end + (acc * end * end) / 2
+    h =
+      rect(41, Y(a), X(u) - 41, 160 - Y(a), 'var(--tint)') +
+      '<path d="M41 ' +
+      Y(a) +
+      'H' +
+      X(u) +
+      'V' +
+      Y(v) +
+      'Z" fill="url(#hatch)"/>' +
+      arrow(41, 160, 326, 160) +
+      arrow(41, 160, 41, 13) +
+      label(55, 17, 'v (m/s)', 'start') +
+      label(326, 179, 't/s') +
+      line(41, Y(a), X(end), Y(a + acc * end), 'stroke-width="2.5"') +
+      line(X(t), 33, X(t), 161, dash) +
+      circle(X(t), Y(v), 5) +
+      label(33, Y(a) + 4, a, 'end') +
+      label(X(end) - 7, 178, f(end)) +
+      line(41, 201, 308, 201) +
+      circle(41 + (267 * move) / (total || 1), 201, 6) +
+      label(13, 205, 'x')
+    if (br) h += line(X(stop), 160, 308, 160, 'stroke-width="3"')
+    else if (b) h += label(305, 26, a + b * T)
+    r = f(t) + ' s　v = ' + f(v) + ' m/s　x = ' + f(move) + ' m'
+    z = br
+      ? '停车时刻 ' +
+        f(stop) +
+        ' s。有效时间 ' +
+        f(u) +
+        ' s，位移 = ' +
+        f(a * u) +
+        ' − ' +
+        f((b * u * u) / 2) +
+        ' m。斜线区域要扣除，停车后 x 不变。'
+      : '矩形 v₀t = ' +
+        f(a * u) +
+        ' m，斜线三角形 ½·t·at = ' +
+        f((b * u * u) / 2) +
+        ' m。下方圆点与位移同步。'
+  } else if (k == 'force') {
+    let w = (a * Math.PI) / 180,
+      c = Math.cos(w),
+      s = Math.sin(w),
+      g = b * 10,
+      x = 170,
+      y = 108,
+      R = 60 + b * 4
+    h =
+      '<g transform="translate(170 108) rotate(' +
+      -a +
+      ')">' +
+      rect(-23, -18, 46, 36, 'var(--tint)') +
+      line(-108, 18, 108, 18) +
+      '</g>' +
+      line(58, 126, 277, 126, dash) +
+      circle(x, y, 3)
+    let vect = (dx, dy, t) =>
+      arrow(x, y, x + dx, y + dy) + label(x + dx + Math.sign(dx) * 13, y + dy + (dy < 0 ? -7 : 16), t)
+    h += vect(0, R, 'G')
+    if (p > 0.25) h += vect(-R * c * s, -R * c * c, 'N')
+    if (p > 0.55 && a) h += vect(R * c * s, -R * s * s, 'f')
+    if (p > 0.8)
+      h +=
+        line(x, y, x - R * c * s, y + R * s * s, dash) +
+        line(x, y, x + R * c * s, y + R * c * c, dash) +
+        line(x - R * c * s, y + R * s * s, x, y + R, dash) +
+        line(x + R * c * s, y + R * c * c, x, y + R, dash)
+    r = 'G = ' + g + ' N　N = ' + f(g * c) + ' N　f = ' + f(g * s) + ' N'
+    z =
+      '假设始终静止，静摩擦足够，g = 10 m/s²。' +
+      (p <= 0.25
+        ? '先画地球施加的重力。'
+        : p <= 0.55
+          ? '支持力垂直于斜面。'
+          : p <= 0.8
+            ? '静摩擦抵消下滑趋势。'
+            : '虚线只分解重力，不增添新力。')
+  } else if (k == 'lift') {
+    let t = 7 * p,
+      A = t < 2 ? b : t < 5 ? 0 : t < 7 ? -b : 0,
+      v = b * Math.min(t, 2, 7 - t),
+      y = t < 2 ? (b * t * t) / 2 : t < 5 ? b * (2 * t - 2) : b * (10 - (7 - t) ** 2 / 2),
+      Y = 160 - (120 * y) / (10 * b),
+      N = a * (10 + A)
+    h =
+      rect(27, 12, 74, 183, 'none') +
+      rect(34, Y - 22, 60, 48, 'var(--tint)') +
+      circle(64, Y, 5) +
+      arrow(64, Y, 64, Y - 20 - 2 * A) +
+      arrow(64, Y, 64, Y + 20) +
+      label(65, 210, f(y) + ' m') +
+      arrow(143, 162, 323, 162) +
+      arrow(143, 162, 143, 29) +
+      label(150, 22, 'v (m/s)', 'start') +
+      label(310, 182, 't/s') +
+      '<path d="M143 162L191 60H263L311 162" fill="none" stroke-width="2"/>' +
+      circle(143 + 24 * t, 162 - (51 * v) / b, 5) +
+      label(210, 48, 2 * b) +
+      label(191, 179, '2') +
+      label(263, 179, '5')
+    r = f(t) + ' s　v = ' + f(v) + ' m/s　a = ' + A + ' m/s²'
+    z =
+      '向上为正，g=10 m/s²。示重 N = ' +
+      a +
+      ' × (10 ' +
+      (A >= 0 ? '+ ' : '− ') +
+      Math.abs(A) +
+      ') = ' +
+      N +
+      ' N。' +
+      (A < 0 ? '还在上升，但已经失重。' : A > 0 ? '加速上升，超重。' : '加速度为零。')
+  } else if (k == 'silver' || k == 'color') {
+    let mode = k == 'silver',
+      stage = p < 0.28 ? 0 : p < 0.64 ? 1 : 2
+    let sets = mode
+      ? [
+          ['无色', '酸化后澄清', '白色沉淀', 'Ag⁺ + Cl⁻ → AgCl↓', '#fff'],
+          ['无色', '酸化后澄清', '浅黄色沉淀', 'Ag⁺ + Br⁻ → AgBr↓', '#f3e6ab'],
+          ['无色', '酸化后澄清', '黄色沉淀', 'Ag⁺ + I⁻ → AgI↓', '#f6ca32'],
+          ['无色', '加稀盐酸后澄清', '白色沉淀', 'Ba²⁺ + SO₄²⁻ → BaSO₄↓', '#fff'],
+          ['无色', '出现气泡', '气泡逸出后澄清', 'CO₃²⁻ + 2H⁺ → CO₂↑ + H₂O', '#fff'],
+        ]
+      : [
+          ['紫色', '变红', '褪至无色', '酸性 → 氧化漂白', ['#9268bf', '#d65160', '#e0e9ee']],
+          [
+            '无色',
+            '加入少量碘水',
+            '显蓝色',
+            '检出碘单质，不能直接检出 I⁻',
+            ['#e0e9ee', '#e2bf74', '#324d97'],
+          ],
+          ['红色', '褪色', '加热后复红', '与品红结合的产物不稳定', ['#d53465', '#e0e9ee', '#d53465']],
+          ['湿润红色试纸', '接触氨', '变蓝', '氨的水溶液显碱性', ['#c7475b', '#c7475b', '#416fbc']],
+          [
+            '浅棕色碘水',
+            '两相接触',
+            '下层紫色',
+            '碘进入密度较大的有机层',
+            ['#bd812e', '#bd812e', '#eee2bd'],
+          ],
+        ]
+    let s = sets[a],
+      liquid = mode ? '#c9d7df' : s[4][stage],
+      paper = !mode && a == 3
+    h =
+      '<g stroke="#56616b">' +
+      (paper
+        ? rect(44, 28, 42, 143, liquid)
+        : '<path d="M27 23V145a36 36 0 0 0 72 0V23" fill="#a6bdcc" fill-opacity=".16" stroke="currentColor" stroke-width="2"/><path d="M31 71V145a32 32 0 0 0 64 0V71Z" fill="' +
+          liquid +
+          '"/>')
+    if (mode && a < 4 && stage == 2)
+      for (let i = 0; i < 32; i++)
+        h += circle(
+          44 + ((i * 17) % 39),
+          82 + ((i * 11) % 66) * (1 - p) + (62 * (p - 0.64)) / 0.36 + ((i * 7) % 17),
+          4,
+          s[4],
+        )
+    if (mode && a == 4 && stage == 1)
+      for (let i = 0; i < 10; i++) h += circle(41 + i * 5, 152 - ((p * 300 + i * 19) % 114), 3, 'none')
+    if (!mode && a === 4 && stage === 2) h += '<path d="M31 120V145a32 32 0 0 0 64 0V120Z" fill="#80389f"/>'
+    h += '</g>'
+    if (!paper && mode && p > 0 && p < 0.64) h += circle(64, 18 + ((p * 6) % 1) * 47, 4, '#849bad')
+    for (let i = 0; i <= stage; i++) h += label(122, 50 + 48 * i, i + 1 + '　' + s[i], 'start')
+    h += label(170, 205, '课堂记录示意 · 非实际反应速率')
+    r = s[stage]
+    z =
+      stage == 2
+        ? s[3]
+        : mode
+          ? stage
+            ? '观察是否有干扰，再进入下一步。'
+            : '先看原液，再看加酸后的变化。'
+          : '先描述眼睛看到的，再推断成因。'
+    if (mode && a < 4) z = (a == 3 ? '稀盐酸，再加 BaCl₂' : '稀硝酸，再加 AgNO₃') + '　' + z
+    if (mode && a === 4) z = '加入足量稀硝酸。' + z
+    if (mode && stage === 2 && a < 4) z += ' 两种自由移动的离子结合，形成难溶固体。'
+  } else if (k == 'balance') {
+    let ok = a == 2 && b == 2
+    h = label(170, 31, 'Cl₂ + ' + a + 'Br⁻   →   ' + b + 'Cl⁻ + Br₂')
+    ;[
+      ['氯原子', 2, b],
+      ['溴原子', a, 2],
+      ['总电荷', -a, -b],
+    ].forEach(([n, l, m], i) => {
+      let y = 72 + i * 49
+      h += label(14, y, n, 'start') + label(118, y, l) + label(257, y, m)
+      if (p > i / 3) h += label(188, y, l == m ? '=' : '≠')
+      for (let j = 0; j < Math.abs(l); j++) h += circle(100 + j * 12, y + 14)
+      for (let j = 0; j < Math.abs(m); j++) h += circle(239 + j * 12, y + 14)
+    })
+    r = ok ? '三项都守恒' : '拖动两个系数，逐行对比'
+    z = ok
+      ? '每个 Br⁻ 失 1e⁻，两个氯原子各得 1e⁻，共转移 2e⁻。'
+      : '只调化学式前面的数。下标一改，物质就变了。'
+  } else if (k == 'concentration') {
+    let n = (a / 1000) * 0.2,
+      m = n * 58.5,
+      V = a + d,
+      N = n * (1 - b / 100),
+      c = (N * 1000) / V,
+      y = 69 - d * 7
+    let stage = p < 0.3 ? 0 : p < 0.72 ? 1 : 2
+    let flask = 'M69 19V89L20 163Q11 187 40 187H124Q153 187 144 163L95 89V19Z'
+    h =
+      '<defs><clipPath id="flask"><path d="' +
+      flask +
+      '"/></clipPath></defs><path d="' +
+      flask +
+      '" fill="none" stroke-width="2"/>'
+    let Y = stage === 0 ? 186 : stage === 1 ? 132 : y
+    if (stage)
+      h +=
+        '<path d="M12 ' +
+        (Y - 4) +
+        'H69q13 8 26 0H153V191H12Z" fill="#88a5bf" fill-opacity=".65" clip-path="url(#flask)"/>'
+    h +=
+      line(57, 69, 108, 69) +
+      label(88, 207, a + ' mL') +
+      label(160, 35, '目标 0.200 mol/L', 'start') +
+      label(160, 70, 'NaCl ' + m.toFixed(3) + ' g', 'start')
+    if (stage > 0) h += label(160, 105, '损失 ' + b + '%', 'start')
+    if (stage === 2)
+      h += label(160, 140, '定容 ' + V + ' mL', 'start') + label(160, 175, 'c ≈ ' + c.toFixed(4), 'start')
+    r = [
+      '称量 · n = ' + n.toFixed(3) + ' mol',
+      '转移 · n = ' + N.toFixed(4) + ' mol',
+      '定容 · ' + (Math.abs(c - 0.2) < 1e-8 ? '恰好' : c > 0.2 ? '偏高' : '偏低'),
+    ][stage]
+    z =
+      stage === 0
+        ? 'm = cVM，体积先换成 L。'
+        : stage === 1
+          ? '原有溶质乘以转移比例 ' + (100 - b) + '%。'
+          : 'c = ' +
+            N.toFixed(4) +
+            ' ÷ ' +
+            (V / 1000).toFixed(3) +
+            ' ≈ ' +
+            c.toFixed(4) +
+            ' mol/L。液面偏差放大示意，溶液本身无色。'
+  } else if (k == 'mol') {
+    let M = [18, 44, 32][a],
+      n = b / 4,
+      m = M * n
+    h =
+      label(170, 30, ['H₂O', 'CO₂', 'O₂'][a] + '　M = ' + M + ' g/mol') +
+      label(52, 85, m + ' g') +
+      arrow(90, 80, 132, 80) +
+      label(110, 65, '÷ M') +
+      label(170, 85, p > 0.25 ? n + ' mol' : '?') +
+      arrow(209, 80, 251, 80) +
+      label(230, 65, '× Nₐ') +
+      label(292, 85, p > 0.55 ? 'N 个' : '?')
+    for (let i = 0; i < Math.floor(p * b * 1.9) && i < b; i++) {
+      let x = 36 + i * 38
+      h += circle(x, 139, 9) + circle(x + 10, a == 1 ? 139 : 132, 5, 'var(--muted)')
+      if (a < 2) h += circle(x - 10, a == 1 ? 139 : 132, 5, 'var(--muted)')
+    }
+    h += label(170, 187, '每组图标代表 0.25 mol 分子')
+    r = m + ' g ÷ ' + M + ' g/mol = ' + n + ' mol'
+    z =
+      '约 ' +
+      Math.round(n * 6020) / 1000 +
+      ' × 10²³ 个分子。每个分子含 ' +
+      [1, 2, 2][a] +
+      ' 个氧原子，所以有 ' +
+      n * [1, 2, 2][a] +
+      ' mol 氧原子。'
+  } else {
+    let count = Math.round(a * p),
+      arr = [Math.min(a, 2), Math.min(8, Math.max(a - 2, 0)), Math.max(a - 10, 0)]
+    h = label(110, 113, '+' + a)
+    let i = 0
+    arr.forEach((n, j) => {
+      if (!n) return
+      let R = 32 + 31 * j
+      h += circle(110, 108, R, 'none')
+      for (let m = 0; m < n; m++) {
+        if (++i <= count)
+          h += circle(
+            110 + R * Math.cos((m * 2 * Math.PI) / n),
+            108 + R * Math.sin((m * 2 * Math.PI) / n),
+            4,
+          )
+      }
+      h += label(225, 68 + j * 42, '第 ' + (j + 1) + ' 层　' + n, 'start')
+    })
+    r =
+      '中性原子 ' +
+      ' H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'.split(' ')[a] +
+      '　已标 ' +
+      count +
+      ' / ' +
+      a +
+      ' 个电子'
+    z =
+      '示意按层标数，未标的电子仍在。圆圈不代表确定轨道。最终排布 ' + arr.filter(Boolean).join('、') + '。'
+  }
+  $('#chart').innerHTML = graph(h)
+  $('#out').innerHTML = '<b>' + r + '</b><p>' + z + '</p>'
+}
+</script>
+    <script>// 练习页原位补学。关联卡不改变当前题号或输入。
+const bridges = {
+  C01: 'C12 C02',
+  C02: 'C12 C01',
+  C03: 'C19 C06',
+  C04: 'C03 C12',
+  C05: 'C03 C10',
+  C06: 'C19',
+  C07: 'C06',
+  C08: 'C06',
+  C09: 'C02 C13',
+  C10: 'C05',
+  C11: 'C12',
+  C12: 'C11',
+  C13: 'C01 C02',
+  C14: 'C03 C04',
+  C15: 'C03 C06',
+  C16: 'C12 C02',
+  C17: 'C03',
+  C18: 'C06',
+  C19: 'C20',
+  C20: 'C19',
+  C21: 'C19 C20',
+  C22: 'C04 C03',
+  C23: 'C03 C06',
+  C24: 'C20 C02',
+  C25: 'C19',
+  C26: 'C14 C03',
+  P01: 'P05 P17',
+  P02: 'P01',
+  P03: 'P01 P17',
+  P04: 'P05',
+  P05: 'P04 P01',
+  P06: 'P05',
+  P07: 'P08',
+  P08: 'P07',
+  P09: 'P07',
+  P10: 'P07 P09',
+  P11: 'P10',
+  P12: 'P07',
+  P13: 'P07 P01',
+  P14: 'P13 P05',
+  P15: 'P07 P13',
+  P16: 'P12 P13',
+  P17: 'P01',
+  P18: 'P01 P05',
+  P19: 'P08 P13',
+  P20: 'P10 P13',
+}
+const secondLook = {
+  C01: [
+    '“发白了，说明是盐。”',
+    '“加硝酸银溶液后出现白色沉淀。在给定候选范围内，说明原液含 Cl⁻。”',
+    '把固体出现和原液结论分成两句。检查酸化试剂有没有引入 Cl⁻。',
+  ],
+  C02: [
+    '“水和银盐都拆开。”',
+    '“水保留 H₂O，硝酸银溶液写 Ag⁺ 和 NO₃⁻，AgCl 沉淀写整体。”',
+    '易溶、强电解质、溶液状态三个条件一起看。',
+  ],
+  C03: [
+    '“氯气被氧化，氧化了别人。”',
+    '“氯气得到电子，被还原，作氧化剂。”',
+    '同一个粒子的自身变化和它的作用名称容易说反。',
+  ],
+  C04: [
+    '“试纸漂白了。”',
+    '“湿润的红色纸条褪色。氯气与水反应生成的次氯酸具有漂白性。”',
+    '前一句可直接观察，后一句才是解释。',
+  ],
+  C05: [
+    '“发蓝，所以有碘离子。”',
+    '“淀粉溶液变蓝，说明此时存在碘单质。检验原有 I⁻ 还需说明氧化前后的对照。”',
+    '只有原液检测和转化条件都清楚，才可往回推。',
+  ],
+  C08: [
+    '“少洗一次，结果不准。”',
+    '“部分溶质残留在烧杯，转入的溶质物质的量减小，定容体积相同，浓度偏低。”',
+    '把操作、发生变化的量和最终方向连起来。',
+  ],
+  C09: [
+    '“加碳酸钠去杂质。”',
+    '“使 Ca²⁺ 和过量的 Ba²⁺ 分别生成难溶的碳酸盐，再过滤除去。”',
+    '把杂质名称与分离手段补全。',
+  ],
+  C10: [
+    '“下层就是有机物。”',
+    '“四氯化碳比水密度大，静置分层后下层为有机层，溶有碘时呈紫色。”',
+    '先给密度条件再确定层位。',
+  ],
+  C13: [
+    '“加钡盐发白，肯定有硫酸根。”',
+    '“加入足量稀盐酸排除干扰，向所得清液中滴加氯化钡，若出现白色沉淀，则在给定范围内支持存在 SO₄²⁻。”',
+    '检查第一次是否已经出现沉淀。',
+  ],
+  C14: [
+    '“溶液没颜色说明能漂白。”',
+    '“酸性高锰酸钾溶液由紫色褪至无色，说明题给 SO₂ 具有还原性。”',
+    '先点名试剂。酸性高锰酸钾和品红的原理不同。',
+  ],
+  C16: [
+    '“试纸变了，所以有铵。”',
+    '“加入强碱加热，产生的气体使湿润红色石蕊试纸变蓝，说明生成氨气，原液含 NH₄⁺。”',
+    '关注湿润、初色、终色、原液离子。',
+  ],
+  C18: [
+    '“再称一次更准确。”',
+    '“重复加热、冷却、称量至恒重，确认结晶水已经充分失去。”',
+    '要说明重复操作检验了哪个条件。',
+  ],
+  C22: [
+    '“是用来净化的。”',
+    '“饱和食盐水用于除去混在氯气中的氯化氢，减少氯气损失。”',
+    '说明去掉谁，还要留下谁。',
+  ],
+  C23: [
+    '“阴极气体让溶液变红。”',
+    '“阴极区生成 OH⁻，溶液呈碱性，无色酚酞变红。”',
+    '辨别气体和溶液里的离子。',
+  ],
+}
+function bridgesFor(l) {
+  let w = secondLook[l.id]
+  return (
+    (w
+      ? detail(
+          '口语怎么改成试卷答案？',
+          '<small>不完整的说法</small><p>' +
+            w[0] +
+            '</p><small>更准确的写法</small><div class="note">' +
+            w[1] +
+            '</div><p>' +
+            w[2] +
+            '</p>',
+        )
+      : '') +
+    detail(
+      '卡在前一步？就地补学',
+      bridges[l.id]
+        .split(' ')
+        .map((i) => detail(L[i].title, guide(L[i])))
+        .join('') +
+        (l.s == 'C'
+          ? '<p>看 H₂O，H 右下的 2 才表示每个水分子含两个氢原子。2H₂O 前面的 2 乘整个分子。SO₄²⁻ 右上是离子电荷。↑ 表示有气体逸出，↓ 表示有沉淀生成，⇌ 表示反应可逆。</p>'
+          : '<p>v₀ 是本段开始时的速度，v 是本段结束时的速度。Δ 表示末值减初值。时间用 s，长度用 m，质量用 kg，力用 N。先选正方向，再给速度、力和加速度写正负号。</p>'),
+    )
+  )
+}
+const blank = {
+  P01: ['x = v₀t + ____', '½at²，要求这一段加速度恒定。'],
+  P02: ['h末秒 = ½gT² − ____', '½g(T−1 s)²。两个高度从同一个释放点算。'],
+  P03: ['v²−v₀² = ____', '2ax。停车时 v 为 0，a 与初速符号相反。'],
+  P05: ['a = ____ / Δt', 'Δv，先做带符号的末速度减初速度。'],
+  P06: ['窄片测速 v ≈ ____', '挡光片宽度 d ÷ 挡光时间 Δt。'],
+  P08: ['弹簧 F = ____，滑动摩擦 f = ____', 'kΔl、μN。Δl 是形变量大小，N 是正压力大小。'],
+  P10: ['沿坡 G∥ = ____，垂直坡面 G⊥ = ____', 'mg sinθ、mg cosθ，θ 为坡面与水平面的夹角。'],
+  P13: ['____ = ma，1 N = ____', 'F合，1 kg·m/s²。'],
+  P15: ['向上为正，N − ____ = ma', 'mg。a 向上时 N 大于 mg。'],
+  C01: ['Ag⁺ + ____ → AgBr↓，颜色为 ____', 'Br⁻，浅黄色。'],
+  C02: ['CO₃²⁻ + ____ → ____↑ + H₂O', '2H⁺，CO₂。酸需足量。'],
+  C03: ['Cl₂ + ____ Br⁻ → ____ Cl⁻ + Br₂', '2、2。左、右总电荷均为 −2。'],
+  C04: ['Cl₂ + H₂O ⇌ ____ + ____', 'HCl + HClO。'],
+  C06: ['n = m / ____ = N / ____', '摩尔质量 M，阿伏加德罗常数 Nₐ。'],
+  C08: ['c = n / ____，体积单位 ____', '溶液体积 V，c 用 mol/L 时 V 用 L。'],
+  C13: ['____ + SO₄²⁻ → ____↓', 'Ba²⁺，BaSO₄。'],
+  C16: ['NH₄⁺ + ____ —加热→ ____↑ + H₂O', 'OH⁻，NH₃。'],
+  C23: ['2NaCl + 2H₂O —通电→ ____ + ____↑ + ____↑', '2NaOH + H₂↑ + Cl₂↑。'],
+}
+function scheme(id) {
+  let h = '',
+    v = (x, y, a, b) => line(x, y, a, b, 'marker-end="url(#tip)" stroke-width="2"'),
+    node = (x, y, t) => label(x, y, t),
+    e = (x, y) => circle(x, y, 2.5)
+  let pair = (x, y, vert = false) => (vert ? e(x, y - 5) + e(x, y + 5) : e(x - 5, y) + e(x + 5, y))
+  let chlorine = (x, y, side) =>
+    node(x, y + 6, 'Cl') + pair(x, y - 19) + pair(x, y + 19) + pair(x + side * 23, y, true)
+  if (id == 'C21-2')
+    h = chlorine(139, 84, -1) + chlorine(201, 84, 1) + pair(170, 84, true) + node(170, 151, 'Cl—Cl')
+  if (id == 'C21-3')
+    h =
+      node(170, 93, 'Mg²⁺') +
+      [77, 263]
+        .map(
+          (x) =>
+            chlorine(x, 88, -1) +
+            pair(x + 23, 88, true) +
+            node(x + 43, 56, '−') +
+            '<path d="M' +
+            (x - 25) +
+            ' 55h-9v66h9m50 0h9V55h-9"/>',
+        )
+        .join('')
+  if (id == 'C20-1')
+    h = [85, 255]
+      .map(
+        (x, i) =>
+          node(x, 90, '+16') +
+          [2, 8, i ? 8 : 6]
+            .map(
+              (n, j) =>
+                circle(x, 85, 25 + j * 19, 'none') +
+                rect(x - 10, 53 - j * 19, 20, 16, 'var(--paper)').replace('<rect', '<rect stroke="none"') +
+                node(x, 65 - j * 19, n),
+            )
+            .join('') +
+          node(x, 171, i ? 'S²⁻' : 'S'),
+      )
+      .join('')
+  if (id == 'P07-1' || id == 'P10-3') {
+    h =
+      line(26, 143.5, 299, 7) +
+      circle(163, 75) +
+      v(163, 75, 163, 155) +
+      node(177, 163, 'G') +
+      v(163, 75, 131, 11) +
+      node(115, 19, 'N') +
+      v(163, 75, 195, 59) +
+      node(219, 56, id == 'P07-1' ? 'f' : 'F')
+    if (id == 'P10-3') h += v(163, 75, 131, 91) + node(114, 102, 'f')
+  }
+  if (id == 'P07-3')
+    h =
+      line(186, 14, 186, 170) +
+      circle(160, 65, 26, 'none') +
+      v(160, 65, 160, 145) +
+      v(160, 65, 79, 65) +
+      v(160, 65, 241, 65) +
+      node(160, 165, 'G') +
+      node(65, 69, 'N') +
+      node(257, 69, 'F')
+  if (id == 'P09-2')
+    h =
+      v(85, 151, 175, 151) +
+      v(85, 151, 85, 31) +
+      line(85, 31, 175, 31, dash) +
+      line(175, 151, 175, 31, dash) +
+      v(85, 151, 175, 31) +
+      node(58, 98, '8 N') +
+      node(130, 171, '6 N') +
+      node(174, 86, '10 N') +
+      line(235, 141, 265, 141) +
+      node(251, 165, '2 N')
+  if (id == 'P04-3')
+    h =
+      v(38, 93, 304, 93) +
+      v(252, 72, 144, 72) +
+      node(144, 116, '0') +
+      node(252, 116, '+3') +
+      node(73, 116, '−2') +
+      node(204, 56, 'Δx = −3 m') +
+      node(290, 124, 'x/m')
+  if (id == 'P20-1')
+    h =
+      line(160, 82, 195, 12, dash) +
+      circle(160, 82, 7) +
+      v(160, 82, 160, 152) +
+      v(160, 82, 195, 12) +
+      node(212, 22, 'T') +
+      node(176, 159, 'G')
+  if (id == 'P14-3')
+    h =
+      v(46, 153, 314, 153) +
+      v(46, 153, 46, 15) +
+      line(111, 153, 280, 23, 'stroke-width="2.5"') +
+      node(111, 174, 'f') +
+      node(310, 174, 'F') +
+      node(30, 22, 'a')
+  if (['P05-3', 'P01-2', 'P18-3', 'P15-3'].includes(id)) {
+    let [points, dx, dy, o, u] = {
+      'P05-3': [
+        [
+          [0, 4],
+          [2, 0],
+          [3, -2],
+        ],
+        75,
+        20,
+        107,
+        'v / (m/s)',
+      ],
+      'P01-2': [
+        [
+          [0, 0],
+          [3, 6],
+          [5, 6],
+        ],
+        46,
+        18,
+        143,
+        'v / (m/s)',
+      ],
+      'P18-3': [
+        [
+          [0, 0],
+          [1, 1],
+          [2, 2],
+          [3, 2],
+          [4, 1],
+        ],
+        55,
+        48,
+        140,
+        'x / m',
+      ],
+      'P15-3': [
+        [
+          [0, 0],
+          [2, 2],
+          [5, 2],
+          [7, 0],
+        ],
+        34,
+        48,
+        140,
+        'v / (m/s)',
+      ],
+    }[id]
+    h =
+      v(42, o, 315, o) +
+      v(44, 158, 44, 12) +
+      node(302, o + 22, 't/s') +
+      node(86, 18, u) +
+      node(30, o + 15, 0)
+    for (let i = 0; i < points.length; i++) {
+      let [t, a] = points[i],
+        x = 44 + dx * t,
+        y = o - dy * a
+      if (i) h += line(44 + points[i - 1][0] * dx, o - dy * points[i - 1][1], x, y, 'stroke-width="2.5"')
+      if (t) h += line(x, o, x, y, dash) + node(x, o + 18, t)
+      if (a) h += node(26, y + 5, a) + line(44, y, x, y, dash)
+      h += circle(x, y, 3)
+    }
+  }
+  return h
+    ? '<svg class="plot scheme" viewBox="0 0 340 182" aria-label="参考图"><defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="currentColor" stroke="none"/></marker></defs>' +
+        h +
+        '</svg><small>参考示意 · 除力的图示外，箭头长度不作为量值依据</small>'
+    : ''
+}
+const structures = {
+  P: [
+    ['行知中学', '选选选填填多算选选填填实实填综', '单选 5 · 填空 5 · 多选 1 · 实验 2 · 解答 2'],
+    ['闵行区', '选选选选选选选选选填填填实实综综', '单选 9 · 填空 3 · 实验 2 · 解答 2'],
+  ],
+  C: [
+    ['宜川中学', '填选多填填填填选实流填实', '填空 6 · 单选 2 · 多选 1 · 实验 2 · 流程 1'],
+    ['同济大学第一附属中学', '选选选填填流流实', '单选 3 · 填空 2 · 流程 2 · 实验 1'],
+  ],
+}
+function templateIDs(s, n) {
+  const kind = { 选: '选择', 多: '多选', 填: '填空', 算: '计算', 实: '实验', 综: '综合', 流: '流程' }
+  let ids = [],
+    pool = shuffle(questions(s))
+  for (let k of structures[s][n][1]) {
+    let q = pool.find((q) => q.kind === kind[k] && !ids.includes(q.id))
+    ids.push(q.id)
+  }
+  return ids
+}
+function templatePractice(s) {
+  return (
+    '<section class="box"><h2>按上海题组排列</h2><p class="muted">取公开可见题组，按题号顺序保留题型。每个题组选一道同型原创题，替换超册知识。解答含计算或综合题。可分次完成。</p>' +
+    structures[s]
+      .map(([name, pattern, types], n) =>
+        row(
+          name + ' · ' + pattern.length + ' 题',
+          types,
+          "start(templateIDs('" + s + "'," + n + "),'" + name + "结构练习')",
+          icon('drill'),
+        ),
+      )
+      .join('') +
+    '</section>'
+  )
+}
+</script>
+    <script>const $ = (s) => document.querySelector(s),
+  esc = (x) =>
+    String(x ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+const key = 'sh-study-v1',
+  fresh = () => ({
+    v: 1,
+    logs: {},
+    errors: {},
+    cards: {},
+    done: {},
+    draft: {},
+    last: {},
+    day: 0,
+    mode: 30,
+    subject: 'C',
+    theme: 'auto',
+  })
+let S = fresh()
+try {
+  S = JSON.parse(localStorage.getItem(key)) || S
+} catch {}
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(S))
+  } catch {
+    notice('此浏览器无法保存。请导出记录。')
+  }
+}
+function notice(t) {
+  $('#toast').textContent = t
+  clearTimeout(window.toastTimer)
+  window.toastTimer = setTimeout(() => ($('#toast').textContent = ''), 3500)
+}
+function btn(label, action, cl = '') {
+  return '<button class="' + cl + '" onclick="' + esc(action) + '">' + label + '</button>'
+}
+const nav = (label, path, cl) => btn(label, "go('" + path + "')", cl)
+function go(path) {
+  if (location.hash.slice(1) == path) render()
+  else location.hash = path
+}
+function guide(l) {
+  return (
+    '<h2>' +
+    l.ask +
+    '</h2><p>' +
+    l.base +
+    '</p><div class="note">' +
+    l.rule +
+    '</div><h3>跟做一道 <small class="by">原创</small></h3><p>' +
+    l.example +
+    '</p><p class="muted">留意 · ' +
+    l.pit +
+    '</p>'
+  )
+}
+function frame(t, b) {
+  $('main').innerHTML = '<h1>' + t + '</h1>' + b
+}
+const days = [
+  [
+    '看清现象，读懂面积',
+    'C01-1 C01-2 C01-3',
+    'P01-1 P01-2',
+    'C01-4 C02-1 P05-1 P01-3',
+    '把试剂、现象、结论分开说。再画出两块面积。',
+  ],
+  [
+    '从粒子到方程',
+    'C02-1 C02-2 C02-3',
+    'P02-1 P02-2',
+    'C02-4 C12-3 P02-4 P06-2',
+    '检查电荷是否守恒。遮住公式，解释为什么减去前一段。',
+  ],
+  [
+    '找到变化的方向',
+    'C03-1 C03-2 C03-3',
+    'P07-1 P10-1',
+    'C03-4 C04-3 P08-1 P10-2',
+    '谁失电子？谁给了物块这个力？每一步都说出对象。',
+  ],
+  [
+    '先换单位，再分段',
+    'C06-1 C06-2 C08-1',
+    'P03-1 P03-2',
+    'C07-1 C08-2 C08-3 P05-3',
+    '先标所求粒子，再看单位。刹车题先写停车时刻。',
+  ],
+  [
+    '从证据推出结论',
+    'C05-1 C05-2 C05-3',
+    'P13-2 P14-1',
+    'C10-1 C22-2 P13-3 P14-3',
+    '能否排除剩余氯气？a–F 图的横轴真的是合力吗？',
+  ],
+  [
+    '用分问串起全程',
+    'C14-1 C14-2 C19-1',
+    'P15-1 P15-3',
+    'C13-2 C21-1 P16-1 P11-2',
+    '同是褪色，试剂不同说明什么？画出电梯的三段图。',
+  ],
+]
+const icons = {
+  home: 'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',
+  book: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+  drill: 'M15 4l5 5M4 20l4-1L22 5l-4-4L4 15z M13 20h8',
+  lab: 'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+  memo: 'M3 11l8-8 10 10-8 8z M4 16l5 5M16 3l5 5',
+  errors: 'M5 3h14v18l-7-4-7 4zM12 7v4m0 2v.2',
+  settings: 'M3 6h4m4 0h10M3 18h10m4 0h4M7 4h4v4H7zM13 16h4v4h-4zM3 12h18',
+  next: 'M4 12h16m-6-6 6 6-6 6',
+  back: 'M20 12H4m6-6-6 6 6 6',
+  go: 'M9 5l7 7-7 7',
+  check: 'M4 12l5 5L20 6',
+  clock: 'M12 3a9 9 0 1 0 .1 0M12 7v5l3 2',
+  repeat: 'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+}
+function icon(x) {
+  return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="' + icons[x] + '"/></svg>'
+}
+function art(s) {
+  let chem = s == 'C',
+    h = '',
+    dots = ''
+  for (let i = 0; i < 60; i++)
+    dots += circle(88 + ((i * 13) % 32), 115 + ((i * 19) % 11), 0.5 + (i % 3) / 4, '#777')
+  if (chem) {
+    for (let i = 0; i < 3; i++) {
+      let x = i * 68
+      h +=
+        '<g transform="translate(' +
+        x +
+        ' ' +
+        (i == 1 ? -10 : 3) +
+        ')"><path d="M79 31V111a25 25 0 0 0 50 0V31" stroke-width="1.3" fill="url(#glassC)"/><ellipse cx="104" cy="31" rx="28" ry="6" fill="var(--paper)"/><ellipse cx="104" cy="31" rx="23" ry="3.4" opacity=".5"/><path d="M83 ' +
+        (72 + i * 6) +
+        'V110a21 21 0 0 0 42 0V' +
+        (72 + i * 6) +
+        'Z" stroke="none" fill="url(#fluid)" opacity="' +
+        (0.38 + 0.24 * i) +
+        '"/><ellipse cx="104" cy="' +
+        (72 + i * 6) +
+        '" rx="21" ry="4" opacity=".65" fill="var(--paper)"/>' +
+        line(89, 43, 89, 106, 'stroke="white" stroke-width="3" opacity=".8"') +
+        line(121, 46, 121, 105, 'opacity=".3"') +
+        label(104, 164, ['Cl⁻', 'Br⁻', 'I⁻'][i]) +
+        [50, 60, 70, 80, 90, 100].map((y) => line(113, y, 128, y, 'opacity=".45"')).join('') +
+        '<g opacity=".5">' +
+        dots +
+        '</g></g>'
+    }
+  } else {
+    h =
+      arrow(60, 143, 303, 143) +
+      arrow(60, 143, 60, 20) +
+      rect(61, 101, 204, 41, 'url(#glassP)') +
+      '<path d="M60 101L265 32V101Z" fill="url(#slants)" stroke="none"/>' +
+      line(60, 101, 265, 32, 'stroke-width="2.6"') +
+      line(265, 32, 265, 143, dash) +
+      line(60, 101, 265, 101, dash) +
+      circle(60, 101, 3.8) +
+      circle(265, 32, 4) +
+      label(42, 30, 'v') +
+      label(42, 105, 'v₀') +
+      label(302, 161, 't') +
+      label(161, 128, 'v₀ t') +
+      label(210, 88, '½ at²') +
+      label(46, 158, 'O')
+    for (let i = 1; i <= 4; i++) h += line(60 + i * 51, 143, 60 + i * 51, 148)
+  }
+  return (
+    '<svg class="art" viewBox="0 0 340 180" aria-hidden="true"><defs><linearGradient id="glass' +
+    s +
+    '"><stop stop-color="#888" stop-opacity=".44"/><stop offset=".27" stop-color="#fff" stop-opacity=".3"/><stop offset=".7" stop-color="#aaa" stop-opacity=".09"/><stop offset="1" stop-color="#888" stop-opacity=".6"/></linearGradient>' +
+    (chem
+      ? '<linearGradient id="fluid" x2="0" y2="1"><stop stop-color="#ccc"/><stop offset="1" stop-color="#666"/></linearGradient>'
+      : '<pattern id="slants" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" opacity=".65"/></pattern><marker id="arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker>') +
+    '</defs>' +
+    h +
+    '</svg>'
+  )
+}
+function todayArt(l) {
+  if (['C01', 'P01'].includes(l.id)) return art(l.s)
+  let h = '',
+    k = l.lab
+  if (k == 'fall' || k == 'brake') {
+    for (let i = 0; i <= 6; i++) {
+      let x = 64,
+        y = 24 + i * i * 3
+      h += circle(x, y, 5) + line(x + 9, y, 290, y, dash)
+    }
+    h += label(189, 86, 'h = ½ gt²')
+    if (k == 'brake')
+      h =
+        arrow(51, 141, 309, 141) +
+        arrow(51, 141, 51, 15) +
+        line(51, 34, 226, 141, 'stroke-width="3"') +
+        label(211, 83, 'v = v₀ + at') +
+        label(226, 162, 'tₛ') +
+        label(38, 36, 'v₀')
+  } else if (k == 'lift')
+    h =
+      rect(55, 25, 72, 130, 'none') +
+      rect(66, 68, 50, 58, 'var(--tint)') +
+      circle(91, 98, 6) +
+      arrow(91, 98, 91, 38) +
+      arrow(91, 98, 91, 144) +
+      label(111, 51, 'N') +
+      label(111, 144, 'G') +
+      label(234, 87, 'N − mg = ma')
+  else if (k == 'force')
+    h =
+      line(53, 170, 293, 56) +
+      rect(133, 72, 47, 47, 'var(--tint)').replace('<rect', '<rect transform="rotate(-25.4 156 95)"') +
+      arrow(156, 95, 156, 161) +
+      arrow(156, 95, 132, 44) +
+      arrow(156, 95, 205, 72) +
+      circle(156, 95) +
+      label(178, 159, 'G') +
+      label(119, 46, 'N') +
+      label(214, 67, 'f')
+  else {
+    let names =
+      k == 'balance'
+        ? ['Cl₂', 'Br⁻', 'Br₂']
+        : k == 'mol'
+          ? ['m', 'n', 'N']
+          : l.id == 'C14'
+            ? ['SO₂', 'S', 'SO₄²⁻']
+            : ['Br₂', 'I⁻', 'I₂']
+    for (let i = 0; i < 3; i++) {
+      let x = 73 + i * 97,
+        y = i == 1 ? 60 : 112
+      h += circle(x, y, 36, 'var(--paper)') + circle(x, y, 31, 'none') + label(x, y + 5, names[i])
+    }
+    h += line(106, 94, 138, 77) + line(202, 77, 234, 94)
+  }
+  return (
+    '<svg class="art" viewBox="0 0 340 180" aria-hidden="true"><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs>' +
+    h +
+    '</svg>'
+  )
+}
+const names = { home: '今天', book: '整册', drill: '练习', lab: '演示', memo: '记忆', errors: '错题' }
+const now = () => Date.now(),
+  dayMS = 86400000,
+  dayKey = () => new Date(now() + 28800000).toISOString().slice(0, 10)
+const tag = (l) => '<span class="tag">' + subject[l.s] + ' · ' + l.sec + '</span>'
+const row = (t, small, action, lead = '') =>
+  btn(lead + '<span class="grow">' + t + '<small>' + small + '</small></span>' + icon('go'), action, 'item')
+const pathrow = (t, small, path, lead) => row(t, small, "go('" + path + "')", lead)
+const seg = (xs, sel, fn) =>
+  '<div class="seg">' + xs.map(([id, t]) => btn(t, fn(id), sel == id ? 'on' : '')).join('') + '</div>'
+function toggleSub() {
+  return seg(Object.entries(subject), S.subject, (id) => "S.subject='" + id + "';save();render()")
+}
+function change(k, v) {
+  S[k] = v
+  save()
+  render()
+}
+function learnID(id) {
+  return Q[id].l.id
+}
+function nextIn(ids) {
+  return ids.find((id) => !S.logs[id]?.length) || ids[0]
+}
+function start(ids, how = '练习', from = 'drill', learn = false, skip = false) {
+  if (!ids.length) return notice('没有匹配的题，请放宽筛选')
+  let i = skip ? ids.indexOf(nextIn(ids)) : 0
+  if (S.run && S.run.i < S.run.ids.length) {
+    S.saved ??= {}
+    S.saved[S.run.ids[S.run.i][0]] = S.run
+  }
+  S.run = { ids, how, from, i, learn, results: {} }
+  save()
+  step(i, true)
+}
+function step(i, first = false) {
+  let r = S.run
+  r.i = i
+  save()
+  if (i >= r.ids.length) return go('finish')
+  let l = learnID(r.ids[i])
+  S.last[Q[r.ids[i]].l.s] = r.ids[i]
+  save()
+  go(r.learn && (first || learnID(r.ids[i - 1]) !== l) ? 'learn/' + l + '/run' : 'q/' + r.ids[i])
+}
+function plan(part) {
+  let a = days[S.day][part].split(' ')
+  return S.mode == 12 ? a.slice(0, 2) : a
+}
+function startDay(i) {
+  start(plan(i), '第 ' + (1 + S.day) + ' 天 · ' + ['', '化学', '物理', '巩固'][i], 'home', true, true)
+}
+function due(all = false) {
+  let a = Object.keys(S.errors).filter((i) => S.errors[i].state != 2 && (all || S.errors[i].due <= now()))
+  return a.sort((i, j) => S.errors[i].due - S.errors[j].due || S.errors[i].state - S.errors[j].state)
+}
+function dueCards() {
+  return Object.keys(S.cards)
+    .filter((id) => S.cards[id].due <= now())
+    .sort((a, b) => S.cards[a].due - S.cards[b].due)
+}
+function reviewIDs() {
+  if (S.mode == 12) return [learnID(plan(1)[0])]
+  return [...new Set([...dueCards(), ...plan(1).concat(plan(2)).map(learnID)])].slice(0, 2)
+}
+function home() {
+  let n = S.day,
+    d = days[n],
+    short = S.mode == 12
+  let html =
+    '<div class="titleline"><div><span class="tag">上海高一上　/　必修第一册</span><h1>今日冲刺</h1></div>' +
+    seg(
+      [
+        [12, '12 分钟'],
+        [30, '30 分钟'],
+        [45, '45 分钟'],
+      ],
+      S.mode,
+      (i) => "change('mode'," + i + ')',
+    ) +
+    '</div>'
+  html +=
+    '<div class="days">' +
+    days
+      .map((x, i) => btn('第 ' + (i + 1) + ' 天', "change('day'," + i + ')', i == n ? 'chosen' : ''))
+      .join('') +
+    '</div>'
+  html +=
+    '<div class="between intro"><h2>' +
+    (short ? '先补化学 · 两题一回忆' : d[0]) +
+    '</h2>' +
+    nav('冲刺说明 ' + icon('go'), 'sources', 'plain') +
+    '</div><div class="grid cards">'
+  for (let i = 1; i <= (short ? 1 : 2); i++) {
+    let ids = plan(i),
+      l = Q[ids[0]].l,
+      done = ids.every((id) => S.logs[id]?.length),
+      time = short ? 10 : i == 1 ? 14 : 11
+    html +=
+      '<section class="box hero"><div class="between"><b class="eyebrow">0' +
+      i +
+      '　' +
+      subject[l.s] +
+      (i == 1 ? '先学' : '接力') +
+      '</b><span class="muted">' +
+      icon('clock') +
+      ' ' +
+      time +
+      ' 分钟</span></div><h2>' +
+      l.title +
+      '</h2><button class="illustration" aria-label="进入' +
+      l.title +
+      '" onclick="startDay(' +
+      i +
+      ')">' +
+      todayArt(l) +
+      '</button><div class="desc">看演示 · ' +
+      labs[l.lab][0] +
+      '<small>' +
+      ids.join('　') +
+      '</small></div>' +
+      btn(
+        (done ? '再做一遍' : ids.some((id) => S.logs[id]) ? '继续学习' : i == 1 ? '开始学习' : '进入物理') +
+          icon('next'),
+        'startDay(' + i + ')',
+        i == 1 ? 'wide dark' : 'wide',
+      ) +
+      '</section>'
+  }
+  let e = due()[0] || due(true).find((i) => S.errors[i].state == 0 && now() - S.logs[i].at(-1).t < 600000)
+  let rec = reviewIDs()
+  html +=
+    '</div><section class="box review"><div class="between"><h2>' +
+    icon('repeat') +
+    ' 收尾复习</h2><span class="muted">' +
+    (short ? 2 : 5) +
+    ' 分钟</span></div>'
+  if (e && !short)
+    html += row(
+      '重做 ' + e + ' · ' + Q[e].l.title,
+      '只选一道。先遮住上次答案，卡住就看第一步。',
+      "redo('" + e + "')",
+      icon('errors'),
+    )
+  html +=
+    row(
+      '遮住答案，试着说出来',
+      rec.map((id) => L[id].title).join(' · '),
+      'recite(reviewIDs())',
+      icon('memo'),
+    ) +
+    '<small>' +
+    (short ? '遮住讲解，试着复述刚才的化学依据。' : d[4]) +
+    '</small></section>'
+  if (S.mode == 45)
+    html +=
+      '<section class="box">' +
+      row('加练 15 分钟 · 订正也算在内', plan(3).join('　'), 'startDay(3)', icon('drill')) +
+      '</section>'
+  let why = [
+    '新中化学要求鉴别卤离子，行知物理让你比较速度图。今天先把颜色说准，再用面积判断位移。',
+    '化学可见题组中有 17 份卷提到离子方程式。闵行有直尺与落体情境，先用累计量解决时间区间。',
+    '宜川有电子转移，闵行有先作受力图再列式的分问。只写最终结果可能漏掉判断依据。',
+    '洋泾把配液和误差放在同组，行知出现刹车问题。两类题都先找出公式的使用条件。',
+    '格致用海水提溴连起氧化还原和物质的量，新中与闵行均有 DIS 实验。先写转化关系或图线斜率。',
+    '格致和宜川考查二氧化硫的性质，闵行的电梯题从加速度问到估算。今天做前几问，再试完整分段。',
+  ][n]
+  html += detail(
+    '今天为什么先练这些？',
+    '<p>' +
+      why +
+      '</p><small>依据限于各卷公开题组，练习均为原创。' +
+      (short ? '本次只选化学部分。' : '') +
+      '</small>',
+  )
+  html +=
+    '<div class="between foot">' +
+    nav('上海卷依据与范围', 'sources', 'plain') +
+    nav('导入与备份', 'settings', 'plain') +
+    '</div>'
+  $('main').innerHTML = html
+}
+function detail(summary, body, open = false) {
+  return '<details ' + (open ? 'open' : '') + '><summary>' + summary + '</summary>' + body + '</details>'
+}
+function learn(l, run) {
+  let ids = run ? S.run.ids : l.qs,
+    i = run ? S.run.i : 0
+  S.subject = l.s
+  S.last[l.s] = ids[i]
+  save()
+  let a = tag(l) + '<h1>' + l.title + '</h1><section class="box">' + guide(l) + bridgesFor(l) + '</section>'
+  if (l.lab) a += lab(l.lab, l.id)
+  a +=
+    '<section class="box"><h2>合上讲解，试着回答</h2><p>' +
+    l.cue +
+    '</p>' +
+    detail('核对回忆', '<p>' + l.recall + '</p>') +
+    btn(
+      '开始独立作答 ' + icon('next'),
+      run ? "go('q/" + ids[i] + "')" : "start(L['" + l.id + "'].qs,'" + l.title + "','book')",
+      'wide dark',
+    ) +
+    '</section>'
+  if (!run) a += listQ(ids, 'book')
+  $('main').innerHTML = a
+}
+function listQ(ids, from) {
+  return (
+    '<section class="box">' +
+    ids
+      .map((id) => {
+        let q = Q[id]
+        return row(
+          id + '　' + q.kind + ' · ' + q.level,
+          q.prompt.slice(0, 45) + (q.prompt.length > 45 ? '…' : ''),
+          "start(['" + id + "'],'专项','" + from + "')",
+          S.logs[id] ? icon('check') : '',
+        )
+      })
+      .join('') +
+    '</section>'
+  )
+}
+function book() {
+  let s = S.subject,
+    a = toggleSub(),
+    i = S.last[s]
+  if (i)
+    a +=
+      '<section class="box">' +
+      row('继续 · ' + Q[i].l.title, '上次位置 ' + i, "resume('" + i + "')", icon('repeat')) +
+      '</section>'
+  a +=
+    '<p class="muted">按沪科技版目录分章。点知识点看讲解、带做和同类练习。</p><input id="search" type="search" placeholder="搜索知识点、题干或公式" oninput="filterBook(this.value)">'
+  a += '<div id="library"></div>'
+  frame('整册学习', a)
+  filterBook('')
+}
+function resume(i) {
+  let r = S.run,
+    prior = S.saved?.[i[0]]
+  if (r?.ids[r.i] == i) go('q/' + i)
+  else if (prior?.ids[prior.i] == i) {
+    if (r?.ids[r.i]) S.saved[r.ids[r.i][0]] = r
+    S.run = prior
+    save()
+    go('q/' + i)
+  } else start(Q[i].l.qs.slice(Q[i].l.qs.indexOf(i)), '继续', 'book')
+}
+function filterBook(v) {
+  let s = S.subject
+  $('#library').innerHTML =
+    chapters[s]
+      .map((t, i) => {
+        let ls = Object.values(L)
+          .filter(
+            (l) =>
+              l.s == s &&
+              l.ch == i + 1 &&
+              [l.title, l.model, l.base, l.rule, l.ask, l.example, ...l.qs.map((j) => Q[j].prompt)]
+                .join(' ')
+                .toLowerCase()
+                .includes(v.toLowerCase()),
+          )
+          .sort((a, b) => a.sec.localeCompare(b.sec))
+        return ls.length
+          ? '<section class="box"><h2>' +
+              (i + 1) +
+              '　' +
+              t +
+              '</h2>' +
+              ls
+                .map((l) =>
+                  pathrow(l.title, l.sec + ' · ' + l.model + ' · ' + l.qs.length + ' 题', 'learn/' + l.id),
+                )
+                .join('') +
+              '</section>'
+          : ''
+      })
+      .join('') || '<p>没有匹配的知识点。可试试“加速度”或“氯”。</p>'
+}
+function library() {
+  let s = S.subject
+  frame(
+    '交互演示',
+    toggleSub() +
+      '<section class="box">' +
+      Object.entries(labs)
+        .filter(([k, v]) => v[1][0] == s)
+        .map(([k, v]) => pathrow(v[0], L[v[1]].title, 'lab/' + k, icon('lab')))
+        .join('') +
+      '</section>',
+  )
+}
+function recite(ids) {
+  S.rec = { ids, i: 0 }
+  save()
+  go('recall')
+}
+function recall(l) {
+  let pair = blank[l.id]
+  frame(
+    '主动回忆',
+    tag(l) +
+      '<section class="box"><small>' +
+      (S.rec.i + 1) +
+      ' / ' +
+      S.rec.ids.length +
+      '　' +
+      l.title +
+      '</small><h2>' +
+      (pair ? pair[0] + '<small>' + l.cue + '</small>' : l.cue) +
+      '</h2><textarea placeholder="先默写，也可以在纸上写"></textarea>' +
+      btn('显示答案', "$('#reveal').hidden=false;this.hidden=true", 'wide dark') +
+      '<div hidden id="reveal"><p class="note">' +
+      (pair ? pair[1] + '<br>' : '') +
+      l.recall +
+      '</p>' +
+      detail('为什么？', guide(l)) +
+      '<p>这次记住了吗？</p><div class="row">' +
+      ['忘了', '有点犹豫', '会了'].map((t, i) => btn(t, 'rate(' + i + ')', i == 2 ? 'dark' : '')).join('') +
+      '</div></div></section>',
+  )
+}
+function rate(i) {
+  let r = S.rec,
+    id = r.ids[r.i++],
+    n = i == 2 ? (S.cards[id]?.n || 0) + 1 : 0
+  S.cards[id] = { n, due: now() + (i == 0 ? 600000 : i == 1 ? 3600000 : Math.min(5, 2 ** (n - 1)) * dayMS) }
+  save()
+  if (r.i == r.ids.length) {
+    go('memo')
+    notice('已记录 · 忘记的 10 分钟后再练，会了的明天或更晚再看')
+  } else render()
+}
+function memo() {
+  let ids = Object.keys(L).filter((k) => k[0] == S.subject),
+    d = dueCards().filter((i) => ids.includes(i))
+  let picks = [...new Set([...d, ...ids.filter((k) => !S.cards[k])])].slice(0, 4)
+  frame(
+    '记忆卡',
+    toggleSub() +
+      '<p>先默写再核对。忘了隔 10 分钟，犹豫隔 1 小时，会了隔 1、2、4、5 天。每天收尾优先取两张到期卡。</p>' +
+      (picks.length
+        ? btn(
+            '开始 ' + picks.length + ' 张 ' + icon('next'),
+            'recite(' + JSON.stringify(picks) + ')',
+            'dark',
+          )
+        : '<p>这科目前没有到期卡，可点选复习。</p>') +
+      '<section class="box">' +
+      ids
+        .map((i) =>
+          row(
+            L[i].title,
+            S.cards[i] ? (d.includes(i) ? '到期 · 建议再练' : '下次 ' + stamp(S.cards[i].due)) : L[i].cue,
+            "recite(['" + i + "'])",
+          ),
+        )
+        .join('') +
+      '</section>',
+  )
+}
+function select(id, label, opts) {
+  return (
+    '<label>' +
+    label +
+    '<select id="' +
+    id +
+    '" onchange="matchQuestions()">' +
+    opts.map(([v, t]) => '<option value="' + v + '">' + t + '</option>').join('') +
+    '</select></label>'
+  )
+}
+const all = [['', '不限']],
+  unique = (a) => [...new Set(a)].map((i) => [i, i]),
+  questions = (s) => Object.values(Q).filter((q) => q.l.s == s)
+function shuffle(a) {
+  let b = a.slice()
+  for (let i = b.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1))
+    ;[b[i], b[j]] = [b[j], b[i]]
+  }
+  return b
+}
+function drill() {
+  let s = S.subject,
+    qs = questions(s),
+    ls = Object.values(L).filter((l) => l.s == s),
+    r = S.run
+  let html = toggleSub() + '<section class="box"><h2>直接练习</h2>'
+  if (r && r.i < r.ids.length && r.ids[r.i][0] == s)
+    html += pathrow(
+      '继续上次 · ' + r.how,
+      r.i + 1 + ' / ' + r.ids.length,
+      'q/' + r.ids[r.i],
+      icon('repeat'),
+    )
+  html +=
+    row(
+      '考前精选 · 5 题',
+      s == 'P' ? '读图、刹车、受力、实验、示重' : '离子书写、检验、氧化还原、换算、证据',
+      'featured()',
+      icon('drill'),
+    ) +
+    row(
+      '上海卷结构短练 · 随机',
+      s == 'P'
+        ? '参照闵行的作图、实验与综合，加入行知式多选'
+        : '参照宜川可见题组 · 基础判断 → 符号与换算 → 流程与实验',
+      'paper()',
+      icon('book'),
+    ) +
+    '<small>按可读题组的顺序缩编，全部为原创，立即订正。不复刻整卷题数、分值或超册内容。</small></section>'
+  html += templatePractice(s)
+  let types = unique(qs.map((q) => q.kind))
+  html +=
+    '<section class="box"><h2>专项与自组卷</h2><div class="fields">' +
+    select('ch', '章节', all.concat(chapters[s].map((t, i) => [i + 1, t]))) +
+    select('model', '典型模型', all.concat(unique(ls.map((l) => l.model)))) +
+    select('topic', '知识点', all.concat(ls.map((l) => [l.id, l.title]))) +
+    select('kind', '题型', all.concat(types)) +
+    select(
+      'level',
+      '难度',
+      all.concat([
+        ['基础', '基础'],
+        ['中档', '中档'],
+      ]),
+    ) +
+    '<label>数量<input id="num" type="number" min="1" max="200" value="5" oninput="matchQuestions()"></label></div><p id="count"></p>' +
+    btn('随机组卷', 'custom()', 'wide dark') +
+    '</section><div id="hits"></div>'
+  frame('专项练习', html)
+  matchQuestions()
+}
+function matchQuestions() {
+  let ids = questions(S.subject)
+    .filter((q) =>
+      ['ch', 'model', 'topic', 'kind', 'level'].every(
+        (x, i) => !$('#' + x).value || $('#' + x).value == [q.l.ch, q.l.model, q.l.id, q.kind, q.level][i],
+      ),
+    )
+    .map((q) => q.id)
+  $('#count').textContent = ids.length
+    ? '共 ' + ids.length + ' 道原创题 · 抽取 ' + Math.min(ids.length, amount()) + ' 道，不重复'
+    : '没有同时符合的题目，请减少筛选条件。'
+  $('#hits').innerHTML = ids.length ? listQ(ids, 'drill') : ''
+  return ids
+}
+function amount() {
+  return Math.max(1, Math.floor(+$('#num').value || 1))
+}
+function custom() {
+  start(shuffle(matchQuestions()).slice(0, amount()), '自组卷')
+}
+function featured() {
+  start(
+    (S.subject == 'P' ? 'P01-1 P03-1 P07-1 P14-1 P15-3' : 'C02-2 C01-3 C03-2 C06-2 C05-3').split(' '),
+    '考前精选',
+  )
+}
+function paper() {
+  let s = S.subject,
+    ids = []
+  let groups =
+    s == 'P'
+      ? [
+          ['选择', 2],
+          ['多选', 1],
+          ['填空', 2],
+          ['实验', 1],
+          ['作图', 1, ['P07', 'P09', 'P20']],
+          ['综合', 1, ['P15', 'P03', 'P13', 'P05']],
+        ]
+      : [
+          ['选择', 2],
+          ['填空', 1],
+          ['方程式', 2],
+          ['计算', 1],
+          ['综合', 1, ['C05', 'C02', 'C17']],
+          ['实验', 2],
+        ]
+  for (let [t, n, ls] of groups)
+    ids.push(
+      ...shuffle(questions(s).filter((q) => q.kind == t && (!ls || ls.includes(q.l.id))))
+        .slice(0, n)
+        .map((q) => q.id),
+    )
+  start(ids, '上海卷结构短练')
+}
+const stamp = (t) =>
+  new Date(t).toLocaleString('zh-CN', {
+    month: 'numeric',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+const choices = (q, k) => [...k].map((c) => c + '　' + q.opts[c.charCodeAt() - 65]).join(' / ')
+const correct = (q) => (q.opts.length ? choices(q, q.key) : q.key.replace(/^#/, '').split('^').join('<br>'))
+const split = (x) =>
+  x
+    .split('^')
+    .map((t) => '<p>' + t + '</p>')
+    .join('')
+function hintStep(el) {
+  el.hidden = true
+  el.nextElementSibling.hidden = false
+}
+function supplement(l) {
+  return detail(
+    '补基础 · ' + l.title,
+    guide(l) +
+      bridgesFor(l) +
+      (l.lab
+        ? btn('打开演示', "openHelp('" + l.lab + "',this,'" + l.id + "')") + '<div class="inline"></div>'
+        : ''),
+  )
+}
+function openHelp(k, el, id) {
+  stopLab()
+  el.nextElementSibling.innerHTML = el.nextElementSibling.innerHTML ? '' : lab(k, id)
+  draw()
+}
+function solve(q) {
+  return (
+    '<div class="answer"><h3>参考答案</h3><div class="note">' +
+    correct(q) +
+    '</div>' +
+    scheme(q.id) +
+    '<h3>抓条件</h3><p>' +
+    q.hint +
+    '</p><h3>第一步</h3><p>' +
+    q.idea +
+    '</p><h3>' +
+    (q.key.includes('^') ? '按小问核对' : '完整过程') +
+    '</h3>' +
+    split(q.why) +
+    '<p class="muted">易错 · ' +
+    q.trap +
+    '</p>' +
+    detail('换个问法怎么认？', '<p>' + q.l.rule + '</p><p>' + q.l.pit + '</p>') +
+    (q.calc ? detail('fx-991CN CW · 按键辅助', casio(q.calc)) : '') +
+    '</div>'
+  )
+}
+function casio(expr = '') {
+  return (
+    '<p>按 HOME（小房子）→ 方向键选「计算」→ OK。需要小数可按设置键（菜单图标） → 计算设置 → 输入/输出 → 数学输入/小数输出。三角函数先在「计算设置 → 角度单位」选「度(D)」。</p><div class="note">' +
+    expr +
+    '</div><p>按上方所示输入算式，用 EXE 执行。先检查正负、数量级和单位。考试是否允许用机以本校要求为准。</p><a href="https://www.casio.com/content/dam/casio/global/support/manuals/calculators/pdf/004-zh-cn/f/fx-991CNCW_999CNCW_CN.pdf" target="_blank" rel="noreferrer">卡西欧官方说明书 · 第 7–8 页、第 18–21 页及基本计算</a>'
+  )
+}
+function hist(id) {
+  let logs = S.logs[id] || []
+  return detail(
+    '上次怎么答的 · ' + logs.length + ' 次记录',
+    logs
+      .slice()
+      .reverse()
+      .map(
+        (x) =>
+          '<article><small>' +
+          stamp(x.t) +
+          '　' +
+          (x.ok === true ? '答对' : x.ok === false ? '答错' : '需再练') +
+          (x.part ? ' · ' + esc(x.part) : '') +
+          '</small><p class="keep">' +
+          esc(x.a) +
+          '</p>' +
+          (x.reason ? '<p>记录的原因 · ' + esc(x.reason) + '</p>' : '') +
+          '</article>',
+      )
+      .join(''),
+  )
+}
+function quiz(id) {
+  let q = Q[id],
+    r = S.run
+  if (!r || r.ids[r.i] !== id) {
+    S.run = r = { ids: [id], how: '单题练习', i: 0, results: {}, from: 'drill' }
+  }
+  S.subject = q.l.s
+  S.last[q.l.s] = id
+  save()
+  let auto = q.opts.length || q.key.startsWith('#'),
+    e = S.errors[id]
+  let html =
+    '<div class="between"><span class="tag">' +
+    r.how +
+    '　' +
+    (r.i + 1) +
+    ' / ' +
+    r.ids.length +
+    '</span>' +
+    btn('跳过', 'step(S.run.i+1)', 'plain') +
+    '</div><progress max="' +
+    r.ids.length +
+    '" value="' +
+    r.i +
+    '"></progress>'
+  html +=
+    '<section class="box"><small>' +
+    id +
+    '　' +
+    subject[q.l.s] +
+    ' · ' +
+    q.kind +
+    ' · ' +
+    q.level +
+    ' · 原创</small><h2 class="prompt">' +
+    q.prompt +
+    '</h2>'
+  if (q.opts.length)
+    html +=
+      (q.kind == '多选' ? '<small>多选题 · 选出所有正确项，再点一次可取消。</small>' : '') +
+      '<div id="opts">' +
+      q.opts
+        .map((v, i) => btn('<b>' + String.fromCharCode(65 + i) + '</b>' + v, 'pick(' + i + ')', 'option'))
+        .join('') +
+      '</div>'
+  else
+    html +=
+      '<textarea id="input" oninput="S.draft[active().id]=this.value;save()" placeholder="' +
+      (auto ? '只填数字，单位见题干' : '写下你的答案或关键式，也可先在纸上完成。') +
+      '">' +
+      esc(S.draft[id]) +
+      '</textarea>'
+  html +=
+    '<div id="submit">' +
+    btn(auto ? '提交并核对' : '查看解析并自评', 'submitQ()', 'wide dark') +
+    (auto ? '' : btn('已在纸上完成', 'submitQ(true)', 'wide')) +
+    '</div><div id="feedback"></div>'
+  html +=
+    '<div id="hints">' +
+    btn('提示 1 · 关键条件', 'hintStep(this)', 'wide') +
+    '<div hidden><p>' +
+    q.hint +
+    '</p>' +
+    btn('提示 2 · 破题思路', 'hintStep(this)', 'wide') +
+    '<div hidden><p>' +
+    q.idea +
+    '</p>' +
+    btn('还不会，展开完整解答', 'giveUp()') +
+    '</div></div></div>'
+  html +=
+    supplement(q.l) +
+    (e ? hist(id) : '') +
+    '</section><section id="sol"></section><section id="after"></section>'
+  $('main').innerHTML = html
+}
+const active = () => Q[S.run.ids[S.run.i]]
+let picked = '',
+  currentAnswer = '',
+  marked = false
+function pick(i) {
+  let c = String.fromCharCode(65 + i)
+  picked =
+    active().kind == '多选'
+      ? picked.includes(c)
+        ? picked.replace(c, '')
+        : [...picked, c].sort().join('')
+      : c
+  document.querySelectorAll('.option').forEach((b, j) => {
+    let selected = picked.includes(String.fromCharCode(65 + j))
+    b.classList.toggle('selected', selected)
+    b.setAttribute('aria-pressed', selected)
+  })
+}
+function giveUp() {
+  currentAnswer = $('#input')?.value?.trim() || '未作答，查看了解析'
+  reveal(false)
+  record(false, '', '提示后仍不会')
+}
+function submitQ(paper = false) {
+  let q = active(),
+    num = q.key.startsWith('#')
+  if (q.opts.length && !picked) return notice('先选一个答案，或尝试两步提示')
+  let a = q.opts.length ? choices(q, picked) : $('#input').value.trim()
+  if (!a && !paper) return notice('先写答案，或用提示继续')
+  currentAnswer = a || '纸上作答，未录入原文'
+  if (num) {
+    let v = a.normalize('NFKC').replace('−', '-').trim()
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v)) return notice('请只输入数字，不带单位')
+    let ok = Math.abs(Number(v) - Number(q.key.slice(1))) < 1e-8
+    reveal(ok)
+    record(ok)
+  } else if (q.opts.length) {
+    let ok = picked == q.key
+    reveal(ok)
+    record(ok)
+  } else reveal(null)
+}
+function reveal(ok) {
+  let q = active()
+  $('#submit').hidden = $('#hints').hidden = true
+  document.querySelectorAll('.option,#input').forEach((x) => (x.disabled = true))
+  $('#feedback').innerHTML =
+    '<h3>' + (ok === true ? '答对了' : ok === false ? '已加入错题本' : '对照参考答案，在下方自评') + '</h3>'
+  $('#sol').innerHTML = '<div class="box">' + solve(q) + '</div>'
+  if (ok === null)
+    $('#after').innerHTML =
+      '<div class="box"><h2>自评这道题</h2><p>按关键步骤核对。若只错一问，在下方选出。</p>' +
+      btn('我做对了', 'record(true)', 'dark') +
+      btn('整题标错', 'record(false)') +
+      (q.key.includes('^')
+        ? q.key
+            .split('^')
+            .map((_, i) => btn('第 ' + (i + 1) + ' 问错', 'record(false,"第 ' + (i + 1) + ' 问")'))
+            .join('')
+        : '') +
+      btn('靠猜，加入错题本', 'record(null)') +
+      '</div>'
+  $('#feedback').scrollIntoView({ block: 'center' })
+}
+function record(ok, part = '', reason = '') {
+  if (marked) return
+  marked = true
+  let q = active(),
+    i = q.id,
+    l = q.l.id,
+    t = now()
+  let x = { t, a: currentAnswer, ok, part, reason: reason || (ok === null ? '靠猜或不确定' : '') }
+  ;(S.logs[i] ??= []).push(x)
+  S.run.results[i] = ok
+  delete S.draft[i]
+  if (!S.cards[l] || ok !== true) S.cards[l] = { due: t + 600000, n: 0 }
+  if (ok !== true) S.errors[i] = { state: ok === null ? 1 : 0, due: t + 600000 }
+  else if (S.errors[i] && S.errors[i].state != 2) S.errors[i] = { state: 1, due: t + dayMS }
+  save()
+  postAnswer()
+}
+function guess() {
+  let id = active().id,
+    x = S.logs[id].at(-1)
+  x.reason = '靠猜或不确定'
+  S.errors[id] = { state: 1, due: now() + 600000 }
+  S.cards[learnID(id)] = { n: 0, due: now() + 600000 }
+  save()
+  postAnswer()
+}
+function reason(t) {
+  S.logs[active().id].at(-1).reason = t
+  save()
+}
+function changeState(i, v) {
+  S.errors[i] = { state: v, due: now() + (v == 1 ? dayMS : v == 0 ? 600000 : 0) }
+  save()
+  if ($('#after') && marked) postAnswer()
+  else render()
+}
+function stateButtons(i) {
+  return (
+    '<div class="state">' +
+    ['仍不会', '明天再练', '已掌握']
+      .map((t, v) => btn(t, "changeState('" + i + "'," + v + ')', S.errors[i].state == v ? 'dark' : ''))
+      .join('') +
+    '</div>'
+  )
+}
+function postAnswer() {
+  let q = active(),
+    id = q.id,
+    x = S.logs[id].at(-1),
+    e = S.errors[id]
+  $('#after').innerHTML =
+    '<div class="box">' +
+    (e
+      ? '<h3>错题本 · ' +
+        (x.part || id) +
+        '</h3><p>可能的原因，按你的实际情况选择或改写。</p><div class="chips">' +
+        [q.trap, '审题遗漏', '计算或符号错误', '靠猜或不确定']
+          .map((t) => btn(t, "reason('" + t + "');postAnswer()"))
+          .join('') +
+        '</div><textarea aria-label="错因" placeholder="填写自己的错因" oninput="reason(this.value)">' +
+        esc(x.reason) +
+        '</textarea>' +
+        stateButtons(id) +
+        btn('验证同一方法', 'similar("' + id + '")', 'wide')
+      : btn('猜对了，加入错题本', 'guess()', 'wide')) +
+    btn(
+      S.run.i + 1 == S.run.ids.length ? '完成本组' : '下一题 ' + icon('next'),
+      'step(S.run.i+1)',
+      'wide dark',
+    ) +
+    '</div>'
+}
+function finish() {
+  let r = S.run
+  frame(
+    '本组回顾',
+    '<section class="box"><h2>' +
+      r.how +
+      '</h2>' +
+      r.ids
+        .map((i) =>
+          pathrow(
+            i + ' · ' + Q[i].l.title,
+            i in r.results
+              ? r.results[i] === true
+                ? '已答对'
+                : r.results[i] === false
+                  ? '已收录错题'
+                  : '需要复练'
+              : '这次跳过',
+            S.errors[i] ? 'error/' + i : 'learn/' + learnID(i),
+          ),
+        )
+        .join('') +
+      btn('再做这组', 'step(0,true)', 'wide') +
+      nav('返回' + (names[r.from] || '今天'), r.from, 'wide dark') +
+      '</section>',
+  )
+}
+function redo(id) {
+  start([id], '遮答案重做', 'errors')
+}
+function similar(id) {
+  let l = Q[id].l,
+    a = l.qs.filter((i) => i != id).sort((a, b) => (S.logs[a]?.length || 0) - (S.logs[b]?.length || 0))
+  let i = a.find((i) => Q[i].kind === Q[id].kind && !S.logs[i]) || a[0]
+  start([i], S.logs[i] ? '同类复练' : '同类新题', 'errors')
+}
+let showKnown = false
+function errors() {
+  let s = S.subject,
+    ids = Object.keys(S.errors)
+      .filter((i) => i[0] == s && (S.errors[i].state == 2) == showKnown)
+      .sort((a, b) => S.errors[a].due - S.errors[b].due)
+  frame(
+    '错题本',
+    toggleSub() +
+      ' ' +
+      seg(
+        [
+          [0, '待复练'],
+          [1, '已掌握'],
+        ],
+        +showKnown,
+        (i) => 'showKnown=' + !!i + ';render()',
+      ) +
+      '<section class="box">' +
+      (ids.length
+        ? ids
+            .map((i) =>
+              pathrow(
+                i + ' · ' + Q[i].l.title,
+                (showKnown
+                  ? '已掌握'
+                  : S.errors[i].due <= now()
+                    ? '到期'
+                    : '下次 ' + stamp(S.errors[i].due)) +
+                  ' · ' +
+                  S.logs[i].length +
+                  ' 次尝试',
+                'error/' + i,
+              ),
+            )
+            .join('')
+        : '<p>这里暂无' +
+          (showKnown ? '已掌握的题。' : '错题。客观题答错会自动收录，纸上题请在解析后自评。') +
+          '</p>') +
+      '</section><small>同一题只保留一条，历次答案都在题内。待复练的题会在首页收尾时优先出现。</small>',
+  )
+}
+function errorView(i) {
+  let q = Q[i]
+  frame(
+    q.l.title,
+    '<section class="box"><small>' +
+      subject[i[0]] +
+      ' · ' +
+      i +
+      ' · ' +
+      q.kind +
+      ' · 原创</small><p>' +
+      q.prompt +
+      '</p>' +
+      q.opts.map((x, j) => '<p>' + String.fromCharCode(65 + j) + '　' + x + '</p>').join('') +
+      btn('遮住答案重做', 'redo("' + i + '")', 'wide dark') +
+      hist(i) +
+      detail('核对正确答案和关键解析', solve(q)) +
+      supplement(q.l) +
+      btn('同方法再做一题', 'similar("' + i + '")', 'wide') +
+      stateButtons(i) +
+      '<small>选“仍不会”可恢复已掌握的题，10 分钟后到期。</small></section>',
+  )
+}
+function exportData() {
+  let blob = new Blob([JSON.stringify(S)], { type: 'application/json' }),
+    a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = '理化记录-' + dayKey() + '.json'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+}
+function validate(d) {
+  const obj = (x) => x && typeof x == 'object' && !Array.isArray(x)
+  let check = (c) => {
+    if (!c) throw Error('记录格式或题号不匹配')
+  }
+  check(
+    obj(d) &&
+      d.v === 1 &&
+      ['auto', 'dark', 'light'].includes(d.theme) &&
+      [12, 30, 45].includes(d.mode) &&
+      ['C', 'P'].includes(d.subject) &&
+      Number.isInteger(d.day) &&
+      !!days[d.day],
+  )
+  let a = fresh()
+  for (let k of ['mode', 'subject', 'day', 'theme']) a[k] = d[k]
+  for (let k of ['draft', 'errors', 'logs', 'cards']) {
+    check(obj(d[k]))
+    for (let [i, x] of Object.entries(d[k])) {
+      check(Object.hasOwn(k == 'cards' ? L : Q, i))
+      if (k == 'draft') check(typeof x == 'string')
+      else if (k == 'logs')
+        check(
+          Array.isArray(x) &&
+            x.length &&
+            x.every(
+              (y) =>
+                Number.isFinite(y.t) &&
+                [true, false, null].includes(y.ok) &&
+                [y.a, y.part, y.reason].every((v) => typeof v == 'string'),
+            ),
+        )
+      else
+        check(
+          Number.isFinite(x.due) && (k == 'cards' ? Number.isInteger(x.n) : [0, 1, 2].includes(x.state)),
+        )
+      a[k][i] = x
+    }
+  }
+  for (let i in a.errors) check(!!a.logs[i])
+  for (let s of ['C', 'P']) if (Object.hasOwn(Q, d.last?.[s])) a.last[s] = d.last[s]
+  if (obj(d.saved)) {
+    a.saved = {}
+    for (const s of ['P', 'C'])
+      if (d.saved[s]) a.saved[s] = validate({ ...d, run: d.saved[s], saved: null }).run
+  }
+  if (d.run) {
+    let { ids, i, how, from, learn, results } = d.run
+    check(
+      Array.isArray(ids) &&
+        ids.length &&
+        ids.length <= Object.keys(Q).length &&
+        ids.every((id) => typeof id == 'string' && Object.hasOwn(Q, id)) &&
+        Number.isInteger(i) &&
+        i >= 0 &&
+        i <= ids.length &&
+        Object.hasOwn(names, from) &&
+        typeof how == 'string' &&
+        !/[<>"'&]/.test(how) &&
+        obj(results),
+    )
+    a.run = { ids, i, how, from, learn: !!learn, results }
+  }
+  return a
+}
+async function importData(f) {
+  if (!f) return
+  try {
+    if (f.size > 6000000) throw Error('备份超过 6 MB')
+    let a = validate(JSON.parse(await f.text()))
+    if (
+      !confirm(
+        '将用备份替换本机学习记录，含 ' +
+          Object.keys(a.errors).length +
+          ' 道错题。原记录请先导出。继续吗？',
+      )
+    )
+      return
+    localStorage.setItem(key, JSON.stringify(a))
+    S = a
+    go('home')
+    notice('已恢复学习记录')
+  } catch (e) {
+    notice('导入失败，原记录保留。请检查备份文件。')
+  }
+}
+function settings() {
+  frame(
+    '偏好与记录',
+    '<section class="box"><h2>外观</h2>' +
+      seg(
+        [
+          ['auto', '跟随系统'],
+          ['light', '浅色'],
+          ['dark', '深色'],
+        ],
+        S.theme,
+        (i) => "change('theme','" + i + "')",
+      ) +
+      '</section><section class="box"><h2>在设备之间接力</h2><p>记录只保存在本浏览器当前站点，不会自动同步。换手机或清除浏览数据前，先导出 JSON 到自己的文件夹。另一设备在这里导入，将替换本地记录。请勿把备份上传到公开仓库。</p>' +
+      btn('导出记录', 'exportData()', 'dark') +
+      btn('导入备份', "$('#file').click()") +
+      '<input id="file" type="file" accept=".json,application/json" hidden onchange="importData(this.files[0]);this.value=\'\'"></section><section class="box">' +
+      pathrow('考情、教材和节奏', '样本口径 · 路线 · 版本', 'sources') +
+      detail('CASIO fx-991CN CW', casio('例如 11÷44×2×6.02，执行后显示 3.01。')) +
+      '</section>',
+  )
+}
+function sources() {
+  let h =
+    '<section class="box"><h2>五天打底，第六天串联</h2><p>前五天每天化学 3 题、物理 2 题，第六天再做 5 题。核心共 25 或 30 题，带讲和重做另算。每组先看讲解和演示约 4 分钟，余下时间用于作答和订正。合计 14 + 11 + 5 分钟。加练 15 分钟含订正，未学过的点先读例题。估时非实测限时。</p><p>漏一天可把第六天让给漏掉的那组。忙时选 12 分钟，先做两道化学和两分钟回忆。已会的直接跳题，日期手动选，不强制解锁。收尾最多重做一道错题，没到期时可提前，优先顺序按复习时间。没有错题就口述当天的两步判断。</p>' +
+    days
+      .map((d, i) => row('第 ' + (i + 1) + ' 天 · ' + d[0], d[4], 'S.day=' + i + ";save();go('home')"))
+      .join('') +
+    '</section>'
+  let keys = {
+    P: [
+      '加速度',
+      '电梯或升降机',
+      '弹簧或橡皮筋',
+      '斜面',
+      '传感器、DIS 或光电门',
+      '伽利略或自由落体',
+      '平抛或圆周运动',
+    ],
+    C: [
+      '电子式或结构示意图',
+      '离子方程式',
+      '氧化剂、还原剂、电子转移或转移电子',
+      '氯气、氯水或 Cl₂',
+      '溴或碘',
+      '物质的量、摩尔或标准状况',
+      '沉淀、颜色、变色或褪色',
+      '二氧化硫或 SO₂',
+    ],
+  }
+  h +=
+    '<section class="box"><h2>样本能说明什么</h2><p>组卷在线公开题目列表，限定上海、高一上和期末，按卷号、学校或区、学年和卷别归并，核对题干、可见分问及来源字段。剔除题目出处地区、学期或卷号冲突项，仅保留至少 4 组且为 2023–24 学年及以后的样本。题组指平台一个顶层题号，含其分问。校名沿用平台标注，未获学校盖章确认。</p><p>以下统计在同卷的可读题干或分问文字里查找所列词，去空白，忽略英文大小写，组内任一词命中即算一次，每卷每行至多一次。图中未转录的文字不计，样本不保证整卷或完整分值可见，漏检和仅作背景的命中均可能。只作选题线索，不代表必考、分数或概率。原创题不参与。</p></section>'
+  for (let s of ['P', 'C']) {
+    let a = samples.filter((x) => x[0] == s)
+    h +=
+      '<section class="box"><h2>' +
+      subject[s] +
+      ' · ' +
+      a.length +
+      ' 份卷的可见部分</h2><small>' +
+      a.reduce((n, x) => n + x[3], 0) +
+      ' 个题组，收录练习 ' +
+      questions(s).length +
+      ' 道，均为原创。真题、模拟题与学校原练习收录均为 0。</small><p>' +
+      (s == 'P'
+        ? '行知有刹车时长、v–t 比较与 DIS；闵行从弹力图过渡到升降分段，新中把多问合在生活情境里。先画时间轴、受力图，列斜率或合力方程；末问估层高、复杂连接体可后放。行知可见圆周与平抛，闵行所见侧重直线与力。超出本册的题不进主线。'
+        : '宜川让你从现象判断氧化还原，再写离子式；新中有卤离子鉴别和置换证据；洋泾结合海水资源问电子式、配液和误差。先拿试剂、现象、粒子式和守恒，长流程先做分离与单步转化，再碰陌生配平。格致出现二氧化硫，其他卷的可见范围不同。时间紧时后放复杂晶体测量、循环细节。') +
+      '</p>'
+    h += keys[s]
+      .map(
+        (t, i) =>
+          '<div class="between stat"><span>' +
+          t +
+          '</span><b>' +
+          a.filter((x) => x[4][i]).length +
+          ' / ' +
+          a.length +
+          '</b></div>',
+      )
+      .join('')
+    h +=
+      detail(
+        '展开卷名与索引',
+        a
+          .map(
+            ([v, t, id, n, m]) =>
+              '<article><b>' +
+              t.replace('上海市上海市静安区上海市', '上海市静安区') +
+              '</b><small>卷号 ' +
+              id +
+              ' · ' +
+              n +
+              ' 组</small>' +
+              m.map((j, i) => (j ? '<small>' + keys[s][i] + ' · 题组 ' + j + '</small>' : '')).join('') +
+              '</article>',
+          )
+          .join(''),
+      ) +
+      '<p><a href="https://www.zujuan.com/question/list?xd=3&chid=' +
+      (s == 'P' ? 6 : 7) +
+      '&province=9&terms=23&page=1" target="_blank" rel="noreferrer">公开列表索引（动态排序）↗</a></p></section>'
+  }
+  h +=
+    '<section class="box"><h2>范围与核验边界</h2><p>上海科学技术出版社《物理 必修第一册》ISBN 978-7-5478-4306-2，《化学 必修第一册》ISBN 978-7-5478-4897-5，均为 2021 年 1 月第 1 版。按版权页和目录定位。化学含绪言、两个项目与 4.4 化学键，学校实际印次和期末进度仍以校内通知为准。</p><p>小红书、抖音搜索未取得可核实的帖子、视频或字幕。菁优网查看整卷需登录，部分公开卷页提示已删除，人人文库预览受限。检索标题、教师经验、学生分享及不明地域题目均不计。没取得完整授权原卷，所有题目和带讲例子独立编写，解析没有假定评分细则。</p><p>所有实验均用于虚拟观察和纸面作答，请勿自行操作。</p></section>'
+  frame('冲刺说明', h)
+}
+function render() {
+  stopLab()
+  picked = ''
+  marked = false
+  currentAnswer = ''
+  let [p = 'home', id, opt] = location.hash.slice(1).split('/')
+  p = p || 'home'
+  if (
+    ![
+      'home',
+      'book',
+      'drill',
+      'lab',
+      'errors',
+      'memo',
+      'settings',
+      'learn',
+      'q',
+      'recall',
+      'error',
+      'sources',
+      'finish',
+    ].includes(p) ||
+    (p == 'learn' && !Object.hasOwn(L, id)) ||
+    (p == 'q' && !Object.hasOwn(Q, id)) ||
+    (p == 'error' && !Object.hasOwn(S.errors, id)) ||
+    (p == 'finish' && !S.run) ||
+    (p == 'recall' && !L[S.rec?.ids[S.rec?.i]])
+  )
+    p = 'home'
+  document.documentElement.dataset.theme = S.theme
+  let main = ['home', 'errors', 'lab', 'book', 'memo', 'drill'].includes(p)
+    ? p
+    : { learn: 'book', error: 'errors', q: 'drill', recall: 'memo', finish: 'drill' }[p]
+  $('header').innerHTML =
+    '<div class="bar">' +
+    nav('<img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTIiIGZpbGw9IiMxOTE5MTkiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuOCI+PGVsbGlwc2UgY3g9IjIwIiBjeT0iMjAiIHJ4PSIxNSIgcnk9IjYiIHRyYW5zZm9ybT0icm90YXRlKC00NSAyMCAyMCkiLz48ZWxsaXBzZSBjeD0iMjAiIGN5PSIyMCIgcng9IjE1IiByeT0iNiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMjAgMjApIi8+PC9nPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjIiIGZpbGw9IndoaXRlIi8+PC9zdmc+Cg==">理化研习室', 'home', 'brand') +
+    '<nav>' +
+    Object.entries(names)
+      .map(([k, t]) => nav(icon(k) + t, k, main == k ? 'current' : ''))
+      .join('') +
+    '</nav>' +
+    nav(icon('settings') + '<span>设置</span>', 'settings', 'settings') +
+    '</div>'
+  let r = S.run,
+    run = opt == 'run' && r && Q[r.ids[r.i]]?.l.id == id
+  $('main').className = p == 'home' ? 'home' : 'inside'
+  switch (p) {
+    case 'home':
+      home()
+      break
+    case 'learn':
+      learn(L[id], run)
+      break
+    case 'book':
+      book()
+      break
+    case 'drill':
+      drill()
+      break
+    case 'lab':
+      if (Object.hasOwn(labs, id))
+        frame('交互演示', lab(id) + nav('回到讲解和练习', 'learn/' + labs[id][1], 'wide dark'))
+      else library()
+      break
+    case 'memo':
+      memo()
+      break
+    case 'recall':
+      recall(L[S.rec.ids[S.rec.i]])
+      break
+    case 'q':
+      quiz(id)
+      break
+    case 'errors':
+      errors()
+      break
+    case 'error':
+      errorView(id)
+      break
+    case 'finish':
+      finish()
+      break
+    case 'settings':
+      settings()
+      break
+    case 'sources':
+      sources()
+      break
+  }
+  if (!Object.hasOwn(names, p) || (p == 'lab' && id)) {
+    let back =
+      {
+        q: r?.from,
+        learn: run ? r.from : 'book',
+        lab: 'lab',
+        error: 'errors',
+        finish: r?.from,
+        recall: 'memo',
+      }[p] || 'home'
+    $('main').insertAdjacentHTML(
+      'afterbegin',
+      nav(icon('back') + (names[back] || '今天'), back, 'plain back'),
+    )
+  }
+  draw()
+  window.scrollTo(0, 0)
+}
+window.onhashchange = render
+render()
+</script>
+  </body>
+</html>
