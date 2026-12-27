@@ -14,8 +14,7 @@ const key = 'sh-study-v1',
     done: {},
     draft: {},
     last: {},
-    day: 0,
-    mode: 30,
+    free: {},
     subject: 'C',
     theme: 'auto',
   })
@@ -61,50 +60,6 @@ function guide(l) {
 function frame(t, b) {
   $('main').innerHTML = '<h1>' + t + '</h1>' + b
 }
-const days = [
-  [
-    '看清现象，读懂面积',
-    'C01-1 C01-2 C01-3',
-    'P01-1 P01-2',
-    'C01-4 C02-1 P05-1 P01-3',
-    '把试剂、现象、结论分开说。再画出两块面积。',
-  ],
-  [
-    '从粒子到方程',
-    'C02-1 C02-2 C02-3',
-    'P02-1 P02-2',
-    'C02-4 C12-3 P02-4 P06-2',
-    '检查电荷是否守恒。遮住公式，解释为什么减去前一段。',
-  ],
-  [
-    '找到变化的方向',
-    'C03-1 C03-2 C03-3',
-    'P07-1 P10-1',
-    'C03-4 C04-3 P08-1 P10-2',
-    '谁失电子？谁给了物块这个力？每一步都说出对象。',
-  ],
-  [
-    '先换单位，再分段',
-    'C06-1 C06-2 C08-1',
-    'P03-1 P03-2',
-    'C07-1 C08-2 C08-3 P05-3',
-    '先标所求粒子，再看单位。刹车题先写停车时刻。',
-  ],
-  [
-    '从证据推出结论',
-    'C05-1 C05-2 C05-3',
-    'P13-2 P14-1',
-    'C10-1 C22-2 P13-3 P14-3',
-    '能否排除剩余氯气？a–F 图的横轴真的是合力吗？',
-  ],
-  [
-    '用分问串起全程',
-    'C14-1 C14-2 C19-1',
-    'P15-1 P15-3',
-    'C13-2 C21-1 P16-1 P11-2',
-    '同是褪色，试剂不同说明什么？画出电梯的三段图。',
-  ],
-]
 const icons = {
   home: 'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16M8 15l3 3 5-5',
   book: 'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
@@ -185,69 +140,7 @@ function art(s) {
     '</svg>'
   )
 }
-function todayArt(l) {
-  if (['C01', 'P01'].includes(l.id)) return art(l.s)
-  let h = '',
-    k = l.lab
-  if (k == 'fall' || k == 'brake') {
-    for (let i = 0; i <= 6; i++) {
-      let x = 64,
-        y = 24 + i * i * 3
-      h += circle(x, y, 5) + line(x + 9, y, 290, y, dash)
-    }
-    h += label(189, 86, 'h = ½ gt²')
-    if (k == 'brake')
-      h =
-        arrow(51, 141, 309, 141) +
-        arrow(51, 141, 51, 15) +
-        line(51, 34, 226, 141, 'stroke-width="3"') +
-        label(211, 83, 'v = v₀ + at') +
-        label(226, 162, 'tₛ') +
-        label(38, 36, 'v₀')
-  } else if (k == 'lift')
-    h =
-      rect(55, 25, 72, 130, 'none') +
-      rect(66, 68, 50, 58, 'var(--tint)') +
-      circle(91, 98, 6) +
-      arrow(91, 98, 91, 38) +
-      arrow(91, 98, 91, 144) +
-      label(111, 51, 'N') +
-      label(111, 144, 'G') +
-      label(234, 87, 'N − mg = ma')
-  else if (k == 'force')
-    h =
-      line(53, 170, 293, 56) +
-      rect(133, 72, 47, 47, 'var(--tint)').replace('<rect', '<rect transform="rotate(-25.4 156 95)"') +
-      arrow(156, 95, 156, 161) +
-      arrow(156, 95, 132, 44) +
-      arrow(156, 95, 205, 72) +
-      circle(156, 95) +
-      label(178, 159, 'G') +
-      label(119, 46, 'N') +
-      label(214, 67, 'f')
-  else {
-    let names =
-      k == 'balance'
-        ? ['Cl₂', 'Br⁻', 'Br₂']
-        : k == 'mol'
-          ? ['m', 'n', 'N']
-          : l.id == 'C14'
-            ? ['SO₂', 'S', 'SO₄²⁻']
-            : ['Br₂', 'I⁻', 'I₂']
-    for (let i = 0; i < 3; i++) {
-      let x = 73 + i * 97,
-        y = i == 1 ? 60 : 112
-      h += circle(x, y, 36, 'var(--paper)') + circle(x, y, 31, 'none') + label(x, y + 5, names[i])
-    }
-    h += line(106, 94, 138, 77) + line(202, 77, 234, 94)
-  }
-  return (
-    '<svg class="art" viewBox="0 0 340 180" aria-hidden="true"><defs><marker id="arr" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs>' +
-    h +
-    '</svg>'
-  )
-}
-const names = { home: '今天', book: '整册', drill: '练习', lab: '演示', memo: '记忆', errors: '错题' }
+const names = { home: '刷题', book: '整册', drill: '练习', lab: '演示', memo: '记忆', errors: '错题' }
 const now = () => Date.now(),
   dayMS = 86400000,
   dayKey = () => new Date(now() + 28800000).toISOString().slice(0, 10)
@@ -292,13 +185,6 @@ function step(i, first = false) {
   save()
   go(r.learn && (first || learnID(r.ids[i - 1]) !== l) ? 'learn/' + l + '/run' : 'q/' + r.ids[i])
 }
-function plan(part) {
-  let a = days[S.day][part].split(' ')
-  return S.mode == 12 ? a.slice(0, 2) : a
-}
-function startDay(i) {
-  start(plan(i), '第 ' + (1 + S.day) + ' 天 · ' + ['', '化学', '物理', '巩固'][i], 'home', true, true)
-}
 function due(all = false) {
   let a = Object.keys(S.errors).filter((i) => S.errors[i].state != 2 && (all || S.errors[i].due <= now()))
   return a.sort((i, j) => S.errors[i].due - S.errors[j].due || S.errors[i].state - S.errors[j].state)
@@ -308,126 +194,111 @@ function dueCards() {
     .filter((id) => S.cards[id].due <= now())
     .sort((a, b) => S.cards[a].due - S.cards[b].due)
 }
-function reviewIDs() {
-  if (S.mode == 12) return [learnID(plan(1)[0])]
-  return [...new Set([...dueCards(), ...plan(1).concat(plan(2)).map(learnID)])].slice(0, 2)
+function basics(s) {
+  return Object.values(Q).filter((q) => q.l.s == s && q.level === '基础')
+}
+function nextBasic(s, avoid, review = false) {
+  const qs = basics(s),
+    seen = qs.filter((q) => S.logs[q.id]?.length)
+  const total = seen.reduce((n, q) => n + S.logs[q.id].length, 0)
+  const rank = seen
+    .map((q) => {
+      const logs = S.logs[q.id],
+        last = logs.at(-1)
+      let streak = 0
+      for (let i = logs.length - 1; i >= 0 && logs[i].ok === true && logs[i].reason !== '靠猜或不确定'; i--)
+        streak++
+      const gap = [2, 5, 12, 25, 50][Math.min(4, streak)]
+      const since = seen.reduce((n, x) => n + S.logs[x.id].filter((a) => a.t > last.t).length, 0)
+      const elapsed = (now() - last.t) / (streak ? dayMS * Math.min(14, 2 ** (streak - 1)) : 600000)
+      return { id: q.id, score: Math.max(since / gap, elapsed) }
+    })
+    .filter((x) => x.id !== avoid)
+    .sort((a, b) => b.score - a.score)
+  let fresh = qs.filter((q) => !S.logs[q.id]?.length && q.id !== avoid)
+  const prev = seen.sort((a, b) => S.logs[b.id].at(-1).t - S.logs[a.id].at(-1).t)[0]
+  if (rank.length && (review || !fresh.length || (rank[0].score >= 1 && total % 2 === 0))) return rank[0].id
+  return (fresh.find((q) => q.l !== prev?.l) || fresh[0] || qs[0]).id
+}
+function free(s, id) {
+  S.free ??= {}
+  id = id || S.free[s] || nextBasic(s)
+  S.free[s] = id
+  start([id], S.logs[id]?.length ? '基础回练' : '基础刷题', 'home')
+}
+function isFree() {
+  return S.run?.from === 'home' && S.run.how.startsWith('基础')
+}
+function more() {
+  const q = active(),
+    s = q.l.s
+  if (!marked) {
+    const pool = basics(s),
+      i = pool.findIndex((x) => x.id === q.id)
+    return free(s, pool[(i + 1) % pool.length].id)
+  }
+  free(s, nextBasic(s, q.id))
 }
 function home() {
-  let n = S.day,
-    d = days[n],
-    short = S.mode == 12
   let html =
-    '<div class="titleline"><div><span class="tag">上海高一上　/　必修第一册</span><h1>今日冲刺</h1></div>' +
-    seg(
-      [
-        [12, '12 分钟'],
-        [30, '30 分钟'],
-        [45, '45 分钟'],
-      ],
-      S.mode,
-      (i) => "change('mode'," + i + ')',
-    ) +
-    '</div>'
-  html +=
-    '<div class="days">' +
-    days
-      .map((x, i) => btn('第 ' + (i + 1) + ' 天', "change('day'," + i + ')', i == n ? 'chosen' : ''))
-      .join('') +
-    '</div>'
-  html +=
-    '<div class="between intro"><h2>' +
-    (short ? '先补化学 · 两题一回忆' : d[0]) +
-    '</h2>' +
-    nav('冲刺说明 ' + icon('go'), 'sources', 'plain') +
+    '<div class="titleline"><div><span class="tag">上海高一上　/　必修第一册</span><h1>基础刷题</h1></div>' +
+    nav('上海卷依据 ' + icon('go'), 'sources', 'plain') +
     '</div><div class="grid cards">'
-  for (let i = 1; i <= (short ? 1 : 2); i++) {
-    let ids = plan(i),
-      l = Q[ids[0]].l,
-      done = ids.every((id) => S.logs[id]?.length),
-      time = short ? 10 : i == 1 ? 14 : 11
+  for (let s of ['C', 'P']) {
+    let id = S.free?.[s] || nextBasic(s),
+      has = basics(s).some((q) => S.logs[q.id]?.length)
     html +=
-      '<section class="box hero"><div class="between"><b class="eyebrow">0' +
-      i +
-      '　' +
-      subject[l.s] +
-      (i == 1 ? '先学' : '接力') +
-      '</b><span class="muted">' +
-      icon('clock') +
-      ' ' +
-      time +
-      ' 分钟</span></div><h2>' +
-      l.title +
-      '</h2><button class="illustration" aria-label="进入' +
-      l.title +
-      '" onclick="startDay(' +
-      i +
-      ')">' +
-      todayArt(l) +
-      '</button><div class="desc">看演示 · ' +
-      labs[l.lab][0] +
-      '<small>' +
-      ids.join('　') +
-      '</small></div>' +
+      '<section class="box hero"><div class="between"><h2>' +
+      subject[s] +
+      '</h2><span class="tag">' +
+      (S.free?.[s] ? '上次停在' : S.logs[id] ? '旧题回练' : '下一题') +
+      ' · ' +
+      id +
+      '</span></div><button class="illustration" aria-label="刷' +
+      subject[s] +
+      '" onclick="free(&quot;' +
+      s +
+      '&quot;)">' +
+      art(s) +
+      '</button><div class="desc">' +
+      Q[id].l.title +
+      ' · ' +
+      Q[id].kind +
+      '</div>' +
       btn(
-        (done ? '再做一遍' : ids.some((id) => S.logs[id]) ? '继续学习' : i == 1 ? '开始学习' : '进入物理') +
-          icon('next'),
-        'startDay(' + i + ')',
-        i == 1 ? 'wide dark' : 'wide',
+        (S.free?.[s] ? '继续' : '开始') + '刷' + subject[s] + icon('next'),
+        "free('" + s + "')",
+        'wide dark',
       ) +
+      (has ? btn('只重温一道旧题', "free('" + s + "',nextBasic('" + s + "',null,true))", 'plain') : '') +
       '</section>'
   }
-  let e = due()[0] || due(true).find((i) => S.errors[i].state == 0 && now() - S.logs[i].at(-1).t < 600000)
-  let rec = reviewIDs()
   html +=
-    '</div><section class="box review"><div class="between"><h2>' +
-    icon('repeat') +
-    ' 收尾复习</h2><span class="muted">' +
-    (short ? 2 : 5) +
-    ' 分钟</span></div>'
-  if (e && !short)
-    html += row(
-      '重做 ' + e + ' · ' + Q[e].l.title,
-      '只选一道。先遮住上次答案，卡住就看第一步。',
-      "redo('" + e + "')",
-      icon('errors'),
-    )
-  html +=
-    row(
-      '遮住答案，试着说出来',
-      rec.map((id) => L[id].title).join(' · '),
-      'recite(reviewIDs())',
-      icon('memo'),
-    ) +
-    '<small>' +
-    (short ? '遮住讲解，试着复述刚才的化学依据。' : d[4]) +
-    '</small></section>'
-  if (S.mode == 45)
-    html +=
-      '<section class="box">' +
-      row('加练 15 分钟 · 订正也算在内', plan(3).join('　'), 'startDay(3)', icon('drill')) +
-      '</section>'
-  let why = [
-    '新中化学要求鉴别卤离子，行知物理让你比较速度图。今天先把颜色说准，再用面积判断位移。',
-    '化学可见题组中有 17 份卷提到离子方程式。闵行有直尺与落体情境，先用累计量解决时间区间。',
-    '宜川有电子转移，闵行有先作受力图再列式的分问。只写最终结果可能漏掉判断依据。',
-    '洋泾把配液和误差放在同组，行知出现刹车问题。两类题都先找出公式的使用条件。',
-    '格致用海水提溴连起氧化还原和物质的量，新中与闵行均有 DIS 实验。先写转化关系或图线斜率。',
-    '格致和宜川考查二氧化硫的性质，闵行的电梯题从加速度问到估算。今天做前几问，再试完整分段。',
-  ][n]
-  html += detail(
-    '今天为什么先练这些？',
-    '<p>' +
-      why +
-      '</p><small>依据限于各卷公开题组，练习均为原创。' +
-      (short ? '本次只选化学部分。' : '') +
-      '</small>',
-  )
-  html +=
-    '<div class="between foot">' +
-    nav('上海卷依据与范围', 'sources', 'plain') +
-    nav('导入与备份', 'settings', 'plain') +
-    '</div>'
-  $('main').innerHTML = html
+    '</div><section class="box review"><h2>遇到不会的，再学这一类</h2><p>点「不会，学这一类」，看讲解和例题，再用同类题验证。新题之间会穿插旧题，答对的也会再出现，连续答对后间隔变长。随时停，两科分别记住位置。</p>' +
+    pathrow('自己选范围', '按章节、知识点或题型练习', 'drill', icon('drill'))
+  for (let id of due().slice(0, 2))
+    html += row('重做 ' + id, Q[id].l.title, "redo('" + id + "')", icon('repeat'))
+  $('main').innerHTML = html + '</section>'
+}
+function weak() {
+  let q = active()
+  if (!marked && !$('#submit').hidden) {
+    currentAnswer = $('#input')?.value?.trim() || (picked ? choices(q, picked) : '主动补学')
+    reveal(false)
+    record(false, '', '需要补学')
+  }
+  let el = $('#lesson')
+  el.open = true
+  el.scrollIntoView({ block: 'start' })
+}
+function checkMethod() {
+  const q = active()
+  let list = q.l.qs
+    .filter((i) => i !== q.id)
+    .sort((a, b) => (S.logs[a]?.length || 0) - (S.logs[b]?.length || 0))
+  let id = list.find((i) => Q[i].level === '基础') || list[0]
+  if (isFree() && Q[id].level === '基础') free(q.l.s, id)
+  else start([id], '同类验证', 'home')
 }
 function detail(summary, body, open = false) {
   return '<details ' + (open ? 'open' : '') + '><summary>' + summary + '</summary>' + body + '</details>'
@@ -590,7 +461,7 @@ function memo() {
   frame(
     '记忆卡',
     toggleSub() +
-      '<p>先默写再核对。忘了隔 10 分钟，犹豫隔 1 小时，会了隔 1、2、4、5 天。每天收尾优先取两张到期卡。</p>' +
+      '<p>先默写再核对。忘了隔 10 分钟，犹豫隔 1 小时，会了隔 1、2、4、5 天。</p>' +
       (picks.length
         ? btn(
             '开始 ' + picks.length + ' 张 ' + icon('next'),
@@ -849,6 +720,13 @@ function quiz(id) {
     '" value="' +
     r.i +
     '"></progress>'
+  if (isFree())
+    html =
+      '<div class="between"><span class="tag">' +
+      r.how +
+      '</span>' +
+      btn('换一题', 'more()', 'plain') +
+      '</div>'
   html +=
     '<section class="box"><small>' +
     id +
@@ -883,6 +761,7 @@ function quiz(id) {
     '</div><div id="feedback"></div>'
   html +=
     '<div id="hints">' +
+    btn('不会，学这一类', 'weak()', 'wide') +
     btn('提示 1 · 关键条件', 'hintStep(this)', 'wide') +
     '<div hidden><p>' +
     q.hint +
@@ -894,7 +773,15 @@ function quiz(id) {
     btn('还不会，展开完整解答', 'giveUp()') +
     '</div></div></div>'
   html +=
-    supplement(q.l) +
+    '<details id="lesson"><summary>补基础 · ' +
+    q.l.title +
+    '</summary>' +
+    guide(q.l) +
+    bridgesFor(q.l) +
+    (q.l.lab ? btn('打开演示', "openHelp('" + q.l.lab + "',this,'" + q.l.id + "')") + '<div></div>' : '') +
+    btn('做同类题验证', 'checkMethod()', 'wide dark') +
+    btn('重做原题', 'render()', 'wide') +
+    '</details>' +
     (e ? hist(id) : '') +
     '</section><section id="sol"></section><section id="after"></section>'
   $('main').innerHTML = html
@@ -972,6 +859,7 @@ function record(ok, part = '', reason = '') {
     t = now()
   let x = { t, a: currentAnswer, ok, part, reason: reason || (ok === null ? '靠猜或不确定' : '') }
   ;(S.logs[i] ??= []).push(x)
+  if (S.free?.[q.l.s] === i) delete S.free[q.l.s]
   S.run.results[i] = ok
   delete S.draft[i]
   if (!S.cards[l] || ok !== true) S.cards[l] = { due: t + 600000, n: 0 }
@@ -1013,6 +901,9 @@ function postAnswer() {
     id = q.id,
     x = S.logs[id].at(-1),
     e = S.errors[id]
+  if (e && e.state !== 2 && (x.ok !== true || x.reason === '靠猜或不确定'))
+    $('#feedback').innerHTML =
+      '<h3>已收录 · ' + q.l.title + '</h3>' + btn('学这一类 · ' + q.l.model, 'weak()', 'wide dark')
   $('#after').innerHTML =
     '<div class="box">' +
     (e
@@ -1028,11 +919,13 @@ function postAnswer() {
         stateButtons(id) +
         btn('验证同一方法', 'similar("' + id + '")', 'wide')
       : btn('猜对了，加入错题本', 'guess()', 'wide')) +
-    btn(
-      S.run.i + 1 == S.run.ids.length ? '完成本组' : '下一题 ' + icon('next'),
-      'step(S.run.i+1)',
-      'wide dark',
-    ) +
+    (isFree()
+      ? btn('下一题 ' + icon('next'), 'more()', 'wide dark') + nav('先停在这里', 'home', 'wide')
+      : btn(
+          S.run.i + 1 == S.run.ids.length ? '完成本组' : '下一题 ' + icon('next'),
+          'step(S.run.i+1)',
+          'wide dark',
+        )) +
     '</div>'
 }
 function finish() {
@@ -1058,7 +951,7 @@ function finish() {
         )
         .join('') +
       btn('再做这组', 'step(0,true)', 'wide') +
-      nav('返回' + (names[r.from] || '今天'), r.from, 'wide dark') +
+      nav('返回' + (names[r.from] || '刷题'), r.from, 'wide dark') +
       '</section>',
   )
 }
@@ -1110,7 +1003,7 @@ function errors() {
         : '<p>这里暂无' +
           (showKnown ? '已掌握的题。' : '错题。客观题答错会自动收录，纸上题请在解析后自评。') +
           '</p>') +
-      '</section><small>同一题只保留一条，历次答案都在题内。待复练的题会在首页收尾时优先出现。</small>',
+      '</section><small>同一题只保留一条，历次答案都在题内。待复练的题会在首页优先出现。</small>',
   )
 }
 function errorView(i) {
@@ -1150,16 +1043,12 @@ function validate(d) {
     if (!c) throw Error('记录格式或题号不匹配')
   }
   check(
-    obj(d) &&
-      d.v === 1 &&
-      ['auto', 'dark', 'light'].includes(d.theme) &&
-      [12, 30, 45].includes(d.mode) &&
-      ['C', 'P'].includes(d.subject) &&
-      Number.isInteger(d.day) &&
-      !!days[d.day],
+    obj(d) && d.v === 1 && ['auto', 'dark', 'light'].includes(d.theme) && ['C', 'P'].includes(d.subject),
   )
   let a = fresh()
-  for (let k of ['mode', 'subject', 'day', 'theme']) a[k] = d[k]
+  for (let s of ['C', 'P'])
+    if (typeof d.free?.[s] === 'string' && basics(s).some((q) => q.id === d.free[s])) a.free[s] = d.free[s]
+  for (let k of ['subject', 'theme']) a[k] = d[k]
   for (let k of ['draft', 'errors', 'logs', 'cards']) {
     check(obj(d[k]))
     for (let [i, x] of Object.entries(d[k])) {
@@ -1247,18 +1136,14 @@ function settings() {
       btn('导出记录', 'exportData()', 'dark') +
       btn('导入备份', "$('#file').click()") +
       '<input id="file" type="file" accept=".json,application/json" hidden onchange="importData(this.files[0]);this.value=\'\'"></section><section class="box">' +
-      pathrow('考情、教材和节奏', '样本口径 · 路线 · 版本', 'sources') +
+      pathrow('考情、教材和节奏', '样本口径 · 版本', 'sources') +
       detail('CASIO fx-991CN CW', casio('例如 11÷44×2×6.02，执行后显示 3.01。')) +
       '</section>',
   )
 }
 function sources() {
   let h =
-    '<section class="box"><h2>五天打底，第六天串联</h2><p>前五天每天化学 3 题、物理 2 题，第六天再做 5 题。核心共 25 或 30 题，带讲和重做另算。每组先看讲解和演示约 4 分钟，余下时间用于作答和订正。合计 14 + 11 + 5 分钟。加练 15 分钟含订正，未学过的点先读例题。估时非实测限时。</p><p>漏一天可把第六天让给漏掉的那组。忙时选 12 分钟，先做两道化学和两分钟回忆。已会的直接跳题，日期手动选，不强制解锁。收尾最多重做一道错题，没到期时可提前，优先顺序按复习时间。没有错题就口述当天的两步判断。</p>' +
-    days
-      .map((d, i) => row('第 ' + (i + 1) + ' 天 · ' + d[0], d[4], 'S.day=' + i + ";save();go('home')"))
-      .join('') +
-    '</section>'
+    '<section class="box"><h2>自由刷题</h2><p>基础题先试答。卡住再补学，之后回到原题或用同类题检验。系统同时参考做过的题数和经过的时间安排回练，答错或靠猜的题优先。</p></section>'
   let keys = {
     P: [
       '加速度',
@@ -1295,7 +1180,7 @@ function sources() {
       questions(s).length +
       ' 道，均为原创。真题、模拟题与学校原练习收录均为 0。</small><p>' +
       (s == 'P'
-        ? '行知有刹车时长、v–t 比较与 DIS；闵行从弹力图过渡到升降分段，新中把多问合在生活情境里。先画时间轴、受力图，列斜率或合力方程；末问估层高、复杂连接体可后放。行知可见圆周与平抛，闵行所见侧重直线与力。超出本册的题不进主线。'
+        ? '行知有刹车时长、v–t 比较与 DIS；闵行从弹力图过渡到升降分段，新中把多问合在生活情境里。先画时间轴、受力图，列斜率或合力方程；末问估层高、复杂连接体可后放。行知可见圆周与平抛，闵行所见侧重直线与力。只练本册内容。'
         : '宜川让你从现象判断氧化还原，再写离子式；新中有卤离子鉴别和置换证据；洋泾结合海水资源问电子式、配液和误差。先拿试剂、现象、粒子式和守恒，长流程先做分离与单步转化，再碰陌生配平。格致出现二氧化硫，其他卷的可见范围不同。时间紧时后放复杂晶体测量、循环细节。') +
       '</p>'
     h += keys[s]
@@ -1334,7 +1219,7 @@ function sources() {
   }
   h +=
     '<section class="box"><h2>范围与核验边界</h2><p>上海科学技术出版社《物理 必修第一册》ISBN 978-7-5478-4306-2，《化学 必修第一册》ISBN 978-7-5478-4897-5，均为 2021 年 1 月第 1 版。按版权页和目录定位。化学含绪言、两个项目与 4.4 化学键，学校实际印次和期末进度仍以校内通知为准。</p><p>小红书、抖音搜索未取得可核实的帖子、视频或字幕。菁优网查看整卷需登录，部分公开卷页提示已删除，人人文库预览受限。检索标题、教师经验、学生分享及不明地域题目均不计。没取得完整授权原卷，所有题目和带讲例子独立编写，解析没有假定评分细则。</p><p>所有实验均用于虚拟观察和纸面作答，请勿自行操作。</p></section>'
-  frame('冲刺说明', h)
+  frame('考情与范围', h)
 }
 function render() {
   stopLab()
@@ -1438,7 +1323,7 @@ function render() {
       }[p] || 'home'
     $('main').insertAdjacentHTML(
       'afterbegin',
-      nav(icon('back') + (names[back] || '今天'), back, 'plain back'),
+      nav(icon('back') + (names[back] || '刷题'), back, 'plain back'),
     )
   }
   draw()

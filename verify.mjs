@@ -5,8 +5,8 @@ import assert from 'node:assert/strict'
 let raw = ['bank.js', 'samples.js', 'lab.js', 'support.js', 'app.js']
   .map((n) => readFileSync(new URL(n, import.meta.url), 'utf8'))
   .join('\n')
-const { Q, L, days, bridges, labs, samples, structures, templateIDs } = runInNewContext(
-  raw.split('window.onhashchange')[0] + '\n;({Q,L,days,bridges,labs,samples,structures,templateIDs})',
+const { Q, L, basics, bridges, labs, samples, structures, templateIDs } = runInNewContext(
+  raw.split('window.onhashchange')[0] + '\n;({Q,L,basics,bridges,labs,samples,structures,templateIDs})',
 )
 for (let l of Object.values(L)) {
   assert(l.qs.length >= (l.s === 'C' ? 3 : 2), l.id)
@@ -21,15 +21,7 @@ for (let q of all) {
     assert(q.opts.length === 4 && /^[ABCD]+$/.test(q.key) && q.key.length > 1 === (q.kind === '多选'), q.id)
   if (q.key.includes('^')) assert.equal(q.key.split('^').length, q.why.split('^').length, q.id)
 }
-let core = []
-for (let [title, c, p, bonus] of days) {
-  const ids = (c + ' ' + p).split(' ')
-  assert.equal(ids.length, 5)
-  assert(labs[Q[ids[0]].l.lab] && labs[Q[ids[3]].l.lab])
-  for (let id of ids.concat(bonus.split(' '))) assert(Q[id], title + ' ' + id)
-  core.push(...ids)
-}
-assert.equal(new Set(core).size, 30)
+let core = [...basics('C'), ...basics('P')]
 assert.equal(new Set(samples.map((a) => a[2])).size, samples.length)
 for (let s of ['P', 'C'])
   console.log(
