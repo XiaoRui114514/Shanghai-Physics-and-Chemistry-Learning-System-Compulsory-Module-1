@@ -890,3 +890,18 @@ progress::-webkit-progress-value {
     font-size: 20px;
   }
 }
+.material {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 18px auto;
+  font-size: clamp(13px, 3.6vw, 16px);
+}
+.material th,
+.material td {
+  padding: 8px 3px;
+  text-align: center;
+  border: 1px solid #8887;
+}
+.material th {
+  background: #8881;
+}

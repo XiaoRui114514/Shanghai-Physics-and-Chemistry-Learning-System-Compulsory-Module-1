@@ -278,7 +278,12 @@ function home() {
     pathrow('自己选范围', '按章节、知识点或题型练习', 'drill', icon('drill'))
   for (let id of due().slice(0, 2))
     html += row('重做 ' + id, Q[id].l.title, "redo('" + id + "')", icon('repeat'))
-  $('main').innerHTML = html + '</section>'
+  $('main').innerHTML =
+    html +
+    '</section><section class="box"><h2>基础会了，换个问法</h2><p>上海期末卷考法改编 · 全部原创。每题三问，可以只做前两问。</p>' +
+    schoolRow('P') +
+    schoolRow('C') +
+    '</section>'
 }
 function weak() {
   let q = active()
@@ -518,6 +523,7 @@ function drill() {
       icon('repeat'),
     )
   html +=
+    schoolRow(s) +
     row(
       '考前精选 · 5 题',
       s == 'P' ? '读图、刹车、受力、实验、示重' : '离子书写、检验、氧化还原、换算、证据',
@@ -649,6 +655,15 @@ function solve(q) {
     correct(q) +
     '</div>' +
     scheme(q.id) +
+    (school[q.id]
+      ? '<small>原创变式 · 参考' +
+        school[q.id][0] +
+        '期末题组 ' +
+        school[q.id][1] +
+        ' 的考法 · ' +
+        school[q.id][2] +
+        '</small>'
+      : '') +
     '<h3>抓条件</h3><p>' +
     q.hint +
     '</p><h3>第一步</h3><p>' +
@@ -738,7 +753,8 @@ function quiz(id) {
     q.level +
     ' · 原创</small><h2 class="prompt">' +
     q.prompt +
-    '</h2>'
+    '</h2>' +
+    reading(q.id)
   if (q.opts.length)
     html +=
       (q.kind == '多选' ? '<small>多选题 · 选出所有正确项，再点一次可取消。</small>' : '') +
@@ -1019,6 +1035,7 @@ function errorView(i) {
       ' · 原创</small><p>' +
       q.prompt +
       '</p>' +
+      reading(q.id) +
       q.opts.map((x, j) => '<p>' + String.fromCharCode(65 + j) + '　' + x + '</p>').join('') +
       btn('遮住答案重做', 'redo("' + i + '")', 'wide dark') +
       hist(i) +
@@ -1167,6 +1184,25 @@ function sources() {
   }
   h +=
     '<section class="box"><h2>样本能说明什么</h2><p>组卷在线公开题目列表，限定上海、高一上和期末，按卷号、学校或区、学年和卷别归并，核对题干、可见分问及来源字段。剔除题目出处地区、学期或卷号冲突项，仅保留至少 4 组且为 2023–24 学年及以后的样本。题组指平台一个顶层题号，含其分问。校名沿用平台标注，未获学校盖章确认。</p><p>以下统计在同卷的可读题干或分问文字里查找所列词，去空白，忽略英文大小写，组内任一词命中即算一次，每卷每行至多一次。图中未转录的文字不计，样本不保证整卷或完整分值可见，漏检和仅作背景的命中均可能。只作选题线索，不代表必考、分数或概率。原创题不参与。</p></section>'
+  h +=
+    '<section class="box"><h2>和校卷差在哪？</h2><p>另看 2023–24 学年两科各 5 份期末卷，已计入下方总数。物理 56 组里，41 组文字出现“如图、图中、下图、图像、图象”之一。旧版 64 题虽有读图训练，但常把条件直接写出来。现在试着先读坐标，再从图里找条件。</p><p>化学 43 组里，平台明确列出至少两问的有 26 组。旧版 94 题中仅 11 题分问作答。先用短题补概念，再在同一材料里练判断、解释和书写。平台分组和本站分题口径不同，不能直接换算占比。</p>' +
+    detail(
+      '查看新增样本（命中组数 / 可见组数）',
+      samples
+        .filter((x) => x.length > 5)
+        .map(
+          (x) =>
+            '<p>' +
+            x[1] +
+            ' · ' +
+            (x[0] == 'P' ? '图示词 ' + x[5] : '多问 ' + x[6]) +
+            ' / ' +
+            x[3] +
+            '</p>',
+        )
+        .join(''),
+    ) +
+    '</section>'
   for (let s of ['P', 'C']) {
     let a = samples.filter((x) => x[0] == s)
     h +=

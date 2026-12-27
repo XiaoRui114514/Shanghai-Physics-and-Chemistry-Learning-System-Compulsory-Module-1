@@ -373,3 +373,122 @@ function templatePractice(s) {
     '</section>'
   )
 }
+
+const school = {
+  'P13-5': [
+    '西南位育',
+    58685634,
+    '从合力图读运动',
+    'F / N',
+    'M34 44H198V134H280',
+    [
+      ['4', 44],
+      ['0', 104],
+      ['−2', 134],
+    ],
+    3,
+    104,
+  ],
+  'P02-5': ['华东师大一附中', 58650403, '用记录检验自由落体', '帧号|0|1|2|3;位置/m|0|0.05|0.20|0.45'],
+  'P11-3': ['三林', 62742998, '夹角改变与绳的拉力', 'rope'],
+  'P05-6': [
+    '育才',
+    62698558,
+    '高度图与示重',
+    'h / m',
+    'M34 24Q157 128 280 128',
+    [
+      ['10', 24],
+      ['2', 128],
+      ['0', 154],
+    ],
+    4,
+    154,
+  ],
+  'P15-5': [
+    '川沙',
+    60385664,
+    '测力数据与运动阶段',
+    'F / N',
+    'M34 74H116V34H198V114H280',
+    [
+      ['600', 34],
+      ['500', 74],
+      ['400', 114],
+    ],
+    3,
+    154,
+  ],
+  'C08-5': ['大团', 58642412, '配液与误差', '溶质|称量|目标体积;葡萄糖|9.00 g|250 mL'],
+  'C04-5': ['龚路', 58636965, '褪色的不同解释', '组别|加入物|记录;甲|氯水|红 → 无色;乙|稀盐酸|红 → 无色'],
+  'C12-4': [
+    '浦东',
+    58634289,
+    '导电现象与电解质',
+    '样品|灯泡;NaCl 固体|不亮;NaCl 水溶液|亮;蔗糖水溶液|不亮',
+  ],
+  'C06-6': ['上南', 58632778, '读配料表换算', '成分|每 100 mL;NaCl|117 mg;蔗糖|2.00 g'],
+  'C02-5': [
+    '三林',
+    58631260,
+    '离子共存的隐含条件',
+    '组别|待判断离子;甲|Cu²⁺、K⁺、Cl⁻;乙|Na⁺、K⁺、CO₃²⁻;丙|Na⁺、K⁺、Cl⁻',
+  ],
+}
+function reading(id) {
+  if (!school[id]) return ''
+  const [, , title, y, line, ticks, n, zero] = school[id]
+  if (!line && y != 'rope')
+    return (
+      '<table class="material">' +
+      y
+        .split(';')
+        .map(
+          (r, i) =>
+            '<tr>' +
+            r
+              .split('|')
+              .map((v) => (i ? '<td>' + v + '</td>' : '<th>' + v + '</th>'))
+              .join('') +
+            '</tr>',
+        )
+        .join('') +
+      '</table>'
+    )
+  const txt = (x, y, s) => `<text x="${x}" y="${y}" text-anchor="middle" fill="currentColor">${s}</text>`
+  const path = (d, w = 1, dash = '') =>
+    `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-dasharray="${dash || 'none'}"/>`
+  let a = ''
+  if (y == 'rope') {
+    a =
+      path('M20 42H300M21.44 42L160 122L298.56 42M160 122V146', 2) +
+      path('M160 42V122', 1, '4 3') +
+      path('M123.63 101A42 42 0 0 1 160 80') +
+      txt(126, 75, '60°') +
+      txt(160, 164, '灯 · 后一状态')
+  } else {
+    a = path('M34 21V' + zero + 'H311') + txt(42, 14, y) + txt(305, zero + 18, 't/s')
+    for (const [v, h] of ticks) a += txt(15, h + 5, v) + path('M34 ' + h + 'H280', 0.6, '3 4')
+    for (let i = 1; i <= n; i++)
+      a +=
+        txt(34 + (246 * i) / n, zero + 18, i) +
+        path('M' + (34 + (246 * i) / n) + ' 24V' + Math.max(134, zero), 0.6, '3 4')
+    a += path(line, 3)
+  }
+  return (
+    '<svg role="img" aria-label="' +
+    title +
+    '" viewBox="0 0 324 180" style="display:block;width:100%;max-width:430px;margin:16px auto;font-size:14px">' +
+    a +
+    '</svg>' +
+    (id == 'P15-5' ? '<small>纵轴表示支持力，单位为牛。仅显示 400～600 N 附近。</small>' : '')
+  )
+}
+function schoolRow(s) {
+  return row(
+    subject[s] + ' · 校卷变式 5 题',
+    s == 'P' ? '先读图表，再判断方向与受力' : '先读材料，再写证据和结论',
+    "start(Object.keys(school).filter(i=>i[0]=='" + s + "'),'校卷变式')",
+    icon('drill'),
+  )
+}
