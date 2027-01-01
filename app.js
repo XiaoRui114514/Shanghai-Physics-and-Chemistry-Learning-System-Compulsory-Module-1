@@ -48,7 +48,9 @@ function guide(l) {
     l.ask +
     '</h2><p>' +
     l.base +
-    '</p><div class="note">' +
+    '</p>' +
+    lessonDiagram(l.id) +
+    '<div class="note">' +
     l.rule +
     '</div><h3>跟做一道 <small class="by">原创</small></h3><p>' +
     l.example +
@@ -206,7 +208,7 @@ function nextBasic(s, avoid, review = false) {
       const logs = S.logs[q.id],
         last = logs.at(-1)
       let streak = 0
-      for (let i = logs.length - 1; i >= 0 && logs[i].ok === true && logs[i].reason !== '靠猜或不确定'; i--)
+      for (let i = logs.length - 1; i >= 0 && logs[i].ok === true && !unsure(logs[i]) && !logs[i].help; i--)
         streak++
       const gap = [2, 5, 12, 25, 50][Math.min(4, streak)]
       const since = seen.reduce((n, x) => n + S.logs[x.id].filter((a) => a.t > last.t).length, 0)
@@ -274,7 +276,8 @@ function home() {
       '</section>'
   }
   html +=
-    '</div><section class="box review"><h2>遇到不会的，再学这一类</h2><p>点「不会，学这一类」，看讲解和例题，再用同类题验证。新题之间会穿插旧题，答对的也会再出现，连续答对后间隔变长。随时停，两科分别记住位置。</p>' +
+    '</div><section class="box review"><h2>遇到不会的，再学这一类</h2><p>点「不会，学这一类」，看完例题，换一道独立做。答错或靠猜的题会更早出现。</p>' +
+    pathrow('物理易错自查', '先说理由，再换题验证 · ' + checks.length + ' 个判断', 'book/check', icon('check')) +
     pathrow('自己选范围', '按章节、知识点或题型练习', 'drill', icon('drill'))
   for (let id of due().slice(0, 2))
     html += row('重做 ' + id, Q[id].l.title, "redo('" + id + "')", icon('repeat'))
@@ -296,31 +299,31 @@ function weak() {
   el.open = true
   el.scrollIntoView({ block: 'start' })
 }
-function checkMethod() {
-  const q = active()
-  let list = q.l.qs
-    .filter((i) => i !== q.id)
-    .sort((a, b) => (S.logs[a]?.length || 0) - (S.logs[b]?.length || 0))
-  let id = list.find((i) => Q[i].level === '基础') || list[0]
-  if (isFree() && Q[id].level === '基础') free(q.l.s, id)
-  else start([id], '同类验证', 'home')
-}
 function detail(summary, body, open = false) {
   return '<details ' + (open ? 'open' : '') + '><summary>' + summary + '</summary>' + body + '</details>'
 }
-function learn(l, run) {
+function learn(l, run, target) {
+  const item = checkById.get(target)
+  const focused = item && Q[item.ids[0]].l === l
   let ids = run ? S.run.ids : l.qs,
     i = run ? S.run.i : 0
   S.subject = l.s
-  S.last[l.s] = ids[i]
+  S.last[l.s] = focused ? target : ids[i]
   save()
   let a = tag(l) + '<h1>' + l.title + '</h1><section class="box">' + guide(l) + bridgesFor(l) + '</section>'
+  if (focused) {
+    $('main').innerHTML = a + '<section class="box"><h2>' + item.title + '</h2><p>' + item.ask + '</p>' +
+      detail('核对理由', '<p>' + item.answer + '</p>') +
+      btn('独立作答 · ' + target + icon('next'), "start(['" + target + "'],'易错自查','book')", 'wide dark') +
+      nav('返回自查', 'book/check', 'wide') + '</section>'
+    return
+  }
   if (l.lab) a += lab(l.lab, l.id)
   a +=
     '<section class="box"><h2>合上讲解，试着回答</h2><p>' +
     l.cue +
     '</p>' +
-    detail('核对回忆', '<p>' + l.recall + '</p>') +
+    detail('核对回忆', '<p>' + esc(l.recall) + '</p>') +
     btn(
       '开始独立作答 ' + icon('next'),
       run ? "go('q/" + ids[i] + "')" : "start(L['" + l.id + "'].qs,'" + l.title + "','book')",
@@ -347,20 +350,30 @@ function listQ(ids, from) {
     '</section>'
   )
 }
-function book() {
+function book(selfCheck) {
+  if (selfCheck) {
+    S.subject = 'P'
+    save()
+  }
   let s = S.subject,
-    a = toggleSub(),
+    a = selfCheck ? nav(icon('back') + '整册学习', 'book', 'plain back') : toggleSub(),
     i = S.last[s]
-  if (i)
+  if (!selfCheck && s === 'P')
+    a += nav('易错自查 ' + icon('go'), 'book/check', 'plain check-link')
+  if (i && !selfCheck)
     a +=
       '<section class="box">' +
       row('继续 · ' + Q[i].l.title, '上次位置 ' + i, "resume('" + i + "')", icon('repeat')) +
       '</section>'
-  a +=
-    '<p class="muted">按沪科技版目录分章。点知识点看讲解、带做和同类练习。</p><input id="search" type="search" placeholder="搜索知识点、题干或公式" oninput="filterBook(this.value)">'
+  a += selfCheck
+    ? '<p class="muted">先用自己的话回答，再展开核对。说不清就看讲解，能解释了就试一道题。</p>'
+    : '<p class="muted">按沪科技版目录分章。点知识点看讲解、带做和同类练习。</p>'
+  a += '<input id="search" type="search" aria-label="搜索知识点" placeholder="搜索知识点、题干或公式" oninput="' +
+    (selfCheck ? 'filterChecks' : 'filterBook') + '(this.value)">'
   a += '<div id="library"></div>'
-  frame('整册学习', a)
-  filterBook('')
+  frame(selfCheck ? '物理易错自查' : '整册学习', a)
+  if (selfCheck) filterChecks('')
+  else filterBook('')
 }
 function resume(i) {
   let r = S.run,
@@ -383,10 +396,11 @@ function filterBook(v) {
             (l) =>
               l.s == s &&
               l.ch == i + 1 &&
-              [l.title, l.model, l.base, l.rule, l.ask, l.example, ...l.qs.map((j) => Q[j].prompt)]
+              [l.title, l.model, l.base, l.rule, l.ask, l.example, l.pit, l.cue, l.recall,
+                ...l.qs.map((j) => Q[j].prompt + ' ' + (checkById.get(j)?.title || ''))]
                 .join(' ')
                 .toLowerCase()
-                .includes(v.toLowerCase()),
+                .includes(v.trim().toLowerCase()),
           )
           .sort((a, b) => a.sec.localeCompare(b.sec))
         return ls.length
@@ -440,7 +454,7 @@ function recall(l) {
       btn('显示答案', "$('#reveal').hidden=false;this.hidden=true", 'wide dark') +
       '<div hidden id="reveal"><p class="note">' +
       (pair ? pair[1] + '<br>' : '') +
-      l.recall +
+      esc(l.recall) +
       '</p>' +
       detail('为什么？', guide(l)) +
       '<p>这次记住了吗？</p><div class="row">' +
@@ -631,6 +645,7 @@ const split = (x) =>
     .map((t) => '<p>' + t + '</p>')
     .join('')
 function hintStep(el) {
+  helped = true
   el.hidden = true
   el.nextElementSibling.hidden = false
 }
@@ -699,7 +714,8 @@ function hist(id) {
           '<article><small>' +
           stamp(x.t) +
           '　' +
-          (x.ok === true ? '答对' : x.ok === false ? '答错' : '需再练') +
+          outcome(x) +
+          (Object.hasOwn(Q, x.forId) && peers(x.forId).includes(id) ? ' · 验证 ' + x.forId : '') +
           (x.part ? ' · ' + esc(x.part) : '') +
           '</small><p class="keep">' +
           esc(x.a) +
@@ -710,32 +726,26 @@ function hist(id) {
       .join(''),
   )
 }
-function quiz(id) {
+function quiz(id, source) {
   let q = Q[id],
     r = S.run
-  if (!r || r.ids[r.i] !== id) {
+  // 换题是旁路，保留原题组的进度、作答和下一题。
+  if (Object.hasOwn(Q, source) && peers(source).includes(id)) {
+    trial = { id, source }
+  } else if (!r || r.ids[r.i] !== id) {
     S.run = r = { ids: [id], how: '单题练习', i: 0, results: {}, from: 'drill' }
   }
   S.subject = q.l.s
-  S.last[q.l.s] = id
+  if (!trial) S.last[q.l.s] = id
   save()
   let auto = q.opts.length || q.key.startsWith('#'),
     e = S.errors[id]
-  let html =
-    '<div class="between"><span class="tag">' +
-    r.how +
-    '　' +
-    (r.i + 1) +
-    ' / ' +
-    r.ids.length +
-    '</span>' +
-    btn('跳过', 'step(S.run.i+1)', 'plain') +
-    '</div><progress max="' +
-    r.ids.length +
-    '" value="' +
-    r.i +
-    '"></progress>'
-  if (isFree())
+  let html = trial
+    ? '<div class="between"><span class="tag">换题验证 · 来自 ' + source + '</span>' + returnToSource() + '</div>'
+    : '<div class="between"><span class="tag">' + r.how + '　' + (r.i + 1) + ' / ' + r.ids.length +
+      '</span>' + btn('跳过', 'step(S.run.i+1)', 'plain') +
+      '</div><progress max="' + r.ids.length + '" value="' + r.i + '"></progress>'
+  if (!trial && isFree())
     html =
       '<div class="between"><span class="tag">' +
       r.how +
@@ -765,7 +775,7 @@ function quiz(id) {
       '</div>'
   else
     html +=
-      '<textarea id="input" oninput="S.draft[active().id]=this.value;save()" placeholder="' +
+      '<textarea id="input" ' + (auto ? 'class="numeric" rows="1" aria-label="数字答案" ' : 'aria-label="我的答案" ') + 'oninput="S.draft[active().id]=this.value;save()" placeholder="' +
       (auto ? '只填数字，单位见题干' : '写下你的答案或关键式，也可先在纸上完成。') +
       '">' +
       esc(S.draft[id]) +
@@ -789,22 +799,24 @@ function quiz(id) {
     btn('还不会，展开完整解答', 'giveUp()') +
     '</div></div></div>'
   html +=
-    '<details id="lesson"><summary>补基础 · ' +
+    '<details id="lesson" ontoggle="if(this.open && !marked) helped=true"><summary>补基础 · ' +
     q.l.title +
     '</summary>' +
     guide(q.l) +
     bridgesFor(q.l) +
     (q.l.lab ? btn('打开演示', "openHelp('" + q.l.lab + "',this,'" + q.l.id + "')") + '<div></div>' : '') +
-    btn('做同类题验证', 'checkMethod()', 'wide dark') +
+    '<div id="transfer">' + checkpoint(id) + practiceButton(id, 'wide dark') + '</div>' +
     btn('重做原题', 'render()', 'wide') +
     '</details>' +
     (e ? hist(id) : '') +
     '</section><section id="sol"></section><section id="after"></section>'
   $('main').innerHTML = html
 }
-const active = () => Q[S.run.ids[S.run.i]]
+const active = () => Q[trial?.id || S.run.ids[S.run.i]]
 let picked = '',
   currentAnswer = '',
+  trial = null,
+  helped = false,
   marked = false
 function pick(i) {
   let c = String.fromCharCode(65 + i)
@@ -821,7 +833,7 @@ function pick(i) {
   })
 }
 function giveUp() {
-  currentAnswer = $('#input')?.value?.trim() || '未作答，查看了解析'
+  currentAnswer = $('#input')?.value?.trim() || (picked ? choices(active(), picked) : '未作答，查看了解析')
   reveal(false)
   record(false, '', '提示后仍不会')
 }
@@ -864,7 +876,7 @@ function reveal(ok) {
         : '') +
       btn('靠猜，加入错题本', 'record(null)') +
       '</div>'
-  $('#feedback').scrollIntoView({ block: 'center' })
+  $('#feedback').scrollIntoView({ block: 'start' })
 }
 function record(ok, part = '', reason = '') {
   if (marked) return
@@ -874,27 +886,35 @@ function record(ok, part = '', reason = '') {
     l = q.l.id,
     t = now()
   let x = { t, a: currentAnswer, ok, part, reason: reason || (ok === null ? '靠猜或不确定' : '') }
+  if (!q.opts.length && !q.key.startsWith('#') && !reason) x.selfRated = true
+  if (trial) x.forId = trial.source
+  if (helped) x.help = true
   ;(S.logs[i] ??= []).push(x)
   if (S.free?.[q.l.s] === i) delete S.free[q.l.s]
-  S.run.results[i] = ok
+  if (!trial || verifiesNext()) S.run.results[i] = ok
   delete S.draft[i]
   if (!S.cards[l] || ok !== true) S.cards[l] = { due: t + 600000, n: 0 }
   if (ok !== true) S.errors[i] = { state: ok === null ? 1 : 0, due: t + 600000 }
   else if (S.errors[i] && S.errors[i].state != 2) S.errors[i] = { state: 1, due: t + dayMS }
   save()
   postAnswer()
+  if (x.selfRated && (trial || !ok)) $('#feedback').scrollIntoView({ block: 'start' })
 }
 function guess() {
   let id = active().id,
     x = S.logs[id].at(-1)
   x.reason = '靠猜或不确定'
+  x.guess = true
+  if (!trial || verifiesNext()) S.run.results[id] = null
   S.errors[id] = { state: 1, due: now() + 600000 }
   S.cards[learnID(id)] = { n: 0, due: now() + 600000 }
   save()
   postAnswer()
 }
 function reason(t) {
-  S.logs[active().id].at(-1).reason = t
+  const x = S.logs[active().id].at(-1)
+  if (t === '靠猜或不确定' && x.ok && !x.guess) return guess()
+  x.reason = t
   save()
 }
 function changeState(i, v) {
@@ -912,36 +932,66 @@ function stateButtons(i) {
     '</div>'
   )
 }
+function verifiesNext() {
+  const r = S.run
+  return trial && r && r.ids[r.i] === trial.source && Object.hasOwn(r.results, trial.source) &&
+    r.ids[r.i + 1] === trial.id
+}
+function groupButton() {
+  const r = S.run
+  if (!r || r.ids.length < 2 || r.ids[r.i]?.[0] !== S.subject) return ''
+  let i = r.i
+  while (i < r.ids.length && Object.hasOwn(r.results, r.ids[i])) i++
+  return btn(i === r.ids.length ? '回顾原题组' : '继续原题组 · 第 ' + (i + 1) + ' 题',
+    'step(' + i + ')', 'wide dark')
+}
+function nextActions(q) {
+  if (trial) {
+    const id = trial.source
+    return (S.errors[id] ? nav('回看原错题 · ' + id, 'error/' + id, 'wide') :
+      nav('重做原题 · ' + id, 'q/' + id, 'wide')) +
+      (groupButton() || btn('继续刷' + subject[q.l.s], "free('" + q.l.s + "',nextBasic('" + q.l.s + "','" + q.id + "'))", 'wide dark'))
+  }
+  if (isFree())
+    return btn('下一题 ' + icon('next'), 'more()', 'wide dark') + nav('先停在这里', 'home', 'wide')
+  return btn(S.run.i + 1 === S.run.ids.length ? '完成本组' : '下一题 ' + icon('next'),
+    'step(S.run.i+1)', 'wide dark')
+}
 function postAnswer() {
   let q = active(),
     id = q.id,
     x = S.logs[id].at(-1),
     e = S.errors[id]
-  if (e && e.state !== 2 && (x.ok !== true || x.reason === '靠猜或不确定'))
-    $('#feedback').innerHTML =
-      '<h3>已收录 · ' + q.l.title + '</h3>' + btn('学这一类 · ' + q.l.model, 'weak()', 'wide dark')
+  const needsWork = !x.ok || unsure(x)
+  $('#transfer').innerHTML = checkpoint(id) + practiceButton(id, 'wide dark')
+  const feedback = $('#feedback')
+  feedback.innerHTML =
+    '<h3>' + (trial ? '验证 ' + trial.source + ' · ' : '') + outcome(x) +
+    (needsWork ? ' · 已收录错题' : '') + '</h3>' +
+    (needsWork ? diagnosis(q, x) + btn('学这一类 · ' + q.l.model, 'weak()', 'wide dark') : '') +
+    (verifiesNext() ? '<small>本题也是原题组的下一题，已计入本组。</small>' : '') +
+    (trial ? '<p>' + (needsWork || x.help
+      ? '先把判断依据讲清，再独立试一次。'
+      : '这次能说出为什么吗？回看原题，确认能独立写出第一步再标记掌握。') + '</p>' +
+      returnToSource() : '')
   $('#after').innerHTML =
     '<div class="box">' +
+    (x.selfRated && !trial && x.ok ? '<h3>已记录 · ' + outcome(x) + '</h3>' : '') +
+    (x.ok && !unsure(x) ? btn('猜对了，加入错题本', 'guess()', 'wide') : '') +
     (e
       ? '<h3>错题本 · ' +
-        (x.part || id) +
+        esc(x.part || id) +
         '</h3><p>可能的原因，按你的实际情况选择或改写。</p><div class="chips">' +
         [q.trap, '审题遗漏', '计算或符号错误', '靠猜或不确定']
-          .map((t) => btn(t, "reason('" + t + "');postAnswer()"))
+          .map((t) => btn(t, "reason(" + JSON.stringify(t) + ");postAnswer()"))
           .join('') +
         '</div><textarea aria-label="错因" placeholder="填写自己的错因" oninput="reason(this.value)">' +
         esc(x.reason) +
         '</textarea>' +
-        stateButtons(id) +
-        btn('验证同一方法', 'similar("' + id + '")', 'wide')
-      : btn('猜对了，加入错题本', 'guess()', 'wide')) +
-    (isFree()
-      ? btn('下一题 ' + icon('next'), 'more()', 'wide dark') + nav('先停在这里', 'home', 'wide')
-      : btn(
-          S.run.i + 1 == S.run.ids.length ? '完成本组' : '下一题 ' + icon('next'),
-          'step(S.run.i+1)',
-          'wide dark',
-        )) +
+        stateButtons(id)
+      : '') +
+    (e || checkById.has(id) ? practiceButton(id) : '') +
+    nextActions(q) +
     '</div>'
 }
 function finish() {
@@ -966,7 +1016,7 @@ function finish() {
           ),
         )
         .join('') +
-      btn('再做这组', 'step(0,true)', 'wide') +
+      btn('再做这组', 'S.run.results={};step(0,true)', 'wide') +
       nav('返回' + (names[r.from] || '刷题'), r.from, 'wide dark') +
       '</section>',
   )
@@ -975,10 +1025,11 @@ function redo(id) {
   start([id], '遮答案重做', 'errors')
 }
 function similar(id) {
-  let l = Q[id].l,
-    a = l.qs.filter((i) => i != id).sort((a, b) => (S.logs[a]?.length || 0) - (S.logs[b]?.length || 0))
-  let i = a.find((i) => Q[i].kind === Q[id].kind && !S.logs[i]) || a[0]
-  start([i], S.logs[i] ? '同类复练' : '同类新题', 'errors')
+  go('q/' + practiceTarget(id) + '/' + id)
+}
+function returnToSource() {
+  const id = trial.source
+  return S.errors[id] ? nav('回看原错题', 'error/' + id, 'plain') : nav('返回原题', 'q/' + id, 'plain')
 }
 let showKnown = false
 function errors() {
@@ -1038,12 +1089,15 @@ function errorView(i) {
       reading(q.id) +
       q.opts.map((x, j) => '<p>' + String.fromCharCode(65 + j) + '　' + x + '</p>').join('') +
       btn('遮住答案重做', 'redo("' + i + '")', 'wide dark') +
+      evidence(i) +
       hist(i) +
       detail('核对正确答案和关键解析', solve(q)) +
       supplement(q.l) +
-      btn('同方法再做一题', 'similar("' + i + '")', 'wide') +
+      checkpoint(i) +
+      practiceButton(i) +
       stateButtons(i) +
-      '<small>选“仍不会”可恢复已掌握的题，10 分钟后到期。</small></section>',
+      '<small>选“仍不会”可恢复已掌握的题，10 分钟后到期。</small>' +
+      groupButton() + '</section>',
   )
 }
 function exportData() {
@@ -1259,6 +1313,8 @@ function sources() {
 }
 function render() {
   stopLab()
+  trial = null
+  helped = false
   picked = ''
   marked = false
   currentAnswer = ''
@@ -1309,10 +1365,10 @@ function render() {
       home()
       break
     case 'learn':
-      learn(L[id], run)
+      learn(L[id], run, opt)
       break
     case 'book':
-      book()
+      book(id === 'check')
       break
     case 'drill':
       drill()
@@ -1329,7 +1385,7 @@ function render() {
       recall(L[S.rec.ids[S.rec.i]])
       break
     case 'q':
-      quiz(id)
+      quiz(id, opt)
       break
     case 'errors':
       errors()
@@ -1350,8 +1406,8 @@ function render() {
   if (!Object.hasOwn(names, p) || (p == 'lab' && id)) {
     let back =
       {
-        q: r?.from,
-        learn: run ? r.from : 'book',
+        q: trial ? (S.errors[trial.source] ? 'errors' : 'book') : r?.from,
+        learn: run ? r.from : checkById.has(opt) ? 'book/check' : 'book',
         lab: 'lab',
         error: 'errors',
         finish: r?.from,
@@ -1359,7 +1415,7 @@ function render() {
       }[p] || 'home'
     $('main').insertAdjacentHTML(
       'afterbegin',
-      nav(icon('back') + (names[back] || '刷题'), back, 'plain back'),
+      nav(icon('back') + (back === 'book/check' ? '物理易错自查' : names[back] || '刷题'), back, 'plain back'),
     )
   }
   draw()

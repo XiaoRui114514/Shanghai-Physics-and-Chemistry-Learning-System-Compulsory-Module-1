@@ -27,25 +27,28 @@ const bridges = {
   C25: 'C19',
   C26: 'C14 C03',
   P01: 'P05 P17',
-  P02: 'P01',
+  P02: 'P01 P21',
   P03: 'P01 P17',
   P04: 'P05',
   P05: 'P04 P01',
   P06: 'P05',
   P07: 'P08',
-  P08: 'P07',
+  P08: 'P07 P22',
   P09: 'P07',
   P10: 'P07 P09',
   P11: 'P10',
   P12: 'P07',
-  P13: 'P07 P01',
-  P14: 'P13 P05',
+  P13: 'P07 P01 P22',
+  P14: 'P13 P23 P05',
   P15: 'P07 P13',
   P16: 'P12 P13',
   P17: 'P01',
-  P18: 'P01 P05',
+  P18: 'P01 P05 P23',
   P19: 'P08 P13',
   P20: 'P10 P13',
+  P21: 'P02 P05 P13',
+  P22: 'P07 P08 P03',
+  P23: 'P18 P14',
 }
 const secondLook = {
   C01: [
@@ -436,6 +439,9 @@ const school = {
   ],
 }
 function reading(id) {
+  if (id === 'P23-1') return tapeDiagram()
+  if (id === 'P23-3')
+    return '<table class="material"><caption>尺上位置读数</caption><tr><th>计数点</th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><th>位置 / cm</th><td>2</td><td>6</td><td>12</td><td>20</td></tr></table>'
   if (!school[id]) return ''
   const [, , title, y, line, ticks, n, zero] = school[id]
   if (!line && y != 'rope')
@@ -491,4 +497,54 @@ function schoolRow(s) {
     "start(Object.keys(school).filter(i=>i[0]=='" + s + "'),'校卷变式')",
     icon('drill'),
   )
+}
+
+function diagram(height, alt, shapes) {
+  return '<svg class="plot scheme concept" role="img" aria-label="' + alt +
+    '" viewBox="0 0 320 ' + height + '">' + shapes + '</svg>'
+}
+
+function tapeDiagram(explain = false) {
+  const points = [26, 72, 121, 174, 232, 294]
+  let h = rect(10, 33, 300, 38, 'var(--paper)') + label(26, 24, 'A') + label(294, 24, 'B')
+  points.forEach((x, i) => {
+    h += i === 0 || i === 5 ? circle(x, 52, 5) : circle(x, 52, 3, 'none')
+    if (explain && i) {
+      const prev = points[i - 1]
+      h += line(prev, 76, prev, 93) + line(prev, 87, x, 87) + label((x + prev) / 2, 108, i)
+    }
+  })
+  if (explain) h += line(294, 76, 294, 93) + label(160, 136, '5 个间隔 × 0.02 s = 0.10 s')
+  return diagram(explain ? 150 : 84, '计数点 A、B 之间有四个空心点', h)
+}
+
+function lessonDiagram(id) {
+  if (id === 'P23') return tapeDiagram(true)
+  if (id === 'P21') {
+    // 二次阻力下，从静止开始 v/vₜ = tanh(gt/vₜ)。这里只画趋势。
+    let curve = ''
+    for (let i = 0; i <= 120; i++)
+      curve += (i ? 'L' : 'M') + (38 + 2 * i) + ' ' + (145 - 106 * Math.tanh(i / 39)).toFixed(2)
+    return diagram(180, '向下为正，速度由零增大，逐渐趋近终极速度，斜率逐渐减小',
+      line(38, 12, 38, 145) + line(38, 145, 304, 145) + line(38, 39, 288, 39, dash) +
+      label(19, 18, 'v') + label(21, 155, '0') + label(297, 164, 't') +
+      label(223, 29, '终极速度') + '<path d="' + curve + '" stroke-width="2.6"/>' +
+      label(193, 92, '速度仍增大') + label(193, 116, '斜率逐渐减小'))
+  }
+  if (id !== 'P22') return ''
+  const vector = (x, dx, dy) =>
+    '<g transform="translate(' + x + ' 103) rotate(' + Math.atan2(dy, dx) * 180 / Math.PI + ')">' +
+    line(0, 0, Math.hypot(dx, dy), 0, 'stroke-width="2"') +
+    '<path transform="translate(' + Math.hypot(dx, dy) + ' 0)" d="M0 0L-7 -3V3Z" fill="currentColor"/></g>'
+  let h = line(160, 15, 160, 170, dash)
+  for (let x of [78, 245]) {
+    const before = x === 78
+    h += label(x, 23, before ? '撤力前' : '撤力后') +
+      vector(x, 0, before ? -42 : -60) + label(x - 15, before ? 65 : 51, before ? 'N₁' : 'N₂') +
+      vector(x, 0, 60) + label(x + 15, 164, 'G') +
+      vector(x, before ? -32 : -46, 0) + label(x - 37, 91, before ? 'f₁' : 'f₂') + circle(x, 103, 3)
+    if (before) h += vector(x, 52, -39) + label(138, 58, 'F')
+  }
+  return diagram(206, '箱子仍向右滑。撤去斜向右上的拉力后，向上的支持力和向左的摩擦力均增大',
+    h + label(160, 194, '均向右滑动 · 力的示意图'))
 }

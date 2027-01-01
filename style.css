@@ -905,3 +905,94 @@ progress::-webkit-progress-value {
 .material th {
   background: #8881;
 }
+
+.check-link {
+  margin-left: 14px;
+}
+.checks summary span:last-child {
+  display: block;
+  padding-top: 4px;
+  line-height: 1.65;
+}
+.checks details[open] summary {
+  font-weight: 680;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions button {
+  min-height: 44px;
+  flex: 1 0 auto;
+  padding-inline: 12px;
+}
+.diagnosis {
+  margin: 12px 0;
+  padding: 12px 15px;
+  background: var(--soft);
+  border-radius: 14px;
+  font-size: 15px;
+}
+.diagnosis p {
+  margin: 4px 0;
+  line-height: 1.7;
+}
+.diagnosis small {
+  margin-top: 6px;
+}
+.concept {
+  max-width: 400px;
+  font-size: 16px;
+}
+#feedback, #lesson {
+  scroll-margin-top: 16px;
+}
+#input.numeric {
+  min-height: 52px;
+}
+@media (max-width: 620px) {
+  .titleline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .titleline .plain {
+    min-height: 42px;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 88px;
+    gap: 4px 10px;
+    align-items: center;
+  }
+  .hero .between {
+    display: block;
+  }
+  .hero .tag {
+    display: block;
+    margin-top: 3px;
+  }
+  .hero .illustration {
+    grid-area: 1 / 2 / 3 / 3;
+    min-height: 86px;
+    border-radius: 12px;
+  }
+  .hero .art {
+    height: 74px;
+    transform: scale(1.15);
+  }
+  .hero .wide, .hero .plain {
+    grid-column: 1 / -1;
+  }
+  .hero .desc {
+    font-size: 14px;
+  }
+  .checks .actions button {
+    font-size: 14px;
+  }
+  .concept {
+    font-size: 17px;
+  }
+}

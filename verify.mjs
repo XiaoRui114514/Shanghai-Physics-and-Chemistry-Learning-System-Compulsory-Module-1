@@ -2,11 +2,16 @@
 import { readFileSync } from 'node:fs'
 import { runInNewContext } from 'node:vm'
 import assert from 'node:assert/strict'
-let raw = ['bank.js', 'samples.js', 'lab.js', 'support.js', 'app.js']
+let raw = ['bank.js', 'samples.js', 'lab.js', 'support.js', 'review.js', 'app.js']
   .map((n) => readFileSync(new URL(n, import.meta.url), 'utf8'))
   .join('\n')
-const { Q, L, basics, bridges, labs, samples, structures, templateIDs } = runInNewContext(
-  raw.split('window.onhashchange')[0] + '\n;({Q,L,basics,bridges,labs,samples,structures,templateIDs})',
+const {
+  Q, L, basics, bridges, labs, samples, structures, templateIDs, checks, peers, clues,
+  validate, reading, lessonDiagram, partChecks, focusFor, practiceTarget, evidence, S,
+} = runInNewContext(
+  raw.split('window.onhashchange')[0] + `
+  ;({ Q, L, basics, bridges, labs, samples, structures, templateIDs, checks, peers, clues,
+      validate, reading, lessonDiagram, partChecks, focusFor, practiceTarget, evidence, S })`,
 )
 for (let l of Object.values(L)) {
   assert(l.qs.length >= (l.s === 'C' ? 3 : 2), l.id)
@@ -22,6 +27,69 @@ for (let q of all) {
   if (q.key.includes('^')) assert.equal(q.key.split('^').length, q.why.split('^').length, q.id)
 }
 let core = [...basics('C'), ...basics('P')]
+assert.deepEqual([basics('P').length, basics('C').length], [66, 71])
+const mapped = new Set()
+for (const { title, ask, answer, ids } of checks) {
+  assert(title && ask && answer && ids.length >= 2, title)
+  for (const id of ids) {
+    assert(Q[id]?.l.s === 'P' && !mapped.has(id), id)
+    mapped.add(id)
+    assert(ids.includes(practiceTarget(id)) && practiceTarget(id) !== id, id)
+  }
+}
+for (const id of Object.keys(Q)) {
+  const candidates = peers(id)
+  assert(candidates.length && candidates.every((i) => Q[i]?.l.s === Q[id].l.s && i !== id), id)
+  if (['P21', 'P22', 'P23'].includes(Q[id].l.id)) assert(mapped.has(id), id)
+}
+for (const [id, parts] of Object.entries(partChecks)) {
+  assert.equal(parts.length, Q[id].key.split('^').length, id)
+  parts.forEach((target, n) => {
+    const item = focusFor(id, '第 ' + (n + 1) + ' 问')
+    assert(item.ids.includes(target) && peers(id).includes(target), target)
+  })
+}
+for (const [id, tips] of Object.entries(clues))
+  for (const value of Object.keys(tips)) {
+    const q = Q[id]
+    if (q.opts.length) assert(/^[ABCD]$/.test(value) && value !== q.key, id)
+    else assert(Number.isFinite(+value) && +value !== +q.key.slice(1), id)
+  }
+for (const id of ['P21', 'P22', 'P23']) assert(lessonDiagram(id).includes('<svg'), id)
+assert.equal((reading('P23-1').match(/<circle /g) || []).length, 6)
+assert.match(reading('P23-3'), /<td>2<\/td><td>6<\/td><td>12<\/td><td>20<\/td>/)
+
+// 用合成记录检查 v1 兼容性。旧记录没有换题、提示和猜测标记。
+const originalCounts = {
+  P: [3,5,4,3,6,3,4,4,3,3,3,3,5,3,5,2,3,3,2,2],
+  C: [4,5,5,5,5,6,3,5,4,4,3,4,4,3,3,3,4,3,4,3,3,3,4,3,3,3],
+}
+const legacy = {
+  v: 1, subject: 'P', theme: 'auto', draft: { 'C01-1': 'B' }, cards: { P01: { due: 1, n: 0 } },
+  logs: {}, errors: {}, last: { P: 'P01-1' }, free: { C: 'C01-1' },
+  run: { ids: ['P01-1', 'P02-5'], i: 1, how: '自组卷', from: 'drill', results: { 'P01-1': false } },
+}
+for (const [s, counts] of Object.entries(originalCounts))
+  counts.forEach((n, i) => {
+    for (let j = 1; j <= n; j++) {
+      const id = s + String(i + 1).padStart(2, '0') + '-' + j
+      legacy.logs[id] = [{ t: 1, a: '', ok: false, part: '', reason: '' }]
+      legacy.errors[id] = { due: 2, state: 0 }
+    }
+  })
+const restored = validate(legacy)
+for (const key of ['draft', 'logs', 'errors', 'cards', 'free', 'last'])
+  assert.deepEqual(JSON.parse(JSON.stringify(restored[key])), legacy[key])
+assert.equal(restored.run.ids[restored.run.i], 'P02-5')
+assert.throws(() => validate({ ...legacy, errors: { invalid: { state: 0, due: 0 } } }))
+S.logs['P23-3'] = [{ t: 1, ok: false, part: '第 2 问' }]
+assert.equal(practiceTarget('P23-3'), 'P18-4')
+S.logs['P18-4'] = [{ t: 2, ok: true, forId: 'P23-3', help: true }]
+assert.match(evidence('P23-3'), /借助提示答对/)
+S.logs['P18-4'][0].guess = true
+assert.match(evidence('P23-3'), /还不确定/)
+S.logs = {}
+console.log('Verified', checks.length, 'concepts and', Object.keys(legacy.logs).length, 'legacy IDs')
 assert.equal(new Set(samples.map((a) => a[2])).size, samples.length)
 for (let s of ['P', 'C'])
   console.log(
@@ -40,6 +108,14 @@ const computed = {
   'P10-1': 50 * Math.sqrt(1 - 0.8 ** 2),
   'P11-1': 40 / (2 * Math.cos(Math.PI / 3)),
   'P19-1': (2 * 10 - 20) / 2,
+  'P01-4': (6 * 2 + 6 * 4 / 2) / 6,
+  'P04-5': (30 - 50) / 10,
+  'P18-4': (0.08 - 0.02) / 0.2,
+  'P21-3': Math.sqrt(4.5 / 0.020),
+  'P21-6': 0.12 / 0.030,
+  'P22-2': 60 * 0.25,
+  'P23-2': (2 + 1) / 50,
+  'P23-4': (0.03 - 0.05) / 0.1 ** 2,
   'C06-1': 8 / 32,
   'C15-2': (0.2 * 2) / 2,
 }
@@ -71,6 +147,8 @@ const results = {
   'P18-1': [0.08 / 0.4],
   'P18-2': [0.5 / 0.25, 1 / 0.5 - 2 * 0.25],
   'P19-2': [3 * 10, 10 / 2, 10],
+  'P22-3': [50 - 10, (50 - 10) * 0.2, 0.2 * 10, 6 ** 2 / (2 * 0.2 * 10)],
+  'P23-3': [5 / 50, (12 - 2) / 100 / 0.2, (12 - 2 * 6 + 2) / 100 / 0.1 ** 2],
   'C03-3': [0.3, 0.3 / 2],
   'C06-2': [(11 / 44) * 2 * 6.02],
   'C06-4': [0.1 * 17],
