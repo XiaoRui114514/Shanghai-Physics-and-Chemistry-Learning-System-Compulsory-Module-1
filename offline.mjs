@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
 const mark = 'data:image/svg+xml;base64,' + Buffer.from(read('mark.svg')).toString('base64')
 const page = read('index.html')
+  .replace(/ *<!-- hosted -->[\s\S]*?<!-- \/hosted -->/, '')
   .replace(
     /<link rel="stylesheet" href="style.css"\s*\/>/,
     () => '<style>' + read('style.css') + '</style>',

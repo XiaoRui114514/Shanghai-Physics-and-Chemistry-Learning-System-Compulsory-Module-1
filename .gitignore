@@ -1,4 +1,5 @@
 *.json
+!_routes.json
 *.pdf
 *.doc*
 *.env*
@@ -6,3 +7,7 @@ node_modules/
 .DS_Store
 *.log
 offline.html
+
+dist/
+.wrangler/
+.dev.vars*

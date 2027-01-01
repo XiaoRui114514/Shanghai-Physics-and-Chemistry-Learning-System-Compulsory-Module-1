@@ -996,3 +996,21 @@ progress::-webkit-progress-value {
     font-size: 17px;
   }
 }
+
+/* Keep the shared account control next to settings when the header re-renders. */
+.bar > span:has(.learning-cloud-entry) { display: flex; margin-left: auto; }
+.bar:has(.learning-cloud-entry) nav { margin-left: auto; }
+.learning-cloud-dialog {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--muted);
+  --color-rule: var(--line);
+  --color-accent: var(--ink);
+  --color-accent-ink: var(--paper);
+}
+.learning-cloud-dialog .learning-cloud-primary { color: var(--paper); }
+.learning-cloud-dialog input { margin: 0; }
+@media (min-width: 801px) and (max-width: 900px) {
+  .bar:has(.learning-cloud-entry) nav button { padding-inline: 10px; }
+}

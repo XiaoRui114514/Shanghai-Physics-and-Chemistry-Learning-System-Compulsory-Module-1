@@ -24,9 +24,11 @@ try {
 } catch {}
 function save() {
   try {
+    window.scienceCloud?.assertOwner()
     localStorage.setItem(key, JSON.stringify(S))
-  } catch {
-    notice('此浏览器无法保存。请导出记录。')
+    window.scienceSaved?.()
+  } catch (error) {
+    notice(error.name === 'Error' ? error.message : '此浏览器无法保存。请导出记录。')
   }
 }
 function notice(t) {
@@ -1182,8 +1184,10 @@ async function importData(f) {
       )
     )
       return
+    window.scienceCloud?.assertOwner()
     localStorage.setItem(key, JSON.stringify(a))
     S = a
+    window.scienceSaved?.()
     go('home')
     notice('已恢复学习记录')
   } catch (e) {
@@ -1203,7 +1207,7 @@ function settings() {
         S.theme,
         (i) => "change('theme','" + i + "')",
       ) +
-      '</section><section class="box"><h2>在设备之间接力</h2><p>记录只保存在本浏览器当前站点，不会自动同步。换手机或清除浏览数据前，先导出 JSON 到自己的文件夹。另一设备在这里导入，将替换本地记录。请勿把备份上传到公开仓库。</p>' +
+      '</section><section class="box"><h2>在设备之间接力</h2><p>' + (window.scienceCloud ? '顶栏账号可登录、注册或恢复。登录后同步作答、错题和记忆卡，草稿和当前题组只留在本机。' : '当前使用本机记录。') + '换手机或清除浏览数据前，先导出 JSON 到自己的文件夹。另一设备在这里导入，将替换本地记录。请勿把备份上传到公开仓库。</p>' +
       btn('导出记录', 'exportData()', 'dark') +
       btn('导入备份', "$('#file').click()") +
       '<input id="file" type="file" accept=".json,application/json" hidden onchange="importData(this.files[0]);this.value=\'\'"></section><section class="box">' +
@@ -1357,6 +1361,7 @@ function render() {
     '</nav>' +
     nav(icon('settings') + '<span>设置</span>', 'settings', 'settings') +
     '</div>'
+  if (window.accountEntry) $('.settings').before(window.accountEntry)
   let r = S.run,
     run = opt == 'run' && r && Q[r.ids[r.i]]?.l.id == id
   $('main').className = p == 'home' ? 'home' : 'inside'
